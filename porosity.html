@@ -49,10 +49,11 @@ tr.on td{background:var(--grad);color:#fff}
 select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .score{font-weight:600;color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.opt{transition:border-color .2s}}
-</style>
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}.pn a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px}.pn .sp{flex:1}</style>
 </head>
 <body>
 <main>
+<div class="pn"><a href="index.html">الرئيسية</a><a href="permeability.html">التالي</a><span class="sp"></span><a href="porosity-en.html" onclick="try{localStorage.setItem('as27lang','en')}catch(e){}">English</a></div>
 <h1>المسامية</h1>
 <p class="sub">الوحدة 1 · خواص الصخور · الدرس 1 من 3</p>
 <nav role="tablist">
@@ -63,7 +64,7 @@ select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-r
 
 <section id="a">
 <h2>أين يختبئ النفط؟</h2>
-<p>النفط لا يوجد في بحيرات تحت الأرض، بل داخل فراغات صغيرة بين حبيبات الصخر، تُcmّى <b>المسامات</b>. المسامية تقيس حجم هذه الفراغات مقارنة بحجم الصخر كله.</p>
+<p>النفط لا يوجد في بحيرات تحت الأرض، بل داخل فراغات صغيرة بين حبيبات الصخر، تُسمّى <b>المسامات</b>. المسامية تقيس حجم هذه الفراغات مقارنة بحجم الصخر كله.</p>
 <div class="eq">φ = Vp ÷ Vb × 100</div>
 <p><b>Vp</b>: حجم المسامات (الفراغات).<br><b>Vb</b>: الحجم الكلي للصخر (حبيبات + فراغات).</p>
 <p>الصخر الذي مساميته 20% يحتوي كل 100 m³ منه على 20 m³ من الفراغات القادرة على احتواء النفط أو الماء أو الغاز.</p>

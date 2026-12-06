@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Fluid Properties</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.sub{color:var(--mute);margin-bottom:16px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.2rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.sim{width:100%;max-width:200px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
+.out span{color:var(--mute);font-size:.85rem}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tr.on td{background:var(--grad);color:#fff}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}.pn a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px}.pn .sp{flex:1}html[dir=ltr] .out b{text-align:left}</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html">Home</a><a href="saturation-en.html">Previous</a><a href="phase-behavior.html">Next</a><span class="sp"></span><a href="fluid-properties.html" onclick="try{localStorage.setItem('as27lang','ar')}catch(e){}">العربية</a></div>
+<h1>Fluid Properties</h1>
+<p class="sub">Unit 2 · Reservoir Fluid Properties · Lesson 1</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a">Concept</button>
+<button role="tab" aria-selected="false" data-t="b">Try it</button>
+<button role="tab" aria-selected="false" data-t="c">Quiz</button>
+</nav>
+
+<section id="a">
+<h2>Reservoir oil and surface oil</h2>
+<p>We studied the rock; now we move to the fluid inside it. Reservoir oil is under high pressure and temperature and contains dissolved gas, so it behaves differently from the oil we see at the surface. Four properties summarize this behavior.</p>
+<h2 class="m">1) Density and API gravity</h2>
+<p>Engineers measure how light oil is with the American Petroleum Institute scale, which depends on specific gravity SG (relative to water):</p>
+<div class="eq">°API = 141.5 ÷ SG − 131.5</div>
+<p>The higher the API, the lighter and usually the more valuable the oil.</p>
+<ul>
+<li>More than 31.1: <b>light</b></li>
+<li>From 22.3 to 31.1: <b>medium</b></li>
+<li>From 10 to 22.3: <b>heavy</b></li>
+<li>Less than 10: <b>extra heavy</b></li>
+</ul>
+<p>Example: SG = 0.85 → API = 141.5 ÷ 0.85 − 131.5 ≈ <b>35°</b> (light oil).</p>
+<h2 class="m">2) Viscosity μ</h2>
+<p>Resistance of a fluid to flow, measured in cP. It appears in the denominator of Darcy’s law, so the higher it is, the lower the flow. Viscosity rises as dissolved gas decreases, and falls as temperature rises.</p>
+<ul>
+<li>Water: about 1 cP</li>
+<li>Light oil: roughly 1 to 5 cP</li>
+<li>Heavy oil: hundreds to thousands of cP</li>
+</ul>
+<h2 class="m">3) Formation volume factor Bo</h2>
+<p>When oil is brought to the surface, its dissolved gas is released and it shrinks. Bo compares the two volumes:</p>
+<div class="eq">Bo = V<sub>reservoir</sub> ÷ V<sub>surface</sub></div>
+<p>Its unit is RB/STB (reservoir barrel per stock-tank barrel), and it is always greater than 1. Example: Bo = 1.3 means 1.3 RB of reservoir oil give 1 STB.</p>
+<h2 class="m">4) Gas-oil ratio GOR</h2>
+<p>The amount of gas produced per STB of oil, measured in scf/STB. It helps classify the reservoir: black oil, volatile oil, or gas condensate.</p>
+<p>The point at which gas starts to come out of the oil is called the <b>bubble point pressure Pb</b>.</p>
+<button class="opt go" data-go="b">Try it yourself</button>
+</section>
+
+<section id="b" hidden>
+<h2>Oil density and API gravity</h2>
+<svg id="bot" class="sim" viewBox="0 0 100 130" role="img" aria-label="Oil sample whose color changes with API">
+<rect x="22" y="12" width="56" height="106" rx="10" fill="none" stroke="var(--mute)" stroke-width="3"/>
+<rect id="fill" x="26" y="30" width="48" height="84" rx="7"/>
+</svg>
+<label for="sg"><span>Specific gravity SG</span><span id="sgv"></span></label>
+<input id="sg" type="range" min="0.78" max="1.02" step="0.005" value="0.85">
+<div class="out">
+<div><span>API gravity</span><b id="api"></b></div>
+<div><span>Class</span><b id="cls" style="font-size:1rem"></b></div>
+</div>
+
+<h2 class="m">From the reservoir to the surface tank</h2>
+<p class="sub">Calculate the shrinkage caused by gas release.</p>
+<label for="vr"><span>Oil volume in the reservoir (RB)</span></label>
+<input id="vr" type="number" min="0" value="1000">
+<label for="bo"><span>Formation volume factor Bo</span></label>
+<input id="bo" type="number" min="1" step="0.01" value="1.3">
+<div class="out">
+<div><span>Surface volume (STB)</span><b id="stb"></b></div>
+<div><span>Shrinkage</span><b id="shr"></b></div>
+</div>
+<p id="bw" class="fb"></p>
+
+<h2 class="m">Gas-oil ratio GOR</h2>
+<label for="qg"><span>Gas production (Mscf/day)</span></label>
+<input id="qg" type="number" min="0" value="600">
+<label for="qo"><span>Oil production (STB/day)</span></label>
+<input id="qo" type="number" min="0" value="400">
+<div class="out">
+<div><span>GOR (scf/STB)</span><b id="gor"></b></div>
+<div><span>Fluid type</span><b id="gt2" style="font-size:1rem"></b></div>
+</div>
+<p class="sub" style="margin-top:12px">The limits are approximate and vary between references; the matching row is highlighted.</p>
+<table id="gt">
+<tr data-lo="0" data-hi="2000"><td>Less than 2,000</td><td>Black oil</td></tr>
+<tr data-lo="2000" data-hi="3300"><td>2,000 – 3,300</td><td>Volatile oil</td></tr>
+<tr data-lo="3300" data-hi="50000"><td>3,300 – 50,000</td><td>Gas condensate</td></tr>
+<tr data-lo="50000" data-hi="1e12"><td>More than 50,000</td><td>Wet or dry gas</td></tr>
+</table>
+<p id="gw" class="fb"></p>
+</section>
+
+<section id="c" hidden>
+<h2>Quick quiz</h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+<footer>
+<a href="porosity-en.html">Lesson 1: Porosity</a> ·
+<a href="permeability-en.html">Lesson 2: Permeability</a> ·
+<a href="saturation-en.html">Lesson 3: Saturation</a>
+</footer>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.inputMode='decimal';i.dir='ltr';i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+var tabs=document.querySelectorAll('nav button');
+function show(t){
+  ['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelector('[data-go]').onclick=function(){show('b')};
+
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function cls(a){return a>31.1?'Light':a>22.3?'Medium':a>=10?'Heavy':'Extra heavy'}
+function api(){
+  var sg=+$('sg').value,a=141.5/sg-131.5;
+  var l=Math.max(10,Math.min(58,12+(a-5)*1.0));
+  $('fill').setAttribute('fill','hsl(32,80%,'+l+'%)');
+  $('sgv').textContent=sg.toFixed(3);
+  $('api').textContent=a.toFixed(1)+'\u00b0';
+  $('cls').textContent=cls(a);
+}
+function bo(){
+  var v=+$('vr').value,b=+$('bo').value;
+  if(!(v>=0&&b>=1)){$('stb').textContent='\u2014';$('shr').textContent='\u2014';$('bw').textContent='Bo must be at least 1.';return}
+  $('stb').textContent=fmt(v/b)+' STB';
+  $('shr').textContent=((1-1/b)*100).toFixed(1)+'%';
+  $('bw').textContent='';
+}
+function gor(){
+  var g=+$('qg').value,o=+$('qo').value;
+  if(!(g>=0&&o>0)){$('gor').textContent='\u2014';$('gt2').textContent='\u2014';$('gw').textContent='Oil production must be greater than zero.';return}
+  var r=g*1000/o;
+  $('gor').textContent=fmt(r);
+  $('gw').textContent='';
+  var name='';
+  document.querySelectorAll('#gt tr').forEach(function(x){
+    var on=r>=+x.dataset.lo&&r<+x.dataset.hi;
+    x.className=on?'on':'';
+    if(on)name=x.cells[1].textContent;
+  });
+  $('gt2').textContent=name;
+}
+$('sg').oninput=api;
+['vr','bo'].forEach(function(i){$(i).oninput=bo});
+['qg','qo'].forEach(function(i){$(i).oninput=gor});
+api();bo();gor();
+
+var QS=[
+ {q:'An oil has specific gravity 0.85. What is its approximate API gravity?',o:['35\u00b0','25\u00b0','45\u00b0'],a:0,f:'141.5 ÷ 0.85 − 131.5 ≈ 35°.'},
+ {q:'What does a higher API gravity mean?',o:['Heavier oil','Lighter oil','Always more viscous oil'],a:1,f:'API rises as specific gravity falls, so the oil is lighter.'},
+ {q:'Bo = 1.3. How many STB do 1000 RB give?',o:['1300','1000','769'],a:2,f:'1000 ÷ 1.3 ≈ 769 STB.'},
+ {q:'Why is Bo greater than 1?',o:['Because oil contains dissolved gas that is released at the surface, so it shrinks','Because water absorbs the oil','Because surface pressure is higher'],a:0,f:'Gas released as pressure falls reduces the volume of the remaining liquid.'},
+ {q:'Production of 600 Mscf/day of gas and 400 STB/day of oil. What is the GOR and the type?',o:['1,500 scf/STB, black oil','15,000 scf/STB, gas condensate','150 scf/STB, dry gas'],a:0,f:'GOR = 600 × 1000 ÷ 400 = 1,500 scf/STB, which is below 2,000.'},
+ {q:'What happens to oil viscosity when its temperature rises?',o:['Rises','Falls','Does not change'],a:1,f:'Liquid viscosity falls as temperature rises, which is why heating is used for heavy oil.'}
+];
+var done=0,right=0,qz=$('quiz');
+QS.forEach(function(it,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var locked=false;
+  it.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){
+      if(locked)return;locked=true;
+      var ok=j===it.a;
+      b.classList.add(ok?'ok':'no');
+      if(ok)right++;
+      fb.textContent=(ok?'Correct. ':'Not correct. ')+it.f;
+      done++;
+      if(done===QS.length)$('score').textContent='Your score: '+right+' of '+QS.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qz.appendChild(d);
+});
+</script>
+</body>
+</html>

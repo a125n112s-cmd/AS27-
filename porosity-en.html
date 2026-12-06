@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Porosity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--water:#8fc3d6;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--grain:#b08f58;--grain2:#8a6c3b;--oil:#120a04;--water:#3f7f95;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.3rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.sim{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
+.out span{color:var(--mute);font-size:.85rem}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--grad);color:#fff;font-weight:400}
+.legend{display:flex;gap:14px;font-size:.85rem;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tr.on td{background:var(--grad);color:#fff}
+select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.score{font-weight:600;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .2s}}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}.pn a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px}.pn .sp{flex:1}html[dir=ltr] .out b{text-align:left}</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html">Home</a><a href="permeability-en.html">Next</a><span class="sp"></span><a href="porosity.html" onclick="try{localStorage.setItem('as27lang','ar')}catch(e){}">العربية</a></div>
+<h1>Porosity</h1>
+<p class="sub">Unit 1 · Rock Properties · Lesson 1 of 3</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a">Concept</button>
+<button role="tab" aria-selected="false" data-t="b">Try it</button>
+<button role="tab" aria-selected="false" data-t="c">Quiz</button>
+</nav>
+
+<section id="a">
+<h2>Where does the oil hide?</h2>
+<p>Oil is not found in underground lakes, but inside tiny voids between rock grains, called <b>pores</b>. Porosity measures the volume of these voids compared with the volume of the whole rock.</p>
+<div class="eq">φ = Vp ÷ Vb × 100</div>
+<p><b>Vp</b>: the volume of the pores (voids).<br><b>Vb</b>: the total volume of the rock (grains + voids).</p>
+<p>A rock with 20% porosity contains 20 m³ of voids in every 100 m³, able to hold oil, water or gas.</p>
+<h2 style="margin-top:22px">Two types of porosity</h2>
+<p><b>Absolute:</b> all the voids in the rock, connected or isolated.<br><b>Effective:</b> only the voids connected to each other, which are the ones fluid can flow out of, so it matters most to the engineer.</p>
+<h2 style="margin-top:22px">What changes porosity?</h2>
+<ul>
+<li><b>Grain sorting:</b> grains of equal size leave more voids than mixed sizes, because small grains fill the gaps between large ones.</li>
+<li><b>Compaction:</b> the weight of overlying layers presses grains together with depth, so porosity falls.</li>
+<li><b>Cementation:</b> minerals glue the grains together and fill the voids between them.</li>
+<li><b>Grain shape:</b> round, well-sorted grains give higher porosity.</li>
+</ul>
+<h2 style="margin-top:22px">Worked example</h2>
+<p>A rock has a bulk volume of 500 cm³ and a solid grain volume of 400 cm³.<br>Pore volume = 500 − 400 = 100 cm³<br>φ = 100 ÷ 500 × 100 = <b>20%</b></p>
+<h2 style="margin-top:22px">Types by origin</h2>
+<p><b>Primary:</b> formed as the rock is deposited; the voids between grains.<br><b>Secondary:</b> formed later by fracturing or by dissolving some minerals, common in limestone.</p>
+<h2 style="margin-top:22px">Approximate values for rocks</h2>
+<ul>
+<li>Sandstone: 10 – 30%</li>
+<li>Limestone and dolomite: 5 – 25%</li>
+<li>Shale: porosity may be high, but its voids are tiny and isolated, so oil does not flow out easily.</li>
+</ul>
+<h2 style="margin-top:22px">How is porosity measured?</h2>
+<ul>
+<li><b>In the lab:</b> core analysis, such as a helium porosimeter.</li>
+<li><b>In the well:</b> density, neutron and sonic logs.</li>
+</ul>
+<button class="opt" data-go="b" style="text-align:center;background:var(--accent);color:#fff;border:0">Try it yourself</button>
+</section>
+
+<section id="b" hidden>
+<h2>Change the porosity and watch the rock</h2>
+<svg id="rock" class="sim" viewBox="0 0 320 240" role="img" aria-label="Drawing of rock grains and their voids"></svg>
+<div class="legend"><span><i style="background:var(--grain)"></i>Grains</span><span><i style="background:var(--oil)"></i>Oil</span><span><i style="background:var(--water)"></i>Water</span></div>
+<label for="phi"><span>Porosity φ</span><span id="phiv"></span></label>
+<input id="phi" type="range" min="12" max="45" value="25">
+<label for="so"><span>Oil saturation So</span><span id="sov"></span></label>
+<input id="so" type="range" min="0" max="100" value="70">
+<label for="vb"><span>Bulk volume Vb (m³)</span></label>
+<input id="vb" type="number" min="1" value="1000000">
+<div class="out">
+<div><span>Pore volume</span><b id="vp"></b></div>
+<div><span>Oil volume in the pores</span><b id="vo"></b></div>
+</div>
+<p style="margin-top:14px">Reservoir quality: <span class="tag" id="cls"></span></p>
+<p class="sub">Overlapping grains represent compaction and cementation, which explain the loss of porosity with depth.</p>
+<h2 style="margin-top:22px">Reservoir quality classification</h2>
+<p>The matching row is highlighted according to the slider value above.</p>
+<table id="gt">
+<tr data-lo="0" data-hi="5"><td>Less than 5%</td><td>Very poor</td></tr>
+<tr data-lo="5" data-hi="10"><td>5 – 10%</td><td>Poor</td></tr>
+<tr data-lo="10" data-hi="15"><td>10 – 15%</td><td>Fair</td></tr>
+<tr data-lo="15" data-hi="20"><td>15 – 20%</td><td>Good</td></tr>
+<tr data-lo="20" data-hi="25"><td>20 – 25%</td><td>Very good</td></tr>
+<tr data-lo="25" data-hi="100"><td>More than 25%</td><td>Excellent</td></tr>
+</table>
+<h2 style="margin-top:22px">Calculate from a core sample</h2>
+<p>Enter the bulk volume of a rock sample and the volume of solid grains in it.</p>
+<label for="cb"><span>Bulk volume (cm³)</span></label>
+<input id="cb" type="number" min="1" value="500">
+<label for="cg"><span>Grain volume (cm³)</span></label>
+<input id="cg" type="number" min="0" value="400">
+<div class="out">
+<div><span>Pore volume</span><b id="cvp"></b></div>
+<div><span>Porosity</span><b id="cphi"></b></div>
+</div>
+<p id="cwarn" class="fb"></p>
+<h2 style="margin-top:22px">Calculate from the density log</h2>
+<p>In wells we estimate porosity from the bulk density of the rock:<br><span dir="ltr">φ = (ρma − ρb) ÷ (ρma − ρf)</span></p>
+<label for="lit"><span>Rock type (ρma)</span></label>
+<select id="lit">
+<option value="2.65">Sandstone (2.65 g/cm³)</option>
+<option value="2.71">Limestone (2.71 g/cm³)</option>
+<option value="2.87">Dolomite (2.87 g/cm³)</option>
+</select>
+<label for="rb"><span>Bulk density ρb (g/cm³)</span></label>
+<input id="rb" type="number" step="0.01" value="2.3">
+<label for="rf"><span>Fluid density ρf (g/cm³)</span></label>
+<input id="rf" type="number" step="0.01" value="1">
+<div class="out">
+<div><span>Porosity</span><b id="dphi"></b></div>
+</div>
+<p id="dwarn" class="fb"></p>
+</section>
+
+<section id="c" hidden>
+<h2>Quick quiz</h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.inputMode='decimal';i.dir='ltr';i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+var tabs=document.querySelectorAll('nav button');
+function show(t){
+  ['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelector('[data-go]').onclick=function(){show('b')};
+
+var S=40,NS='http://www.w3.org/2000/svg';
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function grade(p){
+  return p<5?'Very poor':p<10?'Poor':p<15?'Fair':p<20?'Good':p<25?'Very good':'Excellent';
+}
+function draw(){
+  var phi=+$('phi').value, so=+$('so').value, vb=Math.max(0,+$('vb').value||0);
+  var r=S*Math.sqrt((1-phi/100)/Math.PI);
+  var h=240, oilH=h*so/100;
+  var g='<rect width="320" height="240" fill="var(--water)"/>'+
+        '<rect width="320" height="'+oilH+'" fill="var(--oil)"/>';
+  for(var y=0;y<6;y++)for(var x=0;x<8;x++){
+    var cx=x*S+S/2, cy=y*S+S/2;
+    g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r.toFixed(1)+'" fill="var(--grain)" stroke="var(--grain2)" stroke-width="1.5"/>';
+  }
+  $('rock').innerHTML=g;
+  $('phiv').textContent=phi+'%';
+  $('sov').textContent=so+'%';
+  var vp=vb*phi/100;
+  $('vp').textContent=fmt(vp)+' m³';
+  $('vo').textContent=fmt(vp*so/100)+' m³';
+  $('cls').textContent=grade(phi);
+}
+function calc(){
+  var b=+$('cb').value||0,g=+$('cg').value||0;
+  if(b<=0||g<0||g>b){$('cvp').textContent='—';$('cphi').textContent='—';$('cwarn').textContent='Grain volume must be between 0 and the bulk volume.';return}
+  $('cvp').textContent=fmt(b-g)+' cm³';
+  $('cphi').textContent=((b-g)/b*100).toFixed(1)+'%';
+  $('cwarn').textContent='';
+}
+function hl(){
+  var p=+$('phi').value;
+  document.querySelectorAll('#gt tr').forEach(function(r){r.className=(p>=+r.dataset.lo&&p<+r.dataset.hi)?'on':''});
+}
+['phi','so','vb'].forEach(function(i){$(i).oninput=draw});
+['cb','cg'].forEach(function(i){$(i).oninput=calc});
+$('phi').addEventListener('input',hl);
+function dens(){
+  var m=+$('lit').value,b=+$('rb').value,f=+$('rf').value;
+  if(!(b>f&&b<m)){$('dphi').textContent='—';$('dwarn').textContent='Bulk density must lie between the fluid density and the grain density.';return}
+  $('dphi').textContent=((m-b)/(m-f)*100).toFixed(1)+'%';
+  $('dwarn').textContent='';
+}
+['lit','rb','rf'].forEach(function(i){$(i).addEventListener('input',dens)});
+draw();calc();hl();dens();
+
+var Q=[
+ {q:'A rock sample has a bulk volume of 200 cm³ and a void volume of 30 cm³. What is its porosity?',o:['6%','15%','30%'],a:1,f:'30 ÷ 200 × 100 = 15%'},
+ {q:'What happens to porosity when cementation between grains increases?',o:['Increases','No change','Decreases'],a:2,f:'Cement fills the voids between grains, so porosity decreases.'},
+ {q:'Does high porosity always mean oil will flow easily?',o:['Yes, always','No, flow also depends on permeability'],a:1,f:'Clay has high porosity but isolated voids, and flow needs permeability, which is the topic of the next lesson.'},
+ {q:'What is the difference between effective and absolute porosity?',o:['Effective includes only connected voids','Effective includes all voids','There is no difference'],a:0,f:'Absolute counts all voids, while effective counts only the connected ones.'},
+ {q:'A reservoir has a bulk volume of 2,000,000 m³, porosity 10% and oil saturation 60%. What is the oil volume in the pores?',o:['120,000 m³','200,000 m³','60,000 m³'],a:0,f:'Pore volume = 2,000,000 × 0.10 = 200,000 m³, then × 0.60 = 120,000 m³.'},
+ {q:'Which rock is expected to have the highest porosity?',o:['Round grains of equal size','Mixed-size grains, strongly cemented','Deep, highly compacted rock'],a:0,f:'Uniformity and roundness leave more voids, while cementation and compaction reduce them.'},
+ {q:'Which well log is usually used to estimate porosity?',o:['Density log','Gravity log','Rotation speed log'],a:0,f:'The density log measures the bulk density of the rock, from which we calculate porosity.'},
+ {q:'A rock has a bulk density of 2.4, a grain density of 2.65 and a fluid density of 1.0 (g/cm³). What is its porosity?',o:['15%','25%','1.5%'],a:0,f:'(2.65 − 2.4) ÷ (2.65 − 1.0) = 0.25 ÷ 1.65 ≈ 15%.'},
+ {q:'Pores that form later by dissolving minerals or fracturing are called:',o:['Secondary','Primary','Absolute'],a:0,f:'Primary pores form during deposition, and secondary pores form after it.'}
+];
+var done=0,right=0,qz=$('quiz');
+Q.forEach(function(it,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var locked=false;
+  it.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){
+      if(locked)return;locked=true;
+      var ok=j===it.a;
+      b.classList.add(ok?'ok':'no');
+      if(ok)right++;
+      fb.textContent=(ok?'Correct. ':'Not correct. ')+it.f;
+      done++;
+      if(done===Q.length)$('score').textContent='Your score: '+right+' of '+Q.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qz.appendChild(d);
+});
+</script>
+</body>
+</html>

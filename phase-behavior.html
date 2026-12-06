@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Phase Behavior</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--accent:#5b3fd6;--oil:#9a5f1f;--gas:#efe3a0;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--accent:#4cc3ff;--gas:#7a7040;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}
+.pn a,.pn button{font:inherit;color:var(--accent);text-decoration:none;background:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px;cursor:pointer}
+.pn .sp{flex:1}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.sim{width:100%;max-width:240px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.dg{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--bg);direction:ltr}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.1rem;font-weight:600}
+.out span{color:var(--mute);font-size:.85rem}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html" data-i="home"></a><a href="fluid-properties.html" data-i="prev"></a><span class="sp"></span><button id="lg" type="button"></button></div>
+<h1 data-i="h1"></h1>
+<p class="sub" data-i="sub"></p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a" data-i="t1"></button>
+<button role="tab" aria-selected="false" data-t="b" data-i="t2"></button>
+<button role="tab" aria-selected="false" data-t="c" data-i="t3"></button>
+</nav>
+
+<section id="a">
+<h2 data-i="a1"></h2>
+<p data-i="a2"></p>
+<h2 class="m" data-i="a3"></h2>
+<p data-i="a4"></p>
+<ul><li data-i="a5"></li><li data-i="a6"></li></ul>
+<p data-i="a7"></p>
+<h2 class="m" data-i="a8"></h2>
+<svg class="dg" viewBox="0 0 320 190" role="img" aria-label="P-T phase diagram">
+<path d="M40 160 Q55 60 170 48 Q260 60 285 150 Q170 150 40 160Z" fill="var(--accent)" opacity=".16"/>
+<path d="M40 160 Q55 60 170 48" fill="none" stroke="var(--accent)" stroke-width="3"/>
+<path d="M170 48 Q260 60 285 150" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4"/>
+<circle cx="170" cy="48" r="5" fill="var(--ink)"/>
+<g font-size="11" fill="var(--mute)"><text x="175" y="40">C</text><text x="46" y="118">Bubble point</text><text x="228" y="92">Dew point</text><text x="118" y="125">Two-phase</text><text x="70" y="30">Liquid</text><text x="262" y="40">Gas</text><text x="5" y="14">P</text><text x="296" y="182">T</text></g>
+<path d="M12 170 H305 M12 170 V12" stroke="var(--mute)" fill="none"/>
+</svg>
+<p style="margin-top:12px" data-i="a9"></p>
+<ul><li data-i="a10"></li><li data-i="a11"></li><li data-i="a12"></li></ul>
+<button class="opt go" id="go" data-i="a13"></button>
+</section>
+
+<section id="b" hidden>
+<h2 data-i="b1"></h2>
+<svg id="cell" class="sim" viewBox="0 0 200 170" role="img" aria-label="PVT cell"></svg>
+<label for="pr"><span data-i="b2"></span><span id="prv"></span></label>
+<input id="pr" type="range" min="500" max="5000" step="50" value="4000">
+<label for="pb"><span data-i="b3"></span></label>
+<input id="pb" type="text" inputmode="decimal" value="3000">
+<div class="out">
+<div><span data-i="b4"></span><b id="st"></b></div>
+<div><span data-i="b5"></span><b id="gf"></b></div>
+</div>
+<p class="sub" style="margin-top:12px" data-i="b6"></p>
+</section>
+
+<section id="c" hidden>
+<h2 data-i="c1"></h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var T={
+ar:{home:"الرئيسية",prev:"السابق",h1:"سلوك الطور",sub:"الوحدة 2 · خواص موائع المكمن · الدرس 2",t1:"المفهوم",t2:"جرّب",t3:"اختبر نفسك",
+a1:"ماذا يحدث للنفط عند هبوط الضغط؟",a2:"النفط في المكمن يحمل غازًا مذابًا تحت ضغط عالٍ. كلما أنتجنا هبط الضغط، وعند حدٍّ معيّن يبدأ الغاز بالتحرر على شكل فقاعات.",
+a3:"نقطة الفقاعة Pb",a4:"هي الضغط الذي تظهر عنده أول فقاعة غاز عند ثبات درجة الحرارة.",
+a5:"فوق Pb: نفط <b>غير مشبَّع</b>، طور سائل واحد، ويأتي الإنتاج غالبًا من تمدّد السائل.",
+a6:"تحت Pb: نفط <b>مشبَّع</b> يتحرر منه الغاز، فينقص الغاز المذاب Rs ويقل Bo وترتفع اللزوجة.",
+a7:"مثال: نفط Pb = 3000 psi يكون غير مشبَّع عند 3500 psi، ومشبَّعًا مع غاز حر عند 2000 psi.",
+a8:"مخطط الضغط والحرارة (P-T)",a9:"داخل المنحنى يوجد طوران (سائل وغاز)، وخارجه طور واحد. موقع المكمن على المخطط يحدد نوع المائع:",
+a10:"حرارة المكمن أقل من الحرجة Tc: <b>نفط</b>",a11:"بين Tc وأعلى حرارة للمنحنى (cricondentherm): <b>غاز مكثّف</b>",a12:"أعلى من cricondentherm: <b>غاز</b>",a13:"جرّب بنفسك",
+b1:"اخفض الضغط وراقب الغاز",b2:"الضغط P",b3:"ضغط نقطة الفقاعة Pb (psi)",b4:"حالة النفط",b5:"الغاز الحر (توضيحي)",
+b6:"الرسم توضيحي، وكمية الغاز الفعلية تحتاج تحليل PVT مخبريًا.",c1:"اختبار سريع",
+s1:"غير مشبَّع (طور واحد)",s2:"مشبَّع (طوران)",ok:"إجابة صحيحة. ",no:"ليست صحيحة. ",sc:"نتيجتك: ",of:" من ",lg:"English"},
+en:{home:"Home",prev:"Previous",h1:"Phase Behavior",sub:"Unit 2 · Reservoir Fluid Properties · Lesson 2",t1:"Concept",t2:"Try it",t3:"Quiz",
+a1:"What happens to oil as pressure drops?",a2:"Reservoir oil carries dissolved gas under high pressure. As we produce, pressure falls, and at a certain point the gas starts coming out as bubbles.",
+a3:"Bubble point Pb",a4:"The pressure at which the first gas bubble appears at constant temperature.",
+a5:"Above Pb: <b>undersaturated</b> oil, a single liquid phase; production comes mainly from liquid expansion.",
+a6:"Below Pb: <b>saturated</b> oil releases gas, so dissolved gas Rs and Bo decrease and viscosity rises.",
+a7:"Example: oil with Pb = 3000 psi is undersaturated at 3500 psi, and saturated with free gas at 2000 psi.",
+a8:"Pressure–temperature (P–T) diagram",a9:"Inside the curve two phases coexist (liquid and gas); outside it there is one. The reservoir’s position on the diagram sets the fluid type:",
+a10:"Reservoir temperature below critical Tc: <b>oil</b>",a11:"Between Tc and the cricondentherm: <b>gas condensate</b>",a12:"Above the cricondentherm: <b>gas</b>",a13:"Try it yourself",
+b1:"Lower the pressure and watch the gas",b2:"Pressure P",b3:"Bubble point pressure Pb (psi)",b4:"Oil state",b5:"Free gas (illustrative)",
+b6:"The drawing is illustrative; the real gas amount needs a lab PVT analysis.",c1:"Quick quiz",
+s1:"Undersaturated (one phase)",s2:"Saturated (two phases)",ok:"Correct. ",no:"Not correct. ",sc:"Your score: ",of:" of ",lg:"العربية"}};
+var Q=[
+{q:["ما نقطة الفقاعة Pb؟","What is the bubble point Pb?"],o:[["الضغط الذي تظهر عنده أول فقاعة غاز","The pressure at which the first gas bubble appears"],["الضغط الذي يتبخر عنده النفط كله","The pressure at which all the oil vaporizes"],["أعلى ضغط في المكمن","The highest pressure in the reservoir"]],a:0,f:["تحدث عند هبوط الضغط مع ثبات الحرارة.","It occurs as pressure falls at constant temperature."]},
+{q:["النفط عند ضغط أعلى من Pb يكون:","Oil at a pressure above Pb is:"],o:[["مشبَّعًا وفيه غاز حر","Saturated with free gas"],["غير مشبَّع في طور سائل واحد","Undersaturated in a single liquid phase"],["غازًا مكثّفًا","A gas condensate"]],a:1,f:["كل الغاز لا يزال مذابًا في النفط.","All the gas is still dissolved in the oil."]},
+{q:["ماذا يحدث لـ Rs وBo عندما يهبط الضغط تحت Pb؟","What happens to Rs and Bo when pressure falls below Pb?"],o:[["يزدادان","Both increase"],["ينقصان","Both decrease"],["لا يتغيران","They do not change"]],a:1,f:["الغاز يخرج من النفط فيقل المذاب منه ويقل حجم السائل.","Gas leaves the oil, so less remains dissolved and the liquid shrinks."]},
+{q:["مكمن حرارته أعلى من cricondentherm. ما نوع مائعه؟","A reservoir is hotter than the cricondentherm. What is its fluid?"],o:[["غاز","Gas"],["نفط أسود","Black oil"],["غاز مكثّف","Gas condensate"]],a:0,f:["لا يتكوّن سائل مهما هبط الضغط عند هذه الحرارة.","No liquid forms however far pressure drops at this temperature."]}
+];
+var lang='ar',locked={},done=0,right=0;
+try{lang=localStorage.getItem('as27lang')||((navigator.language||'').slice(0,2)==='en'?'en':'ar')}catch(e){}
+function show(t){['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+$('go').onclick=function(){show('b')};
+function cell(){
+  var p=+$('pr').value,pb=+$('pb').value;if(!(pb>0))pb=1;
+  var gas=p>=pb?0:Math.min(0.8,(pb-p)/pb*0.9),gh=130*gas;
+  var s='<rect x="50" y="10" width="100" height="140" rx="8" fill="var(--bg)" stroke="var(--mute)" stroke-width="3"/>'+
+   '<rect x="53" y="'+(150-130)+'" width="94" height="'+gh+'" fill="var(--gas)"/>'+
+   '<rect x="53" y="'+(20+gh)+'" width="94" height="'+(130-gh)+'" fill="var(--oil)"/>';
+  if(gas>0)for(var i=0;i<6;i++)s+='<circle cx="'+(65+i*14)+'" cy="'+(20+gh+14+(i%2)*14)+'" r="4" fill="var(--gas)"/>';
+  s+='<rect x="53" y="6" width="94" height="6" fill="var(--mute)"/>';
+  $('cell').innerHTML=s;
+  $('prv').textContent=p+' psi';
+  $('st').textContent=T[lang][gas>0?'s2':'s1'];
+  $('gf').textContent=Math.round(gas/0.8*100*0.8)+'%';
+}
+function quiz(){
+  var qz=$('quiz');qz.innerHTML='';done=0;right=0;$('score').textContent='';
+  Q.forEach(function(it,i){
+    var d=document.createElement('div');d.className='q';
+    var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q[lang==='ar'?0:1];d.appendChild(p);
+    var fb=document.createElement('div');fb.className='fb';var lk=false,k=lang==='ar'?0:1;
+    it.o.forEach(function(o,j){
+      var b=document.createElement('button');b.className='opt';b.textContent=o[k];
+      b.onclick=function(){if(lk)return;lk=true;var ok=j===it.a;b.classList.add(ok?'ok':'no');if(ok)right++;
+        fb.textContent=T[lang][ok?'ok':'no']+it.f[k];done++;
+        if(done===Q.length)$('score').textContent=T[lang].sc+right+T[lang].of+Q.length};
+      d.appendChild(b)});
+    d.appendChild(fb);qz.appendChild(d)});
+}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=T[lang][e.dataset.i]});
+  $('lg').textContent=T[lang].lg;document.querySelector('a[data-i=prev]').href=lang==='en'?'fluid-properties-en.html':'fluid-properties.html';cell();quiz();
+}
+$('lg').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('as27lang',lang)}catch(e){}render()};
+$('pr').oninput=cell;
+$('pb').addEventListener('input',function(){var i=$('pb'),v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632});if(v!==i.value)i.value=v});
+$('pb').oninput=cell;
+render();
+</script>
+</body>
+</html>

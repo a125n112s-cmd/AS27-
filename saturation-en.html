@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Fluid Saturation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--water:#8fc3d6;--gas:#efe3a0;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--grain:#b08f58;--grain2:#8a6c3b;--oil:#120a04;--water:#3f7f95;--gas:#7a7040;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.sub{color:var(--mute);margin-bottom:16px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.2rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.sim{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.legend{display:flex;gap:14px;font-size:.85rem;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
+.out span{color:var(--mute);font-size:.85rem}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}.pn a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px}.pn .sp{flex:1}html[dir=ltr] .out b{text-align:left}</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html">Home</a><a href="permeability-en.html">Previous</a><a href="fluid-properties-en.html">Next</a><span class="sp"></span><a href="saturation.html" onclick="try{localStorage.setItem('as27lang','ar')}catch(e){}">العربية</a></div>
+<h1>Fluid Saturation</h1>
+<p class="sub">Unit 1 · Rock Properties · Lesson 3 of 3</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a">Concept</button>
+<button role="tab" aria-selected="false" data-t="b">Try it</button>
+<button role="tab" aria-selected="false" data-t="c">Quiz</button>
+</nav>
+
+<section id="a">
+<h2>What fills the pores?</h2>
+<p>Pores do not hold only oil, but a mixture of oil, water and gas. <b>Saturation</b> is the fraction of the pore volume occupied by each fluid.</p>
+<div class="eq">So = Vo ÷ Vp</div>
+<ul>
+<li><b>So:</b> oil saturation</li>
+<li><b>Sw:</b> water saturation</li>
+<li><b>Sg:</b> gas saturation</li>
+</ul>
+<p>Saturations are calculated from the pore volume, not the rock volume, and always add up to 100%:</p>
+<div class="eq">So + Sw + Sg = 1</div>
+<h2 class="m">Why is there water with the oil?</h2>
+<p>The pores were originally full of water, then oil migrated in and displaced only part of it. Some water stayed stuck to the grain surfaces and in the tiny pores, and is called <b>connate water (Swc)</b>, usually between 10 and 30% in good reservoirs.</p>
+<h2 class="m">Important saturations</h2>
+<ul>
+<li><b>Swc:</b> the least water that cannot be displaced from the rock.</li>
+<li><b>Sor:</b> oil left after displacement by water, which does not come out easily. This is why recovery is never 100%.</li>
+<li><b>Sg:</b> gas collects at the top of the reservoir (gas cap) because it is the lightest, then oil, then water at the bottom.</li>
+</ul>
+<h2 class="m">Original oil in place</h2>
+<p>We calculate the oil present before production (OOIP) in field units:</p>
+<div class="eq">N = 7758 · A · h · φ · So ÷ Bo</div>
+<p><b>A</b> area (acre), <b>h</b> thickness (ft), <b>Bo</b> oil formation volume factor (RB/STB), and N is in STB. The number 7758 is the number of bbl in one acre-ft.</p>
+<h2 class="m">Worked example</h2>
+<p>A = 100 acre, h = 20 ft, φ = 0.2, So = 0.7, Bo = 1.2<br>N = (7758 × 100 × 20 × 0.2 × 0.7) ÷ 1.2 = <b>1,810,200 STB</b></p>
+<button class="opt go" data-go="b">Try it yourself</button>
+</section>
+
+<section id="b" hidden>
+<h2>Change the saturations and watch the pores</h2>
+<svg id="rock" class="sim" viewBox="0 0 320 240" role="img" aria-label="Rock grains and their pores filled with gas, oil and water"></svg>
+<div class="legend"><span><i style="background:var(--gas)"></i>Gas</span><span><i style="background:var(--oil)"></i>Oil</span><span><i style="background:var(--water)"></i>Water</span></div>
+<label for="phi"><span>Porosity φ</span><span id="phiv"></span></label>
+<input id="phi" type="range" min="12" max="35" value="22">
+<label for="sw"><span>Water saturation Sw</span><span id="swv"></span></label>
+<input id="sw" type="range" min="10" max="100" value="30">
+<label for="sg"><span>Gas saturation Sg</span><span id="sgv"></span></label>
+<input id="sg" type="range" min="0" max="90" value="0">
+<div class="out">
+<div><span>Oil saturation So</span><b id="so"></b></div>
+<div><span>Sum of saturations</span><b>100%</b></div>
+</div>
+<h2 class="m">Calculate original oil in place (OOIP)</h2>
+<p class="sub">The calculation uses φ and So from above.</p>
+<label for="ar"><span>Area A (acre)</span></label>
+<input id="ar" type="number" min="0" value="100">
+<label for="ht"><span>Thickness h (ft)</span></label>
+<input id="ht" type="number" min="0" value="20">
+<label for="bo"><span>Formation volume factor Bo</span></label>
+<input id="bo" type="number" min="1" step="0.01" value="1.2">
+<label for="sor"><span>Residual oil Sor (%)</span></label>
+<input id="sor" type="number" min="0" max="100" value="25">
+<div class="out">
+<div><span>OOIP (STB)</span><b id="n"></b></div>
+<div><span>Displaceable fraction</span><b id="rf"></b></div>
+</div>
+<p id="nw" class="fb"></p>
+</section>
+
+<section id="c" hidden>
+<h2>Quick quiz</h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+<footer>
+<a href="porosity-en.html">Lesson 1: Porosity</a> ·
+<a href="permeability-en.html">Lesson 2: Permeability</a>
+</footer>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.inputMode='decimal';i.dir='ltr';i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+var tabs=document.querySelectorAll('nav button');
+function show(t){
+  ['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelector('[data-go]').onclick=function(){show('b')};
+
+var S=40;
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function draw(){
+  var phi=+$('phi').value,sw=+$('sw').value;
+  $('sg').max=100-sw;
+  if(+$('sg').value>100-sw)$('sg').value=100-sw;
+  var sg=+$('sg').value,so=100-sw-sg;
+  var r=S*Math.sqrt((1-phi/100)/Math.PI);
+  var gh=240*sg/100,oh=240*so/100;
+  var g='<rect width="320" height="240" fill="var(--water)"/>'+
+    '<rect width="320" height="'+(gh+oh)+'" fill="var(--oil)"/>'+
+    '<rect width="320" height="'+gh+'" fill="var(--gas)"/>';
+  for(var y=0;y<6;y++)for(var x=0;x<8;x++){
+    g+='<circle cx="'+(x*S+S/2)+'" cy="'+(y*S+S/2)+'" r="'+r.toFixed(1)+'" fill="var(--grain)" stroke="var(--grain2)" stroke-width="1.5"/>';
+  }
+  $('rock').innerHTML=g;
+  $('phiv').textContent=phi+'%';
+  $('swv').textContent=sw+'%';
+  $('sgv').textContent=sg+'%';
+  $('so').textContent=so+'%';
+  var A=+$('ar').value,h=+$('ht').value,bo=+$('bo').value,sor=+$('sor').value;
+  if(!(A>=0&&h>=0&&bo>=1)){$('n').textContent='\u2014';$('rf').textContent='\u2014';$('nw').textContent='Enter valid values (Bo must be at least 1).';return}
+  $('n').textContent=fmt(7758*A*h*(phi/100)*(so/100)/bo);
+  if(so<=0){$('rf').textContent='0%';$('nw').textContent='There is no oil at these saturations.';return}
+  var rf=Math.max(0,(so-sor)/so*100);
+  $('rf').textContent=rf.toFixed(0)+'%';
+  $('nw').textContent=so<=sor?'Oil saturation is less than or equal to Sor, so it cannot be displaced by water.':'';
+}
+['phi','sw','sg','ar','ht','bo','sor'].forEach(function(i){$(i).oninput=draw});
+draw();
+
+var QS=[
+ {q:'What is the sum of oil, water and gas saturations in the pores?',o:['50%','100%','Depends on the rock'],a:1,f:'The pores are always full, so the saturations add up to 100%.'},
+ {q:'Pore volume is 1000 m³, of which 600 m³ is oil and 400 m³ is water. What is So?',o:['40%','60%','100%'],a:1,f:'So = 600 ÷ 1000 = 60%.'},
+ {q:'What does connate water Swc represent?',o:['Water that can be fully displaced','The least water that stays in the rock and is not displaced','Water pumped for injection'],a:1,f:'It sticks to the grain surfaces and stays in the tiny pores.'},
+ {q:'A = 40 acre, h = 10 ft, φ = 0.25, So = 0.7, Bo = 1.25. Approximately what is OOIP?',o:['434,000 STB','543,000 STB','54,000 STB'],a:0,f:'N = 7758 × 40 × 10 × 0.25 × 0.7 ÷ 1.25 ≈ 434,448 STB.'},
+ {q:'Why is recovery by water displacement not 100%?',o:['Because water does not enter the pores','Because part of the oil remains (Sor) and is not displaced','Because gas fills all the pores'],a:1,f:'Residual oil Sor is trapped in the rock after the water passes.'},
+ {q:'Where does free gas collect in the reservoir?',o:['At the bottom','In the middle','At the top, above the oil'],a:2,f:'Gas is the lightest fluid, so it rises and forms the gas cap.'}
+];
+var done=0,right=0,qz=$('quiz');
+QS.forEach(function(it,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var locked=false;
+  it.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){
+      if(locked)return;locked=true;
+      var ok=j===it.a;
+      b.classList.add(ok?'ok':'no');
+      if(ok)right++;
+      fb.textContent=(ok?'Correct. ':'Not correct. ')+it.f;
+      done++;
+      if(done===QS.length)$('score').textContent='Your score: '+right+' of '+QS.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qz.appendChild(d);
+});
+</script>
+</body>
+</html>

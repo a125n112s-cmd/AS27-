@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Permeability and Darcy’s Law</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--grain:#8a6c3b;--grain2:#6e5530;--oil:#e0a35a;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.25rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.sim{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
+.out span{color:var(--mute);font-size:.85rem}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--grad);color:#fff;font-weight:400}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tr.on td{background:var(--grad);color:#fff}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}.pn a{color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px}.pn .sp{flex:1}html[dir=ltr] .out b{text-align:left}</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html">Home</a><a href="porosity-en.html">Previous</a><a href="saturation-en.html">Next</a><span class="sp"></span><a href="permeability.html" onclick="try{localStorage.setItem('as27lang','ar')}catch(e){}">العربية</a></div>
+<h1>Permeability and Darcy’s Law</h1>
+<p class="sub">Unit 1 · Rock Properties · Lesson 2 of 3</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a">Concept</button>
+<button role="tab" aria-selected="false" data-t="b">Try it</button>
+<button role="tab" aria-selected="false" data-t="c">Quiz</button>
+</nav>
+
+<section id="a">
+<h2>Can the oil get out?</h2>
+<p>Porosity tells us how much oil the rock can hold, while <b>permeability</b> tells us how easily it flows through the rock. A rock with high porosity and isolated voids produces nothing.</p>
+<h2 class="m">Darcy’s Law</h2>
+<p>The French engineer Henry Darcy formulated this law in 1856 after experiments on filtering water through sand.</p>
+<div class="eq">q = (k · A · ΔP) ÷ (μ · L)</div>
+<ul>
+<li><b>q:</b> flow rate (cm³/s)</li>
+<li><b>k:</b> permeability (D)</li>
+<li><b>A:</b> cross-sectional area (cm²)</li>
+<li><b>ΔP:</b> pressure difference across the sample (atm)</li>
+<li><b>μ:</b> fluid viscosity (cP)</li>
+<li><b>L:</b> sample length (cm)</li>
+</ul>
+<p>The result makes sense: flow rises with permeability, area and pressure difference, and falls with viscosity and path length.</p>
+<h2 class="m">The Darcy unit</h2>
+<p>One Darcy (D) is the permeability of a rock through which 1 cm³/s of a fluid with a viscosity of 1 cP flows across an area of 1 cm² under a pressure difference of 1 atm/cm. Reservoir rocks are usually much smaller, so we use <b>milliDarcy (mD)</b>, which is one thousandth of a Darcy.</p>
+<h2 class="m">Types of permeability</h2>
+<ul>
+<li><b>Absolute:</b> when a single fluid fills all the pores.</li>
+<li><b>Effective:</b> the permeability of the rock to one fluid when more than one fluid is present (oil and water, for example).</li>
+<li><b>Relative:</b> effective ÷ absolute, ranging between 0 and 1.</li>
+</ul>
+<h2 class="m">What raises permeability?</h2>
+<ul>
+<li>Larger, well-sorted grains.</li>
+<li>Cracks and fractures in the rock.</li>
+<li>Less cement and clay between the grains.</li>
+</ul>
+<h2 class="m">Worked example</h2>
+<p>A sample 10 cm long with an area of 5 cm² and a permeability of 200 mD (= 0.2 D), through which a fluid of viscosity 1 cP flows under a pressure difference of 2 atm.<br>q = (0.2 × 5 × 2) ÷ (1 × 10) = <b>0.2 cm³/s</b></p>
+<p class="sub">The law assumes steady linear flow of a single fluid in a homogeneous rock.</p>
+<button class="opt go" data-go="b">Try it yourself</button>
+</section>
+
+<section id="b" hidden>
+<h2>See the effect of each factor</h2>
+<svg id="core" class="sim" viewBox="0 0 320 130" role="img" aria-label="Oil flowing through a rock sample">
+<rect x="50" y="25" width="220" height="80" rx="6" fill="var(--grain)" opacity=".45" stroke="var(--grain2)" stroke-width="2"/>
+<g id="dots"></g>
+<text x="12" y="70" font-size="11" fill="var(--mute)">P₁</text>
+<text x="290" y="70" font-size="11" fill="var(--mute)">P₂</text>
+</svg>
+<p class="sub" style="margin-top:8px">The speed of the dots reflects the flow rate. The sample area is fixed at 5 cm².</p>
+<label for="k"><span>Permeability k</span><span id="kv"></span></label>
+<input id="k" type="range" min="0" max="3.5" step="0.01" value="2">
+<label for="dp"><span>Pressure difference ΔP</span><span id="dpv"></span></label>
+<input id="dp" type="range" min="1" max="10" step="0.5" value="3">
+<label for="mu"><span>Fluid viscosity μ</span><span id="muv"></span></label>
+<input id="mu" type="range" min="0.5" max="50" step="0.5" value="1">
+<label for="len"><span>Sample length L</span><span id="lv"></span></label>
+<input id="len" type="range" min="5" max="30" step="1" value="10">
+<div class="out">
+<div><span>Flow rate q</span><b id="q"></b></div>
+<div><span>Permeability class</span><b id="cls" style="font-size:1rem"></b></div>
+</div>
+<h2 class="m">Permeability classification</h2>
+<p class="sub">The matching row is highlighted according to the k value above.</p>
+<table id="gt">
+<tr data-lo="0" data-hi="1"><td>Less than 1 mD</td><td>Very poor (tight)</td></tr>
+<tr data-lo="1" data-hi="15"><td>1 – 15 mD</td><td>Poor</td></tr>
+<tr data-lo="15" data-hi="50"><td>15 – 50 mD</td><td>Fair</td></tr>
+<tr data-lo="50" data-hi="250"><td>50 – 250 mD</td><td>Good</td></tr>
+<tr data-lo="250" data-hi="1000"><td>250 – 1000 mD</td><td>Very good</td></tr>
+<tr data-lo="1000" data-hi="1e9"><td>More than 1000 mD</td><td>Excellent</td></tr>
+</table>
+<h2 class="m">Calculate permeability from a lab experiment</h2>
+<p>Measure the flow rate through a core sample, and you get k = (q · μ · L) ÷ (A · ΔP).</p>
+<label for="cq"><span>Flow rate q (cm³/s)</span></label>
+<input id="cq" type="number" min="0" step="0.01" value="0.2">
+<label for="cm"><span>Viscosity μ (cP)</span></label>
+<input id="cm" type="number" min="0" step="0.1" value="1">
+<label for="cl"><span>Length L (cm)</span></label>
+<input id="cl" type="number" min="0" step="0.1" value="10">
+<label for="ca"><span>Area A (cm²)</span></label>
+<input id="ca" type="number" min="0" step="0.1" value="5">
+<label for="cp"><span>Pressure difference ΔP (atm)</span></label>
+<input id="cp" type="number" min="0" step="0.1" value="2">
+<div class="out">
+<div><span>Permeability</span><b id="ck"></b></div>
+<div><span>Darcy (D)</span><b id="cd"></b></div>
+</div>
+<p id="cw" class="fb"></p>
+</section>
+
+<section id="c" hidden>
+<h2>Quick quiz</h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.inputMode='decimal';i.dir='ltr';i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+var tabs=document.querySelectorAll('nav button');
+function show(t){
+  ['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelector('[data-go]').onclick=function(){show('b')};
+
+var NS='http://www.w3.org/2000/svg',dots=[],speed=1,K=100,Q=0;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(var i=0;i<16;i++){
+  var c=document.createElementNS(NS,'circle');
+  c.setAttribute('r','5');c.setAttribute('fill','var(--oil)');
+  var d={el:c,x:60+(i%8)*26,y:38+Math.floor(i/8)*34+(i%3)*6};
+  c.setAttribute('cx',d.x);c.setAttribute('cy',d.y);
+  $('dots').appendChild(c);dots.push(d);
+}
+function step(){
+  dots.forEach(function(d){
+    d.x+=speed;if(d.x>262)d.x=58;
+    d.el.setAttribute('cx',d.x);
+  });
+  if(!reduce)requestAnimationFrame(step);
+}
+function fmt(n){return n>=100?Math.round(n).toLocaleString('en-US'):n>=1?n.toFixed(1):n.toFixed(3)}
+function grade(k){return k<1?'Very poor':k<15?'Poor':k<50?'Fair':k<250?'Good':k<1000?'Very good':'Excellent'}
+function draw(){
+  K=Math.pow(10,+$('k').value);
+  var dp=+$('dp').value,mu=+$('mu').value,L=+$('len').value;
+  Q=(K/1000)*5*dp/(mu*L);
+  speed=0.1+2.4*Math.min(1,Math.log10(1+Q*200)/3);
+  $('kv').textContent=fmt(K)+' mD';
+  $('dpv').textContent=dp+' atm';
+  $('muv').textContent=mu+' cP';
+  $('lv').textContent=L+' cm';
+  $('q').textContent=Q<0.001?Q.toExponential(1):fmt(Q)+' cm³/s';
+  $('cls').textContent=grade(K);
+  document.querySelectorAll('#gt tr').forEach(function(r){r.className=(K>=+r.dataset.lo&&K<+r.dataset.hi)?'on':''});
+}
+['k','dp','mu','len'].forEach(function(i){$(i).oninput=draw});
+function lab(){
+  var q=+$('cq').value,m=+$('cm').value,l=+$('cl').value,a=+$('ca').value,p=+$('cp').value;
+  if(a<=0||p<=0||q<0||m<=0||l<=0){$('ck').textContent='\u2014';$('cd').textContent='\u2014';$('cw').textContent='Enter positive values in all fields.';return}
+  var kd=q*m*l/(a*p);
+  $('ck').textContent=fmt(kd*1000)+' mD';
+  $('cd').textContent=kd.toFixed(3)+' D';
+  $('cw').textContent='Class: '+grade(kd*1000);
+}
+['cq','cm','cl','ca','cp'].forEach(function(i){$(i).oninput=lab});
+draw();lab();step();
+
+var QS=[
+ {q:'Which unit is commonly used to measure the permeability of reservoir rocks?',o:['mD (milliDarcy)','Pascal (Pa)','cm³/s'],a:0,f:'The D is large, so we use mD for reservoir rocks.'},
+ {q:'If the pressure difference doubles with everything else constant, the flow rate:',o:['Halves','Doubles','Does not change'],a:1,f:'Flow is directly proportional to ΔP in Darcy’s law.'},
+ {q:'What happens to flow when moving from light oil to heavy oil (higher viscosity)?',o:['Increases','Decreases','Does not change'],a:1,f:'Viscosity is in the denominator, so a higher viscosity reduces flow.'},
+ {q:'A sample: k = 100 mD, A = 10 cm², ΔP = 3 atm, μ = 2 cP, L = 15 cm. What is q?',o:['0.1 cm³/s','1.0 cm³/s','0.01 cm³/s'],a:0,f:'q = (0.1 × 10 × 3) ÷ (2 × 15) = 3 ÷ 30 = 0.1 cm³/s.'},
+ {q:'A shale has 30% porosity and 0.1 mD permeability. What do we conclude?',o:['Oil will flow out of it easily','High porosity does not mean high permeability','The data are contradictory'],a:1,f:'Its voids are small and isolated, so it stores fluid but does not let it flow.'},
+ {q:'What is relative permeability?',o:['Effective ÷ absolute','Absolute ÷ porosity','Effective × viscosity'],a:0,f:'Its value is between 0 and 1, and it shows each fluid’s share of the rock’s ability to conduct flow.'}
+];
+var done=0,right=0,qz=$('quiz');
+QS.forEach(function(it,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var locked=false;
+  it.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){
+      if(locked)return;locked=true;
+      var ok=j===it.a;
+      b.classList.add(ok?'ok':'no');
+      if(ok)right++;
+      fb.textContent=(ok?'Correct. ':'Not correct. ')+it.f;
+      done++;
+      if(done===QS.length)$('score').textContent='Your score: '+right+' of '+QS.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qz.appendChild(d);
+});
+</script>
+</body>
+</html>
