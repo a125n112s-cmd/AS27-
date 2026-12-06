@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>هندسة النفط 101 · خواص الموائع</title>
+<title>Petroleum Engineering · خواص الموائع</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
 <style>
-:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--accent:#0f6b7a;--ok:#1d7a4a;--bad:#b3392f;
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--accent:#4fb6c6;--ok:#58c58a;--bad:#ef7a6f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
 h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
@@ -21,7 +21,7 @@ a{color:var(--accent)}
 .sub{color:var(--mute);margin-bottom:16px}
 nav{display:flex;gap:6px;margin-bottom:14px}
 nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 section[hidden]{display:none}
@@ -38,13 +38,13 @@ ul{padding-inline-start:20px;margin:0 0 12px}
 li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse}
 td{padding:7px 10px;border-bottom:1px solid var(--line)}
-tr.on td{background:var(--accent);color:#fff}
+tr.on td{background:var(--grad);color:#fff}
 .q{margin-bottom:18px}
 .q p{font-weight:400}
 .opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
 .opt.ok{border-color:var(--ok);color:var(--ok)}
 .opt.no{border-color:var(--bad);color:var(--bad)}
-.go{text-align:center;background:var(--accent);color:#fff;border:0}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
 .fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
 .score{font-weight:600;color:var(--accent)}
 footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
@@ -75,7 +75,7 @@ footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
 </ul>
 <p>مثال: SG = 0.85 → API = 141.5 ÷ 0.85 − 131.5 ≈ <b>35°</b> (نفط خفيف).</p>
 <h2 class="m">2) اللزوجة μ</h2>
-<p>هي مقاومة المائع للجريان وتُقاس بالسنتي بواز (cP). تظهر في المقام في قانون دارسي، فكلما زادت قلّ التدفق. ترتفع اللزوجة مع قلّة الغاز المذاب، وتنخفض بارتفاع الحرارة.</p>
+<p>هي مقاومة المائع للجريان وتُقاس بوحدة cP. تظهر في المقام في قانون دارسي، فكلما زادت قلّ التدفق. ترتفع اللزوجة مع قلّة الغاز المذاب، وتنخفض بارتفاع الحرارة.</p>
 <ul>
 <li>الماء: نحو 1 cP</li>
 <li>النفط الخفيف: من 1 إلى 5 cP تقريبًا</li>
@@ -84,10 +84,10 @@ footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
 <h2 class="m">3) معامل حجم التكوين Bo</h2>
 <p>عند رفع النفط إلى السطح يتحرر منه الغاز المذاب وينكمش. Bo يقارن الحجمين:</p>
 <div class="eq">Bo = V<sub>المكمن</sub> ÷ V<sub>السطح</sub></div>
-<p>وحدته برميل مكمني لكل برميل في خزان السطح (RB/STB)، وقيمته أكبر من 1 دائمًا. مثال: Bo = 1.3 يعني أن 1.3 برميل من نفط المكمن تعطي 1 برميل سطحي.</p>
+<p>وحدته RB/STB (reservoir barrel لكل stock-tank barrel)، وقيمته أكبر من 1 دائمًا. مثال: Bo = 1.3 يعني أن 1.3 RB من نفط المكمن تعطي 1 STB.</p>
 <h2 class="m">4) نسبة الغاز إلى النفط GOR</h2>
-<p>هي كمية الغاز المنتج لكل برميل نفط، وتُقاس بالقدم المكعب القياسي لكل برميل (scf/STB). تساعد على تصنيف المكمن: نفط أسود، نفط متطاير، أو غاز مكثّف.</p>
-<p>النقطة التي يبدأ عندها الغاز بالتحرر من النفط تُسمّى <b>ضغط نقطة الفقاعة Pb</b>.</p>
+<p>هي كمية الغاز المنتج لكل STB من النفط، وتُقاس بوحدة scf/STB. تساعد على تصنيف المكمن: نفط أسود، نفط متطاير، أو غاز مكثّف.</p>
+<p>النقطة التي يبدأ عندها الغاز بالتحرر من النفط تُcmّى <b>ضغط نقطة الفقاعة Pb</b>.</p>
 <button class="opt go" data-go="b">جرّب بنفسك</button>
 </section>
 
@@ -117,9 +117,9 @@ footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
 <p id="bw" class="fb"></p>
 
 <h2 class="m">نسبة الغاز إلى النفط GOR</h2>
-<label for="qg"><span>إنتاج الغاز (Mscf/يوم)</span></label>
+<label for="qg"><span>إنتاج الغاز (Mscf/day)</span></label>
 <input id="qg" type="number" min="0" value="600">
-<label for="qo"><span>إنتاج النفط (STB/يوم)</span></label>
+<label for="qo"><span>إنتاج النفط (STB/day)</span></label>
 <input id="qo" type="number" min="0" value="400">
 <div class="out">
 <div><span>GOR (scf/STB)</span><b id="gor"></b></div>
@@ -197,9 +197,9 @@ api();bo();gor();
 var QS=[
  {q:'نفط كثافته النوعية 0.85. ما درجة API التقريبية؟',o:['35\u00b0','25\u00b0','45\u00b0'],a:0,f:'141.5 ÷ 0.85 − 131.5 ≈ 35°.'},
  {q:'ماذا تعني درجة API الأعلى؟',o:['نفط أثقل','نفط أخف','نفط أكثر لزوجة دائمًا'],a:1,f:'API ترتفع كلما انخفضت الكثافة النوعية، فالنفط أخف.'},
- {q:'Bo = 1.3. كم برميلًا سطحيًا تعطي 1000 برميل مكمني؟',o:['1300','1000','769'],a:2,f:'1000 ÷ 1.3 ≈ 769 STB.'},
+ {q:'Bo = 1.3. كم STB تعطي 1000 RB؟',o:['1300','1000','769'],a:2,f:'1000 ÷ 1.3 ≈ 769 STB.'},
  {q:'لماذا تكون قيمة Bo أكبر من 1؟',o:['لأن النفط يحتوي غازًا مذابًا يتحرر عند السطح فينكمش','لأن الماء يمتص النفط','لأن الضغط على السطح أعلى'],a:0,f:'تحرر الغاز عند انخفاض الضغط يقلل حجم السائل المتبقي.'},
- {q:'إنتاج 600 Mscf/يوم غاز و400 STB/يوم نفط. كم GOR، وما النوع؟',o:['1,500 scf/STB، نفط أسود','15,000 scf/STB، غاز مكثّف','150 scf/STB، غاز جاف'],a:0,f:'GOR = 600 × 1000 ÷ 400 = 1,500 scf/STB، وهو أقل من 2,000.'},
+ {q:'إنتاج 600 Mscf/day غاز و400 STB/day نفط. كم GOR، وما النوع؟',o:['1,500 scf/STB، نفط أسود','15,000 scf/STB، غاز مكثّف','150 scf/STB، غاز جاف'],a:0,f:'GOR = 600 × 1000 ÷ 400 = 1,500 scf/STB، وهو أقل من 2,000.'},
  {q:'ماذا يحدث للزوجة النفط عند رفع درجة حرارته؟',o:['ترتفع','تنخفض','لا تتغير'],a:1,f:'تقلّ لزوجة السوائل بارتفاع الحرارة، ولذلك يُستعمل التسخين للنفط الثقيل.'}
 ];
 var done=0,right=0,qz=$('quiz');

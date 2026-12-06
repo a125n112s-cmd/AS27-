@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>هندسة النفط 101 · النفاذية وقانون دارسي</title>
+<title>Petroleum Engineering · النفاذية وقانون دارسي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
 <style>
-:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--accent:#0f6b7a;--ok:#1d7a4a;--bad:#b3392f;
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--grain:#8a6c3b;--grain2:#6e5530;--oil:#e0a35a;--accent:#4fb6c6;--ok:#58c58a;--bad:#ef7a6f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--grain:#8a6c3b;--grain2:#6e5530;--oil:#e0a35a;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
 h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
@@ -20,7 +20,7 @@ p{margin:0 0 12px}
 .sub{color:var(--mute);margin-bottom:16px}
 nav{display:flex;gap:6px;margin-bottom:14px}
 nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 section[hidden]{display:none}
@@ -33,18 +33,18 @@ input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--li
 .out div{background:var(--bg);border-radius:10px;padding:10px 12px}
 .out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
 .out span{color:var(--mute);font-size:.85rem}
-.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--accent);color:#fff;font-weight:400}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--grad);color:#fff;font-weight:400}
 ul{padding-inline-start:20px;margin:0 0 12px}
 li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse}
 td{padding:7px 10px;border-bottom:1px solid var(--line)}
-tr.on td{background:var(--accent);color:#fff}
+tr.on td{background:var(--grad);color:#fff}
 .q{margin-bottom:18px}
 .q p{font-weight:400}
 .opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
 .opt.ok{border-color:var(--ok);color:var(--ok)}
 .opt.no{border-color:var(--bad);color:var(--bad)}
-.go{text-align:center;background:var(--accent);color:#fff;border:0}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
 .fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
 .score{font-weight:600;color:var(--accent)}
 </style>
@@ -66,16 +66,16 @@ tr.on td{background:var(--accent);color:#fff}
 <p>وضع المهندس الفرنسي هنري دارسي هذا القانون عام 1856 بعد تجارب على ترشيح المياه عبر الرمل.</p>
 <div class="eq">q = (k · A · ΔP) ÷ (μ · L)</div>
 <ul>
-<li><b>q:</b> معدل التدفق (سم³/ثانية)</li>
-<li><b>k:</b> النفاذية (دارسي)</li>
-<li><b>A:</b> مساحة المقطع (سم²)</li>
-<li><b>ΔP:</b> فرق الضغط بين طرفي العينة (ض.ج)</li>
-<li><b>μ:</b> لزوجة المائع (سنتي بواز)</li>
-<li><b>L:</b> طول العينة (سم)</li>
+<li><b>q:</b> معدل التدفق (cm³/s)</li>
+<li><b>k:</b> النفاذية (D)</li>
+<li><b>A:</b> مساحة المقطع (cm²)</li>
+<li><b>ΔP:</b> فرق الضغط بين طرفي العينة (atm)</li>
+<li><b>μ:</b> لزوجة المائع (cP)</li>
+<li><b>L:</b> طول العينة (cm)</li>
 </ul>
 <p>النتيجة منطقية: يزيد التدفق مع النفاذية والمساحة وفرق الضغط، ويقل مع اللزوجة وطول المسار.</p>
-<h2 class="m">وحدة الدارسي</h2>
-<p>الدارسي الواحد هو نفاذية صخر يمرّ فيه 1 سم³/ثانية من مائع لزوجته 1 سنتي بواز، عبر مساحة 1 سم² وتحت فرق ضغط 1 ض.ج لكل سم. الصخور المكمنية عادةً أصغر بكثير، فنستعمل <b>الملي دارسي (mD)</b>، وهو جزء من ألف.</p>
+<h2 class="m">وحدة Darcy</h2>
+<p>الـ Darcy (D) الواحد هو نفاذية صخر يمرّ فيه 1 cm³/s من مائع لزوجته 1 cP، عبر مساحة 1 cm² وتحت فرق ضغط 1 atm/cm. الصخور المكمنية عادةً أصغر بكثير، فنستعمل <b>milliDarcy (mD)</b>، وهو جزء من ألف.</p>
 <h2 class="m">أنواع النفاذية</h2>
 <ul>
 <li><b>المطلقة:</b> عندما يملأ مائع واحد كل المسامات.</li>
@@ -89,7 +89,7 @@ tr.on td{background:var(--accent);color:#fff}
 <li>قلة التسمنت والطين بين الحبيبات.</li>
 </ul>
 <h2 class="m">مثال محلول</h2>
-<p>عينة طولها 10 سم ومساحتها 5 سم² ونفاذيتها 200 mD (= 0.2 دارسي)، يمرّ فيها مائع لزوجته 1 سنتي بواز تحت فرق ضغط 2 ض.ج.<br>q = (0.2 × 5 × 2) ÷ (1 × 10) = <b>0.2 سم³/ثانية</b></p>
+<p>عينة طولها 10 cm ومساحتها 5 cm² ونفاذيتها 200 mD (= 0.2 D)، يمرّ فيها مائع لزوجته 1 cP تحت فرق ضغط 2 atm.<br>q = (0.2 × 5 × 2) ÷ (1 × 10) = <b>0.2 cm³/s</b></p>
 <p class="sub">يفترض القانون جريانًا خطيًا ثابتًا لمائع واحد في صخر متجانس.</p>
 <button class="opt go" data-go="b">جرّب بنفسك</button>
 </section>
@@ -102,7 +102,7 @@ tr.on td{background:var(--accent);color:#fff}
 <text x="12" y="70" font-size="11" fill="var(--mute)">P₁</text>
 <text x="290" y="70" font-size="11" fill="var(--mute)">P₂</text>
 </svg>
-<p class="sub" style="margin-top:8px">سرعة النقاط تعبّر عن معدل التدفق. مساحة العينة ثابتة 5 سم².</p>
+<p class="sub" style="margin-top:8px">سرعة النقاط تعبّر عن معدل التدفق. مساحة العينة ثابتة 5 cm².</p>
 <label for="k"><span>النفاذية k</span><span id="kv"></span></label>
 <input id="k" type="range" min="0" max="3.5" step="0.01" value="2">
 <label for="dp"><span>فرق الضغط ΔP</span><span id="dpv"></span></label>
@@ -127,19 +127,19 @@ tr.on td{background:var(--accent);color:#fff}
 </table>
 <h2 class="m">احسب النفاذية من تجربة مختبر</h2>
 <p>قِس معدل التدفق عبر عينة لب، فتحصل على k = (q · μ · L) ÷ (A · ΔP).</p>
-<label for="cq"><span>معدل التدفق q (سم³/ث)</span></label>
+<label for="cq"><span>معدل التدفق q (cm³/s)</span></label>
 <input id="cq" type="number" min="0" step="0.01" value="0.2">
-<label for="cm"><span>اللزوجة μ (سنتي بواز)</span></label>
+<label for="cm"><span>اللزوجة μ (cP)</span></label>
 <input id="cm" type="number" min="0" step="0.1" value="1">
-<label for="cl"><span>الطول L (سم)</span></label>
+<label for="cl"><span>الطول L (cm)</span></label>
 <input id="cl" type="number" min="0" step="0.1" value="10">
-<label for="ca"><span>المساحة A (سم²)</span></label>
+<label for="ca"><span>المساحة A (cm²)</span></label>
 <input id="ca" type="number" min="0" step="0.1" value="5">
-<label for="cp"><span>فرق الضغط ΔP (ض.ج)</span></label>
+<label for="cp"><span>فرق الضغط ΔP (atm)</span></label>
 <input id="cp" type="number" min="0" step="0.1" value="2">
 <div class="out">
 <div><span>النفاذية</span><b id="ck"></b></div>
-<div><span>بالدارسي</span><b id="cd"></b></div>
+<div><span>Darcy (D)</span><b id="cd"></b></div>
 </div>
 <p id="cw" class="fb"></p>
 </section>
@@ -186,10 +186,10 @@ function draw(){
   Q=(K/1000)*5*dp/(mu*L);
   speed=0.1+2.4*Math.min(1,Math.log10(1+Q*200)/3);
   $('kv').textContent=fmt(K)+' mD';
-  $('dpv').textContent=dp+' ض.ج';
-  $('muv').textContent=mu+' سنتي بواز';
-  $('lv').textContent=L+' سم';
-  $('q').textContent=Q<0.001?Q.toExponential(1):fmt(Q)+' سم³/ث';
+  $('dpv').textContent=dp+' atm';
+  $('muv').textContent=mu+' cP';
+  $('lv').textContent=L+' cm';
+  $('q').textContent=Q<0.001?Q.toExponential(1):fmt(Q)+' cm³/s';
   $('cls').textContent=grade(K);
   document.querySelectorAll('#gt tr').forEach(function(r){r.className=(K>=+r.dataset.lo&&K<+r.dataset.hi)?'on':''});
 }
@@ -206,10 +206,10 @@ function lab(){
 draw();lab();step();
 
 var QS=[
- {q:'ما الوحدة الشائعة لقياس نفاذية الصخور المكمنية؟',o:['الملي دارسي (mD)','الباسكال (Pa)','سم³/ثانية'],a:0,f:'الدارسي كبير، لذلك نستعمل الملي دارسي للصخور المكمنية.'},
+ {q:'ما الوحدة الشائعة لقياس نفاذية الصخور المكمنية؟',o:['mD (milliDarcy)','الباسكال (Pa)','cm³/s'],a:0,f:'الـ D كبير، لذلك نستعمل mD للصخور المكمنية.'},
  {q:'إذا تضاعف فرق الضغط مع ثبات بقية العوامل، فإن معدل التدفق:',o:['يقل للنصف','يتضاعف','لا يتغير'],a:1,f:'التدفق يتناسب طرديًا مع ΔP في قانون دارسي.'},
  {q:'ماذا يحدث للتدفق عند الانتقال من نفط خفيف إلى نفط ثقيل (لزوجة أعلى)؟',o:['يزيد','يقل','لا يتغير'],a:1,f:'اللزوجة في المقام، فارتفاعها يقلل التدفق.'},
- {q:'عينة: k = 100 mD، A = 10 سم²، ΔP = 3 ض.ج، μ = 2 سنتي بواز، L = 15 سم. كم q؟',o:['0.1 سم³/ث','1.0 سم³/ث','0.01 سم³/ث'],a:0,f:'q = (0.1 × 10 × 3) ÷ (2 × 15) = 3 ÷ 30 = 0.1 سم³/ث.'},
+ {q:'عينة: k = 100 mD، A = 10 cm²، ΔP = 3 atm، μ = 2 cP، L = 15 cm. كم q؟',o:['0.1 cm³/s','1.0 cm³/s','0.01 cm³/s'],a:0,f:'q = (0.1 × 10 × 3) ÷ (2 × 15) = 3 ÷ 30 = 0.1 cm³/s.'},
  {q:'طفل مساميته 30% ونفاذيته 0.1 mD. ماذا نستنتج؟',o:['سيتدفق النفط منه بسهولة','المسامية العالية لا تعني نفاذية عالية','المعطيات متناقضة'],a:1,f:'فراغاته صغيرة ومعزولة، فهي تخزّن المائع ولا تسمح له بالجريان.'},
  {q:'ما النفاذية النسبية؟',o:['الفعّالة ÷ المطلقة','المطلقة ÷ المسامية','الفعّالة × اللزوجة'],a:0,f:'قيمتها بين 0 و1، وتبيّن حصة كل مائع من قدرة الصخر على التوصيل.'}
 ];

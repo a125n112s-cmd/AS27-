@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>هندسة النفط 101 · تشبّع الموائع</title>
+<title>Petroleum Engineering · تشبّع الموائع</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
 <style>
-:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--water:#8fc3d6;--gas:#efe3a0;--accent:#0f6b7a;--ok:#1d7a4a;--bad:#b3392f;
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--water:#8fc3d6;--gas:#efe3a0;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--grain:#b08f58;--grain2:#8a6c3b;--oil:#120a04;--water:#3f7f95;--gas:#7a7040;--accent:#4fb6c6;--ok:#58c58a;--bad:#ef7a6f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--grain:#b08f58;--grain2:#8a6c3b;--oil:#120a04;--water:#3f7f95;--gas:#7a7040;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
 h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
@@ -21,7 +21,7 @@ a{color:var(--accent)}
 .sub{color:var(--mute);margin-bottom:16px}
 nav{display:flex;gap:6px;margin-bottom:14px}
 nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 section[hidden]{display:none}
@@ -43,7 +43,7 @@ li{margin-bottom:6px}
 .opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
 .opt.ok{border-color:var(--ok);color:var(--ok)}
 .opt.no{border-color:var(--bad);color:var(--bad)}
-.go{text-align:center;background:var(--accent);color:#fff;border:0}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
 .fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
 .score{font-weight:600;color:var(--accent)}
 footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
@@ -81,9 +81,9 @@ footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
 <h2 class="m">النفط الأصلي في المكمن</h2>
 <p>نحسب النفط الموجود قبل الإنتاج (OOIP) بوحدات الحقل:</p>
 <div class="eq">N = 7758 · A · h · φ · So ÷ Bo</div>
-<p><b>A</b> المساحة (فدان)، <b>h</b> السماكة (قدم)، <b>Bo</b> معامل حجم تكوين النفط (برميل مكمني لكل برميل سطحي)، وN بالبرميل السطحي STB. الرقم 7758 هو عدد البراميل في الفدان-قدم.</p>
+<p><b>A</b> المساحة (acre)، <b>h</b> السماكة (ft)، <b>Bo</b> معامل حجم تكوين النفط (RB/STB)، وN بوحدة STB. الرقم 7758 هو عدد bbl في acre-ft الواحد.</p>
 <h2 class="m">مثال محلول</h2>
-<p>A = 100 فدان، h = 20 قدم، φ = 0.2، So = 0.7، Bo = 1.2<br>N = (7758 × 100 × 20 × 0.2 × 0.7) ÷ 1.2 = <b>1,810,200 برميل</b></p>
+<p>A = 100 acre، h = 20 ft، φ = 0.2، So = 0.7، Bo = 1.2<br>N = (7758 × 100 × 20 × 0.2 × 0.7) ÷ 1.2 = <b>1,810,200 STB</b></p>
 <button class="opt go" data-go="b">جرّب بنفسك</button>
 </section>
 
@@ -103,16 +103,16 @@ footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
 </div>
 <h2 class="m">احسب النفط الأصلي (OOIP)</h2>
 <p class="sub">يستعمل الحساب قيم φ وSo من الأعلى.</p>
-<label for="ar"><span>المساحة A (فدان)</span></label>
+<label for="ar"><span>المساحة A (acre)</span></label>
 <input id="ar" type="number" min="0" value="100">
-<label for="ht"><span>السماكة h (قدم)</span></label>
+<label for="ht"><span>السماكة h (ft)</span></label>
 <input id="ht" type="number" min="0" value="20">
 <label for="bo"><span>معامل الحجم Bo</span></label>
 <input id="bo" type="number" min="1" step="0.01" value="1.2">
 <label for="sor"><span>النفط المتبقي Sor (%)</span></label>
 <input id="sor" type="number" min="0" max="100" value="25">
 <div class="out">
-<div><span>OOIP (برميل)</span><b id="n"></b></div>
+<div><span>OOIP (STB)</span><b id="n"></b></div>
 <div><span>نسبة قابلة للإزاحة</span><b id="rf"></b></div>
 </div>
 <p id="nw" class="fb"></p>
@@ -173,9 +173,9 @@ draw();
 
 var QS=[
  {q:'ما مجموع تشبّعات النفط والماء والغاز في المسامات؟',o:['50%','100%','يختلف حسب الصخر'],a:1,f:'المسامات ممتلئة دائمًا، فمجموع التشبّعات 100%.'},
- {q:'حجم المسامات 1000 م³، منها 600 م³ نفط و400 م³ ماء. ما So؟',o:['40%','60%','100%'],a:1,f:'So = 600 ÷ 1000 = 60%.'},
+ {q:'حجم المسامات 1000 m³، منها 600 m³ نفط و400 m³ ماء. ما So؟',o:['40%','60%','100%'],a:1,f:'So = 600 ÷ 1000 = 60%.'},
  {q:'ماذا يمثّل الماء المتبقي Swc؟',o:['ماء يمكن إزاحته بالكامل','أقل ماء يبقى في الصخر ولا يُزاح','الماء المضخّ للحقن'],a:1,f:'يلتصق بسطوح الحبيبات ويبقى في المسامات الدقيقة.'},
- {q:'A = 40 فدان، h = 10 قدم، φ = 0.25، So = 0.7، Bo = 1.25. كم OOIP تقريبًا؟',o:['434,000 برميل','543,000 برميل','54,000 برميل'],a:0,f:'N = 7758 × 40 × 10 × 0.25 × 0.7 ÷ 1.25 ≈ 434,448 برميل.'},
+ {q:'A = 40 acre، h = 10 ft، φ = 0.25، So = 0.7، Bo = 1.25. كم OOIP تقريبًا؟',o:['434,000 STB','543,000 STB','54,000 STB'],a:0,f:'N = 7758 × 40 × 10 × 0.25 × 0.7 ÷ 1.25 ≈ 434,448 STB.'},
  {q:'لماذا لا يكون الاستخلاص بالإزاحة بالماء 100%؟',o:['لأن الماء لا يدخل المسامات','لأن جزءًا من النفط يبقى (Sor) ولا يُزاح','لأن الغاز يملأ كل المسامات'],a:1,f:'النفط المتبقي Sor محتجز في الصخر بعد مرور الماء.'},
  {q:'أين يتجمّع الغاز الحر في المكمن؟',o:['في الأسفل','في الوسط','في الأعلى فوق النفط'],a:2,f:'الغاز أخف الموائع، فيرتفع ويكوّن قبّة الغاز.'}
 ];

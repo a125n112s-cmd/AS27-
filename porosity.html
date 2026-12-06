@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>هندسة النفط 101 · المسامية</title>
+<title>Petroleum Engineering · المسامية</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
 <style>
-:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--water:#8fc3d6;--accent:#0f6b7a;--ok:#1d7a4a;--bad:#b3392f;
+:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--water:#8fc3d6;--accent:#5b3fd6;--ok:#1d7a4a;--bad:#b3392f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--grain:#b08f58;--grain2:#8a6c3b;--oil:#120a04;--water:#3f7f95;--accent:#4fb6c6;--ok:#58c58a;--bad:#ef7a6f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--grain:#b08f58;--grain2:#8a6c3b;--oil:#120a04;--water:#3f7f95;--accent:#4cc3ff;--ok:#58c58a;--bad:#ef7a6f}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
 h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
@@ -19,7 +19,7 @@ p{margin:0 0 12px}
 .sub{color:var(--mute);margin-bottom:16px}
 nav{display:flex;gap:6px;margin-bottom:14px}
 nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 section[hidden]{display:none}
@@ -32,7 +32,7 @@ input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--li
 .out div{background:var(--bg);border-radius:10px;padding:10px 12px}
 .out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
 .out span{color:var(--mute);font-size:.85rem}
-.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--accent);color:#fff;font-weight:400}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--grad);color:#fff;font-weight:400}
 .legend{display:flex;gap:14px;font-size:.85rem;color:var(--mute);margin-top:8px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
 .q{margin-bottom:18px}
@@ -45,7 +45,7 @@ ul{padding-inline-start:20px;margin:0 0 12px}
 li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse}
 td{padding:7px 10px;border-bottom:1px solid var(--line)}
-tr.on td{background:var(--accent);color:#fff}
+tr.on td{background:var(--grad);color:#fff}
 select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .score{font-weight:600;color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.opt{transition:border-color .2s}}
@@ -63,10 +63,10 @@ select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-r
 
 <section id="a">
 <h2>أين يختبئ النفط؟</h2>
-<p>النفط لا يوجد في بحيرات تحت الأرض، بل داخل فراغات صغيرة بين حبيبات الصخر، تُسمّى <b>المسامات</b>. المسامية تقيس حجم هذه الفراغات مقارنة بحجم الصخر كله.</p>
+<p>النفط لا يوجد في بحيرات تحت الأرض، بل داخل فراغات صغيرة بين حبيبات الصخر، تُcmّى <b>المسامات</b>. المسامية تقيس حجم هذه الفراغات مقارنة بحجم الصخر كله.</p>
 <div class="eq">φ = Vp ÷ Vb × 100</div>
 <p><b>Vp</b>: حجم المسامات (الفراغات).<br><b>Vb</b>: الحجم الكلي للصخر (حبيبات + فراغات).</p>
-<p>الصخر الذي مساميته 20% يحتوي كل 100 م³ منه على 20 م³ من الفراغات القادرة على احتواء النفط أو الماء أو الغاز.</p>
+<p>الصخر الذي مساميته 20% يحتوي كل 100 m³ منه على 20 m³ من الفراغات القادرة على احتواء النفط أو الماء أو الغاز.</p>
 <h2 style="margin-top:22px">نوعان من المسامية</h2>
 <p><b>المطلقة:</b> كل الفراغات في الصخر، متصلة أو معزولة.<br><b>الفعّالة:</b> الفراغات المتصلة ببعضها فقط، وهي التي يستطيع المائع الخروج منها، لذلك هي الأهم للمهندس.</p>
 <h2 style="margin-top:22px">ما الذي يغيّر المسامية؟</h2>
@@ -77,7 +77,7 @@ select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-r
 <li><b>شكل الحبيبات:</b> المستديرة المتجانسة تعطي مسامية أعلى.</li>
 </ul>
 <h2 style="margin-top:22px">مثال محلول</h2>
-<p>صخر حجمه الكلي 500 سم³، وحجم حبيباته الصلبة 400 سم³.<br>حجم المسامات = 500 − 400 = 100 سم³<br>φ = 100 ÷ 500 × 100 = <b>20%</b></p>
+<p>صخر حجمه الكلي 500 cm³، وحجم حبيباته الصلبة 400 cm³.<br>حجم المسامات = 500 − 400 = 100 cm³<br>φ = 100 ÷ 500 × 100 = <b>20%</b></p>
 <h2 style="margin-top:22px">أنواع حسب النشأة</h2>
 <p><b>أولية:</b> تتكوّن مع ترسّب الصخر، وهي الفراغات بين الحبيبات.<br><b>ثانوية:</b> تتكوّن لاحقًا بالتشقق أو بإذابة بعض المعادن، وهي شائعة في الحجر الجيري.</p>
 <h2 style="margin-top:22px">قيم تقريبية للصخور</h2>
@@ -102,7 +102,7 @@ select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-r
 <input id="phi" type="range" min="12" max="45" value="25">
 <label for="so"><span>تشبّع النفط So</span><span id="sov"></span></label>
 <input id="so" type="range" min="0" max="100" value="70">
-<label for="vb"><span>حجم الصخر الكلي Vb (م³)</span></label>
+<label for="vb"><span>حجم الصخر الكلي Vb (m³)</span></label>
 <input id="vb" type="number" min="1" value="1000000">
 <div class="out">
 <div><span>حجم المسامات</span><b id="vp"></b></div>
@@ -122,9 +122,9 @@ select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-r
 </table>
 <h2 style="margin-top:22px">احسب من عينة لب</h2>
 <p>أدخل الحجم الكلي لعينة صخر وحجم الحبيبات الصلبة فيها.</p>
-<label for="cb"><span>الحجم الكلي (سم³)</span></label>
+<label for="cb"><span>الحجم الكلي (cm³)</span></label>
 <input id="cb" type="number" min="1" value="500">
-<label for="cg"><span>حجم الحبيبات (سم³)</span></label>
+<label for="cg"><span>حجم الحبيبات (cm³)</span></label>
 <input id="cg" type="number" min="0" value="400">
 <div class="out">
 <div><span>حجم المسامات</span><b id="cvp"></b></div>
@@ -135,13 +135,13 @@ select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-r
 <p>في الآبار نقدّر المسامية من كثافة الصخر الكلية:<br><span dir="ltr">φ = (ρma − ρb) ÷ (ρma − ρf)</span></p>
 <label for="lit"><span>نوع الصخر (ρma)</span></label>
 <select id="lit">
-<option value="2.65">حجر رملي (2.65 غ/سم³)</option>
-<option value="2.71">حجر جيري (2.71 غ/سم³)</option>
-<option value="2.87">دولوميت (2.87 غ/سم³)</option>
+<option value="2.65">حجر رملي (2.65 g/cm³)</option>
+<option value="2.71">حجر جيري (2.71 g/cm³)</option>
+<option value="2.87">دولوميت (2.87 g/cm³)</option>
 </select>
-<label for="rb"><span>الكثافة الكلية ρb (غ/سم³)</span></label>
+<label for="rb"><span>الكثافة الكلية ρb (g/cm³)</span></label>
 <input id="rb" type="number" step="0.01" value="2.3">
-<label for="rf"><span>كثافة المائع ρf (غ/سم³)</span></label>
+<label for="rf"><span>كثافة المائع ρf (g/cm³)</span></label>
 <input id="rf" type="number" step="0.01" value="1">
 <div class="out">
 <div><span>المسامية</span><b id="dphi"></b></div>
@@ -186,14 +186,14 @@ function draw(){
   $('phiv').textContent=phi+'%';
   $('sov').textContent=so+'%';
   var vp=vb*phi/100;
-  $('vp').textContent=fmt(vp)+' م³';
-  $('vo').textContent=fmt(vp*so/100)+' م³';
+  $('vp').textContent=fmt(vp)+' m³';
+  $('vo').textContent=fmt(vp*so/100)+' m³';
   $('cls').textContent=grade(phi);
 }
 function calc(){
   var b=+$('cb').value||0,g=+$('cg').value||0;
   if(b<=0||g<0||g>b){$('cvp').textContent='—';$('cphi').textContent='—';$('cwarn').textContent='حجم الحبيبات يجب أن يكون بين 0 والحجم الكلي.';return}
-  $('cvp').textContent=fmt(b-g)+' سم³';
+  $('cvp').textContent=fmt(b-g)+' cm³';
   $('cphi').textContent=((b-g)/b*100).toFixed(1)+'%';
   $('cwarn').textContent='';
 }
@@ -214,14 +214,14 @@ function dens(){
 draw();calc();hl();dens();
 
 var Q=[
- {q:'عينة صخر حجمها الكلي 200 سم³ وحجم الفراغات فيها 30 سم³. ما مساميتها؟',o:['6%','15%','30%'],a:1,f:'30 ÷ 200 × 100 = 15%'},
+ {q:'عينة صخر حجمها الكلي 200 cm³ وحجم الفراغات فيها 30 cm³. ما مساميتها؟',o:['6%','15%','30%'],a:1,f:'30 ÷ 200 × 100 = 15%'},
  {q:'ماذا يحدث للمسامية عند زيادة التسمنت بين الحبيبات؟',o:['تزيد','لا تتغير','تقل'],a:2,f:'التسمنت يملأ الفراغات بين الحبيبات فتقل المسامية.'},
  {q:'هل المسامية العالية تعني دائمًا أن النفط سيتدفق بسهولة؟',o:['نعم دائمًا','لا، فالتدفق يعتمد على النفاذية أيضًا'],a:1,f:'الطين مساميته عالية لكن فراغاته معزولة، والتدفق يحتاج النفاذية، وهي موضوع الدرس القادم.'},
  {q:'ما الفرق بين المسامية الفعّالة والمطلقة؟',o:['الفعّالة تشمل الفراغات المتصلة فقط','الفعّالة تشمل كل الفراغات','لا فرق بينهما'],a:0,f:'المطلقة تحسب كل الفراغات، أما الفعّالة فتحسب المتصل منها فقط.'},
- {q:'مكمن حجمه 2,000,000 م³ ومساميته 10% وتشبّع النفط فيه 60%. كم حجم النفط في المسامات؟',o:['120,000 م³','200,000 م³','60,000 م³'],a:0,f:'حجم المسامات = 2,000,000 × 0.10 = 200,000 م³، ثم × 0.60 = 120,000 م³.'},
+ {q:'مكمن حجمه 2,000,000 m³ ومساميته 10% وتشبّع النفط فيه 60%. كم حجم النفط في المسامات؟',o:['120,000 m³','200,000 m³','60,000 m³'],a:0,f:'حجم المسامات = 2,000,000 × 0.10 = 200,000 m³، ثم × 0.60 = 120,000 m³.'},
  {q:'أي صخر يُتوقع أن يكون الأعلى مسامية؟',o:['حبيبات مستديرة متساوية الحجم','حبيبات مختلطة الأحجام ومتسمنتة بقوة','صخر عميق شديد الانضغاط'],a:0,f:'التجانس والاستدارة يتركان فراغات أكثر، بينما التسمنت والانضغاط يقللانها.'},
  {q:'أي سجل بئري يُستخدم عادةً لتقدير المسامية؟',o:['سجل الكثافة','سجل الجاذبية الأرضية','سجل سرعة الدوران'],a:0,f:'سجل الكثافة يقيس كثافة الصخر الكلية، ومنها نحسب المسامية.'},
- {q:'صخر كثافته الكلية 2.4 وكثافة حبيباته 2.65 وكثافة المائع 1.0 (غ/سم³). ما مساميته؟',o:['15%','25%','1.5%'],a:0,f:'(2.65 − 2.4) ÷ (2.65 − 1.0) = 0.25 ÷ 1.65 ≈ 15%.'},
+ {q:'صخر كثافته الكلية 2.4 وكثافة حبيباته 2.65 وكثافة المائع 1.0 (g/cm³). ما مساميته؟',o:['15%','25%','1.5%'],a:0,f:'(2.65 − 2.4) ÷ (2.65 − 1.0) = 0.25 ÷ 1.65 ≈ 15%.'},
  {q:'المسامات التي تنشأ لاحقًا بإذابة المعادن أو التشقق تسمى:',o:['ثانوية','أولية','مطلقة'],a:0,f:'الأولية تتكوّن مع الترسّب، والثانوية تتكوّن بعده.'}
 ];
 var done=0,right=0,qz=$('quiz');
