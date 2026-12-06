@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هندسة النفط 101 · خواص الموائع</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--accent:#0f6b7a;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--accent:#4fb6c6;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.sub{color:var(--mute);margin-bottom:16px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.2rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.sim{width:100%;max-width:200px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
+.out span{color:var(--mute);font-size:.85rem}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tr.on td{background:var(--accent);color:#fff}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--accent);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+footer{margin-top:18px;text-align:center;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>خواص الموائع</h1>
+<p class="sub">الوحدة 2 · خواص موائع المكمن · الدرس 1</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a">المفهوم</button>
+<button role="tab" aria-selected="false" data-t="b">جرّب</button>
+<button role="tab" aria-selected="false" data-t="c">اختبر نفسك</button>
+</nav>
+
+<section id="a">
+<h2>نفط الأرض ونفط السطح</h2>
+<p>درسنا الصخر، وننتقل الآن إلى المائع الذي بداخله. النفط في المكمن يكون تحت ضغط وحرارة عاليين وفيه غاز مذاب، فيختلف سلوكه عن النفط الذي نراه على السطح. أربع خواص تلخّص هذا السلوك.</p>
+<h2 class="m">1) الكثافة ودرجة API</h2>
+<p>يقيس المهندسون خفّة النفط بمقياس معهد البترول الأمريكي، ويعتمد على الكثافة النوعية SG (مقارنة بالماء):</p>
+<div class="eq">°API = 141.5 ÷ SG − 131.5</div>
+<p>كلما زادت API كان النفط أخف وأغلى ثمنًا غالبًا.</p>
+<ul>
+<li>أكثر من 31.1: <b>خفيف</b></li>
+<li>من 22.3 إلى 31.1: <b>متوسط</b></li>
+<li>من 10 إلى 22.3: <b>ثقيل</b></li>
+<li>أقل من 10: <b>ثقيل جدًا</b></li>
+</ul>
+<p>مثال: SG = 0.85 → API = 141.5 ÷ 0.85 − 131.5 ≈ <b>35°</b> (نفط خفيف).</p>
+<h2 class="m">2) اللزوجة μ</h2>
+<p>هي مقاومة المائع للجريان وتُقاس بالسنتي بواز (cP). تظهر في المقام في قانون دارسي، فكلما زادت قلّ التدفق. ترتفع اللزوجة مع قلّة الغاز المذاب، وتنخفض بارتفاع الحرارة.</p>
+<ul>
+<li>الماء: نحو 1 cP</li>
+<li>النفط الخفيف: من 1 إلى 5 cP تقريبًا</li>
+<li>النفط الثقيل: مئات إلى آلاف cP</li>
+</ul>
+<h2 class="m">3) معامل حجم التكوين Bo</h2>
+<p>عند رفع النفط إلى السطح يتحرر منه الغاز المذاب وينكمش. Bo يقارن الحجمين:</p>
+<div class="eq">Bo = V<sub>المكمن</sub> ÷ V<sub>السطح</sub></div>
+<p>وحدته برميل مكمني لكل برميل في خزان السطح (RB/STB)، وقيمته أكبر من 1 دائمًا. مثال: Bo = 1.3 يعني أن 1.3 برميل من نفط المكمن تعطي 1 برميل سطحي.</p>
+<h2 class="m">4) نسبة الغاز إلى النفط GOR</h2>
+<p>هي كمية الغاز المنتج لكل برميل نفط، وتُقاس بالقدم المكعب القياسي لكل برميل (scf/STB). تساعد على تصنيف المكمن: نفط أسود، نفط متطاير، أو غاز مكثّف.</p>
+<p>النقطة التي يبدأ عندها الغاز بالتحرر من النفط تُسمّى <b>ضغط نقطة الفقاعة Pb</b>.</p>
+<button class="opt go" data-go="b">جرّب بنفسك</button>
+</section>
+
+<section id="b" hidden>
+<h2>كثافة النفط ودرجة API</h2>
+<svg id="bot" class="sim" viewBox="0 0 100 130" role="img" aria-label="عيّنة نفط يتغير لونها مع API">
+<rect x="22" y="12" width="56" height="106" rx="10" fill="none" stroke="var(--mute)" stroke-width="3"/>
+<rect id="fill" x="26" y="30" width="48" height="84" rx="7"/>
+</svg>
+<label for="sg"><span>الكثافة النوعية SG</span><span id="sgv"></span></label>
+<input id="sg" type="range" min="0.78" max="1.02" step="0.005" value="0.85">
+<div class="out">
+<div><span>درجة API</span><b id="api"></b></div>
+<div><span>التصنيف</span><b id="cls" style="font-size:1rem"></b></div>
+</div>
+
+<h2 class="m">من المكمن إلى خزان السطح</h2>
+<p class="sub">احسب الانكماش بسبب تحرر الغاز.</p>
+<label for="vr"><span>حجم النفط في المكمن (RB)</span></label>
+<input id="vr" type="number" min="0" value="1000">
+<label for="bo"><span>معامل الحجم Bo</span></label>
+<input id="bo" type="number" min="1" step="0.01" value="1.3">
+<div class="out">
+<div><span>الحجم السطحي (STB)</span><b id="stb"></b></div>
+<div><span>الانكماش</span><b id="shr"></b></div>
+</div>
+<p id="bw" class="fb"></p>
+
+<h2 class="m">نسبة الغاز إلى النفط GOR</h2>
+<label for="qg"><span>إنتاج الغاز (Mscf/يوم)</span></label>
+<input id="qg" type="number" min="0" value="600">
+<label for="qo"><span>إنتاج النفط (STB/يوم)</span></label>
+<input id="qo" type="number" min="0" value="400">
+<div class="out">
+<div><span>GOR (scf/STB)</span><b id="gor"></b></div>
+<div><span>نوع المائع</span><b id="gt2" style="font-size:1rem"></b></div>
+</div>
+<p class="sub" style="margin-top:12px">الحدود تقريبية وتختلف بين المراجع، والصف المناسب يتلوّن.</p>
+<table id="gt">
+<tr data-lo="0" data-hi="2000"><td>أقل من 2,000</td><td>نفط أسود</td></tr>
+<tr data-lo="2000" data-hi="3300"><td>2,000 – 3,300</td><td>نفط متطاير</td></tr>
+<tr data-lo="3300" data-hi="50000"><td>3,300 – 50,000</td><td>غاز مكثّف</td></tr>
+<tr data-lo="50000" data-hi="1e12"><td>أكثر من 50,000</td><td>غاز رطب أو جاف</td></tr>
+</table>
+<p id="gw" class="fb"></p>
+</section>
+
+<section id="c" hidden>
+<h2>اختبار سريع</h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+<footer>
+<a href="porosity.html">الدرس 1: المسامية</a> ·
+<a href="permeability.html">الدرس 2: النفاذية</a> ·
+<a href="saturation.html">الدرس 3: التشبّع</a>
+</footer>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.inputMode='decimal';i.dir='ltr';i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+var tabs=document.querySelectorAll('nav button');
+function show(t){
+  ['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelector('[data-go]').onclick=function(){show('b')};
+
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function cls(a){return a>31.1?'خفيف':a>22.3?'متوسط':a>=10?'ثقيل':'ثقيل جدًا'}
+function api(){
+  var sg=+$('sg').value,a=141.5/sg-131.5;
+  var l=Math.max(10,Math.min(58,12+(a-5)*1.0));
+  $('fill').setAttribute('fill','hsl(32,80%,'+l+'%)');
+  $('sgv').textContent=sg.toFixed(3);
+  $('api').textContent=a.toFixed(1)+'\u00b0';
+  $('cls').textContent=cls(a);
+}
+function bo(){
+  var v=+$('vr').value,b=+$('bo').value;
+  if(!(v>=0&&b>=1)){$('stb').textContent='\u2014';$('shr').textContent='\u2014';$('bw').textContent='Bo يجب ألا تقل عن 1.';return}
+  $('stb').textContent=fmt(v/b)+' STB';
+  $('shr').textContent=((1-1/b)*100).toFixed(1)+'%';
+  $('bw').textContent='';
+}
+function gor(){
+  var g=+$('qg').value,o=+$('qo').value;
+  if(!(g>=0&&o>0)){$('gor').textContent='\u2014';$('gt2').textContent='\u2014';$('gw').textContent='إنتاج النفط يجب أن يكون أكبر من صفر.';return}
+  var r=g*1000/o;
+  $('gor').textContent=fmt(r);
+  $('gw').textContent='';
+  var name='';
+  document.querySelectorAll('#gt tr').forEach(function(x){
+    var on=r>=+x.dataset.lo&&r<+x.dataset.hi;
+    x.className=on?'on':'';
+    if(on)name=x.cells[1].textContent;
+  });
+  $('gt2').textContent=name;
+}
+$('sg').oninput=api;
+['vr','bo'].forEach(function(i){$(i).oninput=bo});
+['qg','qo'].forEach(function(i){$(i).oninput=gor});
+api();bo();gor();
+
+var QS=[
+ {q:'نفط كثافته النوعية 0.85. ما درجة API التقريبية؟',o:['35\u00b0','25\u00b0','45\u00b0'],a:0,f:'141.5 ÷ 0.85 − 131.5 ≈ 35°.'},
+ {q:'ماذا تعني درجة API الأعلى؟',o:['نفط أثقل','نفط أخف','نفط أكثر لزوجة دائمًا'],a:1,f:'API ترتفع كلما انخفضت الكثافة النوعية، فالنفط أخف.'},
+ {q:'Bo = 1.3. كم برميلًا سطحيًا تعطي 1000 برميل مكمني؟',o:['1300','1000','769'],a:2,f:'1000 ÷ 1.3 ≈ 769 STB.'},
+ {q:'لماذا تكون قيمة Bo أكبر من 1؟',o:['لأن النفط يحتوي غازًا مذابًا يتحرر عند السطح فينكمش','لأن الماء يمتص النفط','لأن الضغط على السطح أعلى'],a:0,f:'تحرر الغاز عند انخفاض الضغط يقلل حجم السائل المتبقي.'},
+ {q:'إنتاج 600 Mscf/يوم غاز و400 STB/يوم نفط. كم GOR، وما النوع؟',o:['1,500 scf/STB، نفط أسود','15,000 scf/STB، غاز مكثّف','150 scf/STB، غاز جاف'],a:0,f:'GOR = 600 × 1000 ÷ 400 = 1,500 scf/STB، وهو أقل من 2,000.'},
+ {q:'ماذا يحدث للزوجة النفط عند رفع درجة حرارته؟',o:['ترتفع','تنخفض','لا تتغير'],a:1,f:'تقلّ لزوجة السوائل بارتفاع الحرارة، ولذلك يُستعمل التسخين للنفط الثقيل.'}
+];
+var done=0,right=0,qz=$('quiz');
+QS.forEach(function(it,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var locked=false;
+  it.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){
+      if(locked)return;locked=true;
+      var ok=j===it.a;
+      b.classList.add(ok?'ok':'no');
+      if(ok)right++;
+      fb.textContent=(ok?'إجابة صحيحة. ':'ليست صحيحة. ')+it.f;
+      done++;
+      if(done===QS.length)$('score').textContent='نتيجتك: '+right+' من '+QS.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qz.appendChild(d);
+});
+</script>
+</body>
+</html>

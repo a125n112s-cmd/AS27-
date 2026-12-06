@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AS27 Introduction to Petroleum Engineering</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--accent:#0f6b7a;--s1:#c4a066;--s2:#a9844c;--s3:#8a6c3b;--s4:#3b2410;--ok:#1d7a4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--accent:#4fb6c6;--s1:#b08f58;--s2:#8a6c3b;--s3:#6e5530;--s4:#a8723a;--ok:#58c58a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code{font-weight:600;color:var(--accent);font-size:1rem}
+#lang{font:inherit;font-weight:400;padding:6px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:1.75rem;font-weight:600;line-height:1.35;margin:0 0 8px;direction:ltr;text-align:start}
+[dir=rtl] h1{text-align:right}
+.lead{color:var(--mute);margin:0 0 18px}
+.strata{width:100%;height:auto;display:block;border-radius:12px;margin-bottom:18px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.88rem;text-align:center;line-height:1.5}
+.how b{display:block;font-weight:600;margin-bottom:2px}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin-bottom:6px}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+h2{font-size:1.1rem;font-weight:600;margin:0 0 10px}
+.unit{margin-bottom:22px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card .t{font-weight:600;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .d{color:var(--mute);font-size:.92rem;margin:2px 0 0;line-height:1.6}
+.chip{font-size:.75rem;font-weight:400;padding:1px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+.card.soon{opacity:.6;pointer-events:none}
+.note{color:var(--mute);font-size:.88rem;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="code">AS27</span><button id="lang" type="button"></button></div>
+<h1>AS27 Introduction to Petroleum Engineering</h1>
+<p class="lead" id="lead"></p>
+<svg class="strata" viewBox="0 0 320 90" role="img" aria-label="">
+<rect width="320" height="90" fill="var(--s1)"/>
+<path d="M0 24 Q80 10 160 24 T320 20 V50 Q240 62 160 50 T0 54Z" fill="var(--s2)"/>
+<path d="M0 52 Q80 42 160 54 T320 50 V74 Q240 84 160 72 T0 76Z" fill="var(--s3)"/>
+<path d="M0 74 Q80 66 160 76 T320 72 V90 H0Z" fill="var(--s4)"/>
+</svg>
+<div class="how" id="how"></div>
+<div class="prog"><span id="pl"></span><span id="pc"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="units"></div>
+<p class="note" id="note"></p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var U='https://claude.ai/artifact/';
+var DATA=[
+ {u:{ar:'الوحدة 1 · خواص الصخور',en:'Unit 1 · Rock Properties'},l:[
+  {id:'por',url:'porosity.html',t:{ar:'المسامية',en:'Porosity'},d:{ar:'كم يتسع الصخر من النفط؟ حاسبات وسجل الكثافة.',en:'How much fluid can rock hold? Calculators and the density log.'}},
+  {id:'per',url:'permeability.html',t:{ar:'النفاذية وقانون دارسي',en:'Permeability and Darcy’s Law'},d:{ar:'كيف يجري النفط عبر الصخر؟ محاكاة تدفق وحاسبة مختبر.',en:'How does oil flow through rock? Flow simulation and a lab calculator.'}},
+  {id:'sat',url:'saturation.html',t:{ar:'تشبّع الموائع',en:'Fluid Saturation'},d:{ar:'النفط والماء والغاز في المسامات، وحساب OOIP.',en:'Oil, water and gas in the pores, and OOIP calculation.'}}]},
+ {u:{ar:'الوحدة 2 · خواص موائع المكمن',en:'Unit 2 · Reservoir Fluid Properties'},l:[
+  {id:'flu',url:'fluid-properties.html',t:{ar:'خواص الموائع',en:'Fluid Properties'},d:{ar:'درجة API واللزوجة وBo وGOR.',en:'API gravity, viscosity, Bo and GOR.'}},
+  {id:'pha',url:'',t:{ar:'سلوك الطور',en:'Phase Behavior'},d:{ar:'مخطط P-T ونقطة الفقاعة.',en:'P-T diagram and the bubble point.'}}]}
+];
+var TX={
+ ar:{lead:'مقرر تفاعلي يشرح أساسيات هندسة النفط بدروس قصيرة ومحاكاة واختبارات.',
+  how:[['المفهوم','شرح ومثال محلول'],['جرّب','محاكاة وحاسبات'],['اختبر','أسئلة مع الحل']],
+  prog:'تقدّمك',of:' من ',open:'فُتح',soon:'قريبًا',lang:'English',
+  note:'ملاحظة: الدروس حاليًا باللغة العربية فقط، والصفحة الرئيسية تدعم العربية والإنجليزية.'},
+ en:{lead:'An interactive course on petroleum engineering basics, with short lessons, simulations and quizzes.',
+  how:[['Concept','Explanation and a worked example'],['Try it','Simulations and calculators'],['Quiz','Questions with solutions']],
+  prog:'Your progress',of:' of ',open:'Opened',soon:'Soon',lang:'العربية',
+  note:'Note: the lessons are currently in Arabic only. This home page supports both Arabic and English.'}
+};
+var lang='ar',seen={};
+try{var s=localStorage.getItem('as27lang');lang=s||((navigator.language||'').slice(0,2)==='en'?'en':'ar');
+ seen=JSON.parse(localStorage.getItem('as27seen')||'{}')||{}}catch(e){}
+function save(){try{localStorage.setItem('as27lang',lang);localStorage.setItem('as27seen',JSON.stringify(seen))}catch(e){}}
+function render(){
+  var t=TX[lang],n=0,total=0;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('lead').textContent=t.lead;
+  $('lang').textContent=t.lang;
+  $('how').innerHTML=t.how.map(function(h){return '<div><b>'+h[0]+'</b>'+h[1]+'</div>'}).join('');
+  $('note').textContent=t.note;
+  var h='';
+  DATA.forEach(function(u){
+    h+='<div class="unit"><h2>'+u.u[lang]+'</h2>';
+    u.l.forEach(function(l){
+      var soon=!l.url,done=!!seen[l.id];
+      if(!soon){total++;if(done)n++}
+      var chip=soon?'<span class="chip">'+t.soon+'</span>':(done?'<span class="chip done">'+t.open+'</span>':'');
+      h+=(soon?'<div class="card soon">':'<a class="card" data-id="'+l.id+'" href="'+l.url+'">')
+        +'<p class="t"><span>'+l.t[lang]+'</span>'+chip+'</p><p class="d">'+l.d[lang]+'</p>'
+        +(soon?'</div>':'</a>');
+    });
+    h+='</div>';
+  });
+  $('units').innerHTML=h;
+  $('pl').textContent=t.prog;
+  $('pc').textContent=n+t.of+total;
+  $('pb').style.width=(total?n/total*100:0)+'%';
+  document.querySelectorAll('a.card').forEach(function(a){
+    a.onclick=function(){seen[a.dataset.id]=1;save();setTimeout(render,300)};
+  });
+}
+$('lang').onclick=function(){lang=lang==='ar'?'en':'ar';save();render()};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هندسة النفط 101 · النفاذية وقانون دارسي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#e9eef0;--card:#f8fafb;--ink:#12262e;--mute:#58707a;--line:#cdd8dc;--grain:#c4a066;--grain2:#a9844c;--oil:#3b2410;--accent:#0f6b7a;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eef1;--mute:#93aab3;--line:#2a3d45;--grain:#8a6c3b;--grain2:#6e5530;--oil:#e0a35a;--accent:#4fb6c6;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.25rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.sim{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.25rem;font-weight:600;direction:ltr;text-align:right}
+.out span{color:var(--mute);font-size:.85rem}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--accent);color:#fff;font-weight:400}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tr.on td{background:var(--accent);color:#fff}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--accent);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>النفاذية وقانون دارسي</h1>
+<p class="sub">الوحدة 1 · خواص الصخور · الدرس 2 من 3</p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a">المفهوم</button>
+<button role="tab" aria-selected="false" data-t="b">جرّب</button>
+<button role="tab" aria-selected="false" data-t="c">اختبر نفسك</button>
+</nav>
+
+<section id="a">
+<h2>هل يستطيع النفط الخروج؟</h2>
+<p>المسامية تخبرنا كم نفطًا يتسع في الصخر، أما <b>النفاذية</b> فتخبرنا بمدى سهولة جريانه عبر الصخر. صخر مساميته عالية وفراغاته معزولة لا ينتج شيئًا.</p>
+<h2 class="m">قانون دارسي</h2>
+<p>وضع المهندس الفرنسي هنري دارسي هذا القانون عام 1856 بعد تجارب على ترشيح المياه عبر الرمل.</p>
+<div class="eq">q = (k · A · ΔP) ÷ (μ · L)</div>
+<ul>
+<li><b>q:</b> معدل التدفق (سم³/ثانية)</li>
+<li><b>k:</b> النفاذية (دارسي)</li>
+<li><b>A:</b> مساحة المقطع (سم²)</li>
+<li><b>ΔP:</b> فرق الضغط بين طرفي العينة (ض.ج)</li>
+<li><b>μ:</b> لزوجة المائع (سنتي بواز)</li>
+<li><b>L:</b> طول العينة (سم)</li>
+</ul>
+<p>النتيجة منطقية: يزيد التدفق مع النفاذية والمساحة وفرق الضغط، ويقل مع اللزوجة وطول المسار.</p>
+<h2 class="m">وحدة الدارسي</h2>
+<p>الدارسي الواحد هو نفاذية صخر يمرّ فيه 1 سم³/ثانية من مائع لزوجته 1 سنتي بواز، عبر مساحة 1 سم² وتحت فرق ضغط 1 ض.ج لكل سم. الصخور المكمنية عادةً أصغر بكثير، فنستعمل <b>الملي دارسي (mD)</b>، وهو جزء من ألف.</p>
+<h2 class="m">أنواع النفاذية</h2>
+<ul>
+<li><b>المطلقة:</b> عندما يملأ مائع واحد كل المسامات.</li>
+<li><b>الفعّالة:</b> نفاذية الصخر لأحد المائعات عند وجود أكثر من مائع (نفط وماء مثلًا).</li>
+<li><b>النسبية:</b> الفعّالة ÷ المطلقة، وتتراوح بين 0 و1.</li>
+</ul>
+<h2 class="m">ما الذي يرفع النفاذية؟</h2>
+<ul>
+<li>كبر الحبيبات وتجانسها.</li>
+<li>الشقوق والكسور في الصخر.</li>
+<li>قلة التسمنت والطين بين الحبيبات.</li>
+</ul>
+<h2 class="m">مثال محلول</h2>
+<p>عينة طولها 10 سم ومساحتها 5 سم² ونفاذيتها 200 mD (= 0.2 دارسي)، يمرّ فيها مائع لزوجته 1 سنتي بواز تحت فرق ضغط 2 ض.ج.<br>q = (0.2 × 5 × 2) ÷ (1 × 10) = <b>0.2 سم³/ثانية</b></p>
+<p class="sub">يفترض القانون جريانًا خطيًا ثابتًا لمائع واحد في صخر متجانس.</p>
+<button class="opt go" data-go="b">جرّب بنفسك</button>
+</section>
+
+<section id="b" hidden>
+<h2>شاهد تأثير كل عامل</h2>
+<svg id="core" class="sim" viewBox="0 0 320 130" role="img" aria-label="تدفق نفط عبر عينة صخر">
+<rect x="50" y="25" width="220" height="80" rx="6" fill="var(--grain)" opacity=".45" stroke="var(--grain2)" stroke-width="2"/>
+<g id="dots"></g>
+<text x="12" y="70" font-size="11" fill="var(--mute)">P₁</text>
+<text x="290" y="70" font-size="11" fill="var(--mute)">P₂</text>
+</svg>
+<p class="sub" style="margin-top:8px">سرعة النقاط تعبّر عن معدل التدفق. مساحة العينة ثابتة 5 سم².</p>
+<label for="k"><span>النفاذية k</span><span id="kv"></span></label>
+<input id="k" type="range" min="0" max="3.5" step="0.01" value="2">
+<label for="dp"><span>فرق الضغط ΔP</span><span id="dpv"></span></label>
+<input id="dp" type="range" min="1" max="10" step="0.5" value="3">
+<label for="mu"><span>لزوجة المائع μ</span><span id="muv"></span></label>
+<input id="mu" type="range" min="0.5" max="50" step="0.5" value="1">
+<label for="len"><span>طول العينة L</span><span id="lv"></span></label>
+<input id="len" type="range" min="5" max="30" step="1" value="10">
+<div class="out">
+<div><span>معدل التدفق q</span><b id="q"></b></div>
+<div><span>تصنيف النفاذية</span><b id="cls" style="font-size:1rem"></b></div>
+</div>
+<h2 class="m">تصنيف النفاذية</h2>
+<p class="sub">يتلوّن الصف المناسب حسب قيمة k أعلاه.</p>
+<table id="gt">
+<tr data-lo="0" data-hi="1"><td>أقل من 1 mD</td><td>ضعيفة جدًا (محكمة)</td></tr>
+<tr data-lo="1" data-hi="15"><td>1 – 15 mD</td><td>ضعيفة</td></tr>
+<tr data-lo="15" data-hi="50"><td>15 – 50 mD</td><td>متوسطة</td></tr>
+<tr data-lo="50" data-hi="250"><td>50 – 250 mD</td><td>جيدة</td></tr>
+<tr data-lo="250" data-hi="1000"><td>250 – 1000 mD</td><td>جيدة جدًا</td></tr>
+<tr data-lo="1000" data-hi="1e9"><td>أكثر من 1000 mD</td><td>ممتازة</td></tr>
+</table>
+<h2 class="m">احسب النفاذية من تجربة مختبر</h2>
+<p>قِس معدل التدفق عبر عينة لب، فتحصل على k = (q · μ · L) ÷ (A · ΔP).</p>
+<label for="cq"><span>معدل التدفق q (سم³/ث)</span></label>
+<input id="cq" type="number" min="0" step="0.01" value="0.2">
+<label for="cm"><span>اللزوجة μ (سنتي بواز)</span></label>
+<input id="cm" type="number" min="0" step="0.1" value="1">
+<label for="cl"><span>الطول L (سم)</span></label>
+<input id="cl" type="number" min="0" step="0.1" value="10">
+<label for="ca"><span>المساحة A (سم²)</span></label>
+<input id="ca" type="number" min="0" step="0.1" value="5">
+<label for="cp"><span>فرق الضغط ΔP (ض.ج)</span></label>
+<input id="cp" type="number" min="0" step="0.1" value="2">
+<div class="out">
+<div><span>النفاذية</span><b id="ck"></b></div>
+<div><span>بالدارسي</span><b id="cd"></b></div>
+</div>
+<p id="cw" class="fb"></p>
+</section>
+
+<section id="c" hidden>
+<h2>اختبار سريع</h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+document.querySelectorAll('input[type=number]').forEach(function(i){i.type='text';i.inputMode='decimal';i.dir='ltr';i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+var tabs=document.querySelectorAll('nav button');
+function show(t){
+  ['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});
+  tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+  window.scrollTo(0,0);
+}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelector('[data-go]').onclick=function(){show('b')};
+
+var NS='http://www.w3.org/2000/svg',dots=[],speed=1,K=100,Q=0;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(var i=0;i<16;i++){
+  var c=document.createElementNS(NS,'circle');
+  c.setAttribute('r','5');c.setAttribute('fill','var(--oil)');
+  var d={el:c,x:60+(i%8)*26,y:38+Math.floor(i/8)*34+(i%3)*6};
+  c.setAttribute('cx',d.x);c.setAttribute('cy',d.y);
+  $('dots').appendChild(c);dots.push(d);
+}
+function step(){
+  dots.forEach(function(d){
+    d.x+=speed;if(d.x>262)d.x=58;
+    d.el.setAttribute('cx',d.x);
+  });
+  if(!reduce)requestAnimationFrame(step);
+}
+function fmt(n){return n>=100?Math.round(n).toLocaleString('en-US'):n>=1?n.toFixed(1):n.toFixed(3)}
+function grade(k){return k<1?'ضعيفة جدًا':k<15?'ضعيفة':k<50?'متوسطة':k<250?'جيدة':k<1000?'جيدة جدًا':'ممتازة'}
+function draw(){
+  K=Math.pow(10,+$('k').value);
+  var dp=+$('dp').value,mu=+$('mu').value,L=+$('len').value;
+  Q=(K/1000)*5*dp/(mu*L);
+  speed=0.1+2.4*Math.min(1,Math.log10(1+Q*200)/3);
+  $('kv').textContent=fmt(K)+' mD';
+  $('dpv').textContent=dp+' ض.ج';
+  $('muv').textContent=mu+' سنتي بواز';
+  $('lv').textContent=L+' سم';
+  $('q').textContent=Q<0.001?Q.toExponential(1):fmt(Q)+' سم³/ث';
+  $('cls').textContent=grade(K);
+  document.querySelectorAll('#gt tr').forEach(function(r){r.className=(K>=+r.dataset.lo&&K<+r.dataset.hi)?'on':''});
+}
+['k','dp','mu','len'].forEach(function(i){$(i).oninput=draw});
+function lab(){
+  var q=+$('cq').value,m=+$('cm').value,l=+$('cl').value,a=+$('ca').value,p=+$('cp').value;
+  if(a<=0||p<=0||q<0||m<=0||l<=0){$('ck').textContent='\u2014';$('cd').textContent='\u2014';$('cw').textContent='أدخل قيمًا موجبة لكل الحقول.';return}
+  var kd=q*m*l/(a*p);
+  $('ck').textContent=fmt(kd*1000)+' mD';
+  $('cd').textContent=kd.toFixed(3)+' D';
+  $('cw').textContent='التصنيف: '+grade(kd*1000);
+}
+['cq','cm','cl','ca','cp'].forEach(function(i){$(i).oninput=lab});
+draw();lab();step();
+
+var QS=[
+ {q:'ما الوحدة الشائعة لقياس نفاذية الصخور المكمنية؟',o:['الملي دارسي (mD)','الباسكال (Pa)','سم³/ثانية'],a:0,f:'الدارسي كبير، لذلك نستعمل الملي دارسي للصخور المكمنية.'},
+ {q:'إذا تضاعف فرق الضغط مع ثبات بقية العوامل، فإن معدل التدفق:',o:['يقل للنصف','يتضاعف','لا يتغير'],a:1,f:'التدفق يتناسب طرديًا مع ΔP في قانون دارسي.'},
+ {q:'ماذا يحدث للتدفق عند الانتقال من نفط خفيف إلى نفط ثقيل (لزوجة أعلى)؟',o:['يزيد','يقل','لا يتغير'],a:1,f:'اللزوجة في المقام، فارتفاعها يقلل التدفق.'},
+ {q:'عينة: k = 100 mD، A = 10 سم²، ΔP = 3 ض.ج، μ = 2 سنتي بواز، L = 15 سم. كم q؟',o:['0.1 سم³/ث','1.0 سم³/ث','0.01 سم³/ث'],a:0,f:'q = (0.1 × 10 × 3) ÷ (2 × 15) = 3 ÷ 30 = 0.1 سم³/ث.'},
+ {q:'طفل مساميته 30% ونفاذيته 0.1 mD. ماذا نستنتج؟',o:['سيتدفق النفط منه بسهولة','المسامية العالية لا تعني نفاذية عالية','المعطيات متناقضة'],a:1,f:'فراغاته صغيرة ومعزولة، فهي تخزّن المائع ولا تسمح له بالجريان.'},
+ {q:'ما النفاذية النسبية؟',o:['الفعّالة ÷ المطلقة','المطلقة ÷ المسامية','الفعّالة × اللزوجة'],a:0,f:'قيمتها بين 0 و1، وتبيّن حصة كل مائع من قدرة الصخر على التوصيل.'}
+];
+var done=0,right=0,qz=$('quiz');
+QS.forEach(function(it,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q;d.appendChild(p);
+  var fb=document.createElement('div');fb.className='fb';
+  var locked=false;
+  it.o.forEach(function(t,j){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=function(){
+      if(locked)return;locked=true;
+      var ok=j===it.a;
+      b.classList.add(ok?'ok':'no');
+      if(ok)right++;
+      fb.textContent=(ok?'إجابة صحيحة. ':'ليست صحيحة. ')+it.f;
+      done++;
+      if(done===QS.length)$('score').textContent='نتيجتك: '+right+' من '+QS.length;
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(fb);qz.appendChild(d);
+});
+</script>
+</body>
+</html>
