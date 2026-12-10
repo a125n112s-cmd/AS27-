@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Kit</title>
+</head>
+<body>
+  <script>
+var $ = function (i) {
+  return document.getElementById(i);
+};
+var COMMON = {
+  ar: {
+    home: "الرئيسية",
+    prev: "السابق",
+    next: "التالي",
+    t1: "المفهوم",
+    t2: "استكشف 3D",
+    t3: "اختبر نفسك",
+    c1: "اختبار سريع",
+    ok: ". إجابة صحيحة",
+    no: ". ليست صحيحة",
+    sc: "نتيجتك: ",
+    of: " من ",
+    lg: "English",
+    all: "الكل",
+    f1: "تشغيل تدفق الطين",
+    f2: "إيقاف التدفق",
+    hint: "اسحب للدوران، واقرص للتكبير، واضغط على أي جزء لمعرفته.",
+  },
+  en: {
+    home: "Home",
+    prev: "Previous",
+    next: "Next",
+    t1: "Concept",
+    t2: "Explore 3D",
+    t3: "Quiz",
+    c1: "Quick quiz",
+    ok: "Correct. ",
+    no: "Not correct. ",
+    sc: "Your score: ",
+    of: " of ",
+    lg: "العربية",
+    all: "All",
+    f1: "Play mud flow",
+    f2: "Stop flow",
+    hint: "Drag to rotate, pinch to zoom, and tap any part to learn about it.",
+  },
+};
+function initLesson(o) {
+  var lang = "ar",
+    done = 0,
+    right = 0,
+    T = {
+      ar: Object.assign({}, COMMON.ar, o.t.ar),
+      en: Object.assign({}, COMMON.en, o.t.en)
+    };
+  try {
+    lang =
+      localStorage.getItem("as27lang") ||
+      ((navigator.language || "").slice(0, 2) === "en" ? "en" : "ar");
+  } catch (e) {}
+  function show(t) {
+    ["a", "b", "c"].forEach(function (k) {
+      $(k).hidden = k !== t;
+    });
+    document.querySelectorAll("nav button").forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.t === t);
+    });
+    window.scrollTo(0, 0);
+    if (o.onTab) o.onTab(t);
+  }
+  document.querySelectorAll("nav button").forEach(function (b) {
+    b.onclick = function () {
+      show(b.dataset.t);
+    };
+  });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.onclick = function () {
+      show("b");
+    };
+  });
+  function quiz() {
+    var qz = $("quiz");
+    k = lang === "ar" ? 0 : 1;
+    qz.innerHTML = "";
+    done = 0;
+    right = 0;
+    $("score").textContent = "";
+    o.Q.forEach(function (it, i) {
+      var d = document.createElement("div");
+      d.className = "q";
+      var p = document.createElement("p");
+      p.textContent = i + 1 + ". " + it.q[k];
+      d.appendChild(p);
+      var fb = document.createElement("div");
+      fb.className = "fb";
+      var lk = false;
+      it.o.forEach(function (x, j) {
+        var b = document.createElement("button");
+        b.className = "opt";
+        b.textContent = x[k];
+        b.onclick = function () {
+          if (lk) return;
+          lk = true;
+          var ok = j === it.a;
+          b.classList.add(ok ? "ok" : "no");
+          if (ok) right++;
+          fb.textContent = T[lang][ok ? "ok" : "no"] + it.f[k];
+          done++;
+          if (done === o.Q.length) {
+            $("score").textContent =
+              T[lang].sc + " " + right + " " + T[lang].of + " " + o.Q.length;
+          }
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(fb);
+      qz.appendChild(d);
+    });
+  }
+  window.TT = T;
+  var api = {
+    T: T,
+    get lang() {
+      return lang;
+    },
+    show: show,
+    render: render
+  };
+  function render() {
+    window.LANG = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i]").forEach(function (e) {
+      e.innerHTML = T[lang][e.dataset.i];
+    });
+    $("lg").textContent = T[lang].lg;
+    quiz();
+    if (o.render) o.render(lang);
+  }
+  $("lg").onclick = function () {
+    lang = lang === "ar" ? "en" : "ar";
+    try {
+      localStorage.setItem("as27lang", lang);
+    } catch (e) {}
+    render();
+  };
+  render();
+  return api;
+}
+function Mt(c, o) {
+  o = o || {};
+  var a = o.a === undefined ? 1 : o.a;
+  return new THREE.MeshStandardMaterial({
+    color: c,
+    roughness: 0.65,
+    metalness: 0.25,
+    transparent: a < 1,
+    opacity: a,
+    wireframe: !!o.w
+  });
+}
+function Add(par, geo, c, x, y, z, key, o) {
+  var m = new THREE.Mesh(geo, Mt(c, o));
+  m.position.set(x, y, z);
+  m.userData.key = key || null;
+  m.userData.a = o && o.a !== undefined ? o.a : 1;
+  par.add(m);
+  return m;
+}
+function Box(par, w, h, d, c, x, y, z, key, o) {
+  return Add(par, new THREE.BoxGeometry(w, h, d), c, x, y, z, key, o);
+}
+function Cyl(par, rt, rb, h, c, x, y, z, key, o) {
+  return Add(par, new THREE.CylinderGeometry(rt, rb, h, 16), c, x, y, z, key, o);
+}
+function Pyr(par, r, h, c, x, y, z, key, o) {
+  var g = new THREE.ConeGeometry(r, h, 4);
+  g.rotateY(Math.PI / 4);
+  o = o || {};
+  o.w = true;
+  return Add(par, g, c, x, y, z, key, o);
+}
+function Line(par, a, b, r, c, k, o) {
+  A = new THREE.Vector3(a[0], a[1], a[2]);
+  B = new THREE.Vector3(b[0], b[1], b[2]);
+  D = B.clone().sub(A);
+  L = D.length();
+  var m = Add(
+    par,
+    new THREE.CylinderGeometry(r, r, 1, 6),
+    c,
+    (a[0] + b[0]) / 2,
+    (a[1] + b[1]) / 2,
+    (a[2] + b[2]) / 2,
+    k,
+    o
+  );
+  m.scale.y = L;
+  m.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    D.clone().normalize()
+  );
+  return m;
+}
+function Paint(g, fn, sel) {
+  g.traverse(function (m) {
+    if (!m.isMesh) return;
+    var k = m.userData.key,
+      a = m.userData.a;
+    if (k && k[0] === "") return;
+    var on = fn ? !!(k && fn(k)) : true;
+    m.material.transparent = (fn && !on) || a < 1;
+    m.material.opacity = fn && !on ? 0.1 : a;
+    if (m.material.emissive) {
+      if (k && k === sel) {
+        m.material.emissive.setHex(0xaa5500);
+      } else {
+        m.material.emissive.setHex(0x221100);
+      }
+    }
+  });
+}
+function Viewer(el, o) {
+  o = o || {};
+  var w = el.clientWidth || 320,
+    h = el.clientHeight || 340,
+    dist = o.dist || 22,
+    ty = o.ty || 2,
+    tick = null,
+    moved = 0,
+    pts = {};
+  var scene = new THREE.Scene(),
+    cam = new THREE.PerspectiveCamera(42, w / h, 0.1, 300),
+    rd = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  rd.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  rd.setSize(w, h);
+  var d = rd.domElement;
+  d.style.touchAction = "none";
+  d.style.display = "block";
+  el.appendChild(d);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x665544, 0.95));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.7);
+  dl.position.set(6, 12, 8);
+  scene.add(dl);
+  var g = new THREE.Group();
+  g.rotation.y = 0.7;
+  scene.add(g);
+  function place() {
+    cam.position.set(0, ty + dist * 0.3, dist);
+    cam.lookAt(0, ty, 0);
+  }
+  place();
+  var ray = new THREE.Raycaster(),
+    pt = new THREE.Vector2();
+  function pick(e) {
+    var r = d.getBoundingClientRect();
+    pt.set(
+      ((e.clientX - r.left) / r.width) * 2 - 1,
+      -((e.clientY - r.top) / r.height) * 2 + 1
+    );
+    ray.setFromCamera(pt, cam);
+    var hit = ray.intersectObjects(g.children, true);
+    for (var i = 0; i < hit.length; i++) {
+      var k = hit[i].object.userData.key;
+      if (k && k[0] !== "") return k;
+    }
+    return null;
+  }
+  d.addEventListener("pointerdown", function (e) {
+    d.setPointerCapture(e.pointerId);
+    try {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    } catch (x) {}
+    moved = 0;
+  });
+  d.addEventListener("pointermove", function (e) {
+    var p = pts[e.pointerId];
+    if (!p) return;
+    var ids = Object.keys(pts);
+    if (ids.length === 2) {
+      var q = pts[ids[0] === e.pointerId ? ids[1] : ids[0]];
+      a = Math.hypot(p.x - q.x, p.y - q.y);
+      b = Math.hypot(e.clientX - q.x, e.clientY - q.y);
+      if (a > 0) {
+        dist = Math.max(8, Math.min(45, (dist * b) / a));
+        place();
+      }
+    } else {
+      g.rotation.y += (e.clientX - p.x) * 0.01;
+      g.rotation.x = Math.max(
+        -0.3,
+        Math.min(0.5, g.rotation.x + (e.clientY - p.y) * 0.005)
+      );
+    }
+    moved += Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y);
+    p.x = e.clientX;
+    p.y = e.clientY;
+  });
+  d.addEventListener("pointerup", function (e) {
+    if (
+      pts[e.pointerId] &&
+      moved < 6 &&
+      Object.keys(pts).length === 1 &&
+      o.onPick
+    ) {
+      o.onPick(pick(e));
+    }
+    delete pts[e.pointerId];
+  });
+  d.addEventListener("pointercancel", function (e) {
+    delete pts[e.pointerId];
+  });
+  d.addEventListener(
+    "wheel",
+    function (e) {
+      e.preventDefault();
+      dist = Math.max(8, Math.min(45, dist * (1 + e.deltaY * 0.001)));
+      place();
+    },
+    { passive: false }
+  );
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (tick) tick(t / 1000);
+    rd.render(scene, cam);
+  }
+  requestAnimationFrame(loop);
+  window.addEventListener("resize", function () {
+    var W = el.clientWidth,
+      H = el.clientHeight;
+    if (!W) return;
+    cam.aspect = W / H;
+    cam.updateProjectionMatrix();
+    rd.setSize(W, H);
+  });
+  return {
+    g: g,
+    tick: function (f) {
+      tick = f;
+    },
+    view: function (a, b) {
+      dist = a;
+      ty = b;
+      place();
+    }
+  };
+}
+  </script>
+</body>
+</html>
