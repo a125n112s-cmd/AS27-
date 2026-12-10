@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Rig Systems</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#a3121f,#b4551a);--bg:#f6efe4;--card:#fffaf1;--ink:#241512;--mute:#6b5a4d;--line:#e2d3bd;--accent:#a3121f;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0708;--card:#171011;--ink:#f5ecd8;--mute:#b7a58a;--line:#3a2a22;--accent:#f0b840;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(200,40,40,.16),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}
+.pn a,.pn button{font:inherit;color:var(--accent);text-decoration:none;background:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px;cursor:pointer}
+.pn .sp{flex:1}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+ul,ol{padding-inline-start:22px;margin:0 0 12px}
+li{margin-bottom:8px}
+#v{width:100%;height:360px;border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:.85rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.info{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.92rem;min-height:6em}
+.info b{display:block}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html" data-i="home"></a><a href="rig-types.html" data-i="prev"></a><span class="sp"></span><button id="lg" type="button"></button></div>
+<h1 data-i="h1"></h1>
+<p class="sub" data-i="sub"></p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a" data-i="t1"></button>
+<button role="tab" aria-selected="false" data-t="b" data-i="t2"></button>
+<button role="tab" aria-selected="false" data-t="c" data-i="t3"></button>
+</nav>
+<section id="a"><h2 data-i="z1"></h2><p data-i="z2"></p>
+<ul><li data-i="z3"></li><li data-i="z4"></li><li data-i="z5"></li><li data-i="z6"></li></ul>
+<h2 class="m" data-i="z7"></h2><p data-i="z8"></p><p data-i="z9"></p>
+<h2 class="m" data-i="z10"></h2><p data-i="z11"></p><p data-i="z12"></p>
+<h2 class="m" data-i="z13"></h2><p data-i="z14"></p><p data-i="z15"></p><p data-i="z16"></p>
+<h2 class="m" data-i="z17"></h2><p data-i="z18"></p>
+<button class="opt go" data-go data-i="z19"></button></section>
+<section id="b" hidden>
+<h2 data-i="e1"></h2>
+<div id="v"></div>
+<div class="chips" id="chips"></div>
+<div class="info" id="info"></div>
+</section>
+<section id="c" hidden><h2 data-i="c1"></h2><div id="quiz"></div><p class="score" id="score"></p></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lesson-kit.js"></script>
+<script>
+var T={
+ar:{h1:"أنظمة الحفارة",sub:"الوحدة 4 · الحفر · الدرس 2",
+z1:"من ماذا تتكوّن الحفارة؟",z2:"يتكوّن نظام الحفر الدوّار الأساسي من أربع مجموعات من المكوّنات:",
+z3:"<b>القدرة (Prime movers):</b> أجهزة تزوّد الحفارة كلها بالطاقة، وأغلبها محرّكات ديزل.",
+z4:"<b>الرفع Hoisting:</b> الونش والبرج والكتلتان العلوية والمتحركة والخطاف وسلك الحفر.",
+z5:"<b>الدوران Rotating:</b> المحور الدوّار والكيلي والطاولة الدوّارة أو الـ top drive وعمود الحفر والريشة.",
+z6:"<b>تدوير السائل Circulating:</b> سائل الحفر (الطين) ومضخاته وأحواضه وخطوطه.",
+z7:"نظام الرفع",z8:"الجزء الأبرز هو البرج الذي يحمل ثقل عمود الحفر عبر الكتلة المتحركة وسلك الحفر. وعند تغيير الريشة بسبب التآكل أو تغيّر الصخر يجب رفع عمود الحفر كله إلى السطح.",
+z9:"في الونش رأسا شدّ (catheads): أحدهما لتدوير وربط وصلات الأنابيب (make-up) والآخر لفكّها (breakout) عند سحب الأنبوب.",
+z10:"نظام الدوران",z11:"تتكوّن معدات الدوران من الأعلى للأسفل من: المحور الدوّار Swivel، والكيلي Kelly، والطاولة الدوّارة Rotary table أو Top drive، وعمود الحفر Drill string، والريشة Bit. يحمل المحور الدوّار ثقل عمود الحفر كله ويسمح له بالدوران بحرية.",
+z12:"أنواع الريش الأربعة: سنّية فولاذية (الأبسط)، وبإدخالات كربيد التنغستن، وPDC (إدخالات ماسية مضغوطة)، وماسية. والريشة الماسية أصلب من التقليدية بنحو 40 إلى 50 مرة.",
+z13:"نظام تدوير السائل",z14:"أهدافه: تبريد الريشة وتشحيمها، والتحكم بضغط البئر، وإزالة الفتات، وتغطية جدران البئر بقشرة طين، ومنع انهيار الجدران.",
+z15:"مسار الطين: <b>الحوض ← المضخة ← الأنبوب الصاعد ← الخرطوم ← المحور ← أنبوب الحفر ← الريشة ← الفراغ الحلقي ← الهزّاز ← الحوض</b>. يُرشَّح السائل عند السطح لإعادة استخدامه.",
+z16:"قد يحتوي الطين السائل الشائع على الصلصال والمواد الكيميائية ومواد الترجيح والماء والزيت.",
+z17:"التحكم بالبئر",z18:"يظهر في الرسومات أيضًا مانع الانفجار BOP، وهو صمامات ضخمة أعلى البئر تُغلق عند اندفاع مفاجئ للضغط لمنع انفلات البئر.",
+z19:"استكشف بالـ 3D",e1:"شاهد الحفارة وأنظمتها"},
+en:{h1:"Rig Systems",sub:"Unit 4 · Drilling · Lesson 2",
+z1:"What is a rig made of?",z2:"The basic rotary drilling system consists of four groups of components:",
+z3:"<b>Power (prime movers):</b> equipment that supplies power to the entire rig, mostly diesel engines.",
+z4:"<b>Hoisting:</b> drawworks, derrick, crown and traveling blocks, hook and wire rope.",
+z5:"<b>Rotating:</b> swivel, kelly, rotary table or top drive, drill string and bit.",
+z6:"<b>Circulating:</b> drilling fluid (mud), its pumps, pits and lines.",
+z7:"Hoisting system",z8:"The most visible part is the derrick, which carries the drillstring load through the traveling block and drilling line. If the bit must be changed because of wear or a change in rock, the whole string of pipe must be raised to the surface.",
+z9:"The drawworks has two catheads: one spins up and tightens drillpipe joints (make-up) and the other loosens them (breakout) when pipe is pulled.",
+z10:"Rotating system",z11:"From top to bottom the rotating equipment is: swivel, kelly, rotary table or top drive, drill string and bit. The swivel carries the whole drillstring weight but lets it rotate freely.",
+z12:"The four bit types: steel tooth (most basic), insert (tungsten carbide), PDC (polycrystalline diamond compact) and diamond. Diamond bits are forty to fifty times harder than traditional steel bits.",
+z13:"Circulating system",z14:"Its objectives: cool and lubricate the bit, control well pressure, remove cuttings, coat the walls with mud cake, and keep the walls from caving.",
+z15:"Mud path: <b>pit → pump → standpipe → rotary hose → swivel → drill pipe → bit → annulus → shaker → pit</b>. The fluid is filtered at the surface for reuse.",
+z16:"Common liquid mud may contain clay, chemicals, weighting materials, water and oil.",
+z17:"Well control",z18:"The diagrams also show the blowout preventer (BOP): large valves on top of the well that close on a sudden pressure kick to prevent a blowout.",
+z19:"Explore in 3D",e1:"See the rig and its systems"}};
+var SY={power:[["القدرة","Power"],["نظام القدرة: محرّكات ومولّدات تزوّد كل أنظمة الحفارة بالطاقة.","Power system: engines and generators that supply power to every rig system."]],
+hoisting:[["الرفع","Hoisting"],["نظام الرفع: الونش والبرج والكتلة العلوية والمتحركة والخطاف وسلك الحفر. يرفع عمود الحفر وينزله، ويُسحب كله لتغيير الريشة.","Hoisting system: drawworks, derrick, crown and traveling blocks, hook and wire rope. It raises and lowers the drillstring and pulls it all out to change the bit."]],
+rotating:[["الدوران","Rotating"],["نظام الدوران: المحور الدوّار والكيلي والطاولة الدوّارة وعمود الحفر والريشة. يدير الريشة لتحفر الصخر.","Rotating system: swivel, kelly, rotary table, drillstring and bit. It turns the bit so it can drill the rock."]],
+circulating:[["تدوير الطين","Circulating"],["نظام تدوير الطين: تدفعه المضخة من الحوض عبر الأنبوب الصاعد والخرطوم والمحور وأنبوب الحفر إلى الريشة، ثم يصعد في الفراغ الحلقي إلى الهزّاز ويعود للحوض.","Circulating system: the pump sends mud from the pit through the standpipe, rotary hose, swivel and drill pipe to the bit, then it rises in the annulus to the shaker and back to the pit."]],
+control:[["البئر والتحكم","Well and control"],["البئر والتحكم: التغليف ومانع الانفجار لتأمين البئر.","Well and control: casing and the blowout preventer keep the well secure."]]};
+var PI={
+engine:["power",["المحرّكات Prime movers","Engines (prime movers)"],["توفّر القدرة لكل الحفارة، وغالبًا محرّكات ديزل.","Provide power to the whole rig; usually diesel engines."]],
+generator:["power",["المولّد الكهربائي","Electric generator"],["يحوّل قدرة المحرك إلى كهرباء لتشغيل المضخات والمعدات.","Turns engine power into electricity for pumps and equipment."]],
+derrick:["hoisting",["البرج Derrick","Derrick"],["هيكل برجي يحمل ثقل عمود الحفر عبر الكتلة المتحركة والخط، وهو أبرز جزء في الحفارة.","A tower structure that carries the drillstring load through the traveling block and line; the most visible part of the rig."]],
+crown:["hoisting",["الكتلة العلوية Crown block","Crown block"],["بكرات في قمة البرج يمرّ عليها خط الحفر.","Pulleys at the top of the derrick over which the drilling line runs."]],
+block:["hoisting",["الكتلة المتحركة Traveling block","Traveling block"],["تتحرك صعودًا ونزولًا وتحمل الخطاف وعمود الحفر.","Moves up and down carrying the hook and drillstring."]],
+drawworks:["hoisting",["الونش Drawworks","Drawworks"],["ونش رئيسي يلف سلك الحفر أو يرخيه لرفع الأنابيب وإنزالها، وفيه رأسا شدّ (catheads) لربط وفك وصلات الأنابيب.","The main winch that spools drilling line in or out to raise or lower pipe; its catheads make up and break out pipe joints."]],
+swivel:["rotating",["المحور الدوّار Swivel","Swivel"],["معلّق بالخطاف ويحمل كل ثقل عمود الحفر ويسمح له بالدوران بحرية، ومنه يدخل سائل الحفر.","Hangs from the hook and carries the entire drillstring weight while letting it rotate freely; drilling fluid enters through it."]],
+kelly:["rotating",["الكيلي Kelly","Kelly"],["أنبوب قصير تديره الطاولة الدوّارة وينقل الدوران إلى عمود الحفر.","A short pipe turned by the rotary table that transmits rotation to the drillstring."]],
+rotary:["rotating",["الطاولة الدوّارة Rotary table","Rotary table"],["تدير الكيلي وعمود الحفر (أو يحل محلها top drive).","Turns the kelly and drillstring (or is replaced by a top drive)."]],
+pipe:["rotating",["أنبوب الحفر Drill pipe","Drill pipe"],["معظم طول عمود الحفر؛ ينقل الدوران وسائل الحفر إلى القاع.","Most of the drillstring length; carries rotation and drilling fluid downhole."]],
+collar:["rotating",["ثقالات الحفر Drill collars","Drill collars"],["أنابيب ثقيلة سميكة الجدار فوق الريشة تعطيها وزنًا.","Heavy thick-walled pipes above the bit that give it weight."]],
+bit:["rotating",["الريشة Drill bit","Drill bit"],["في نهاية عمود الحفر وتلامس الصخر وتحفره. أنواعها: سنّية فولاذية، وبإدخالات تنغستن، وPDC، وماسية.","At the end of the drillstring, it contacts and drills the rock. Types: steel tooth, insert, PDC and diamond."]],
+casing:["control",["التغليف Casing","Casing"],["أنابيب فولاذية تُنزل في البئر لتثبيت جدرانها وعزل الطبقات.","Steel pipes run into the well to support its walls and isolate formations."]],
+bop:["control",["مانع الانفجار BOP","Blowout preventer (BOP)"],["صمامات ضخمة أعلى البئر تُغلق عند اندفاع مفاجئ للضغط لمنع انفلات البئر.","Large valves on top of the well that close on a sudden pressure kick to prevent a blowout."]],
+floor:["none",["أرضية الحفر والقاعدة","Drill floor and substructure"],["المنصة التي يعمل عليها الطاقم وتستقر عليها الطاولة الدوّارة.","The platform the crew works on, where the rotary table sits."]],
+pit:["circulating",["حوض الطين Mud pit","Mud pit"],["يخزّن مكوّنات سائل الحفر ويُخلط فيه الطين.","Stores the drilling fluid, where mud is mixed."]],
+pump:["circulating",["مضخة الطين Mud pump","Mud pump"],["تدفع سائل الحفر بضغط عالٍ إلى الأنبوب الصاعد.","Pushes drilling fluid at high pressure up the standpipe."]],
+standpipe:["circulating",["الأنبوب الصاعد Standpipe","Standpipe"],["أنبوب رأسي يحمل السائل المضخوخ إلى خرطوم الدوران.","Vertical pipe carrying pumped fluid to the rotary hose."]],
+hose:["circulating",["خرطوم الدوران Rotary hose","Rotary hose"],["خرطوم مرن يصل الأنبوب الصاعد بالمحور الدوّار.","Flexible hose connecting the standpipe to the swivel."]],
+shaker:["circulating",["هزّاز الصخور Shale shaker","Shale shaker"],["يفصل فتات الصخور عن السائل لإعادة استخدامه.","Separates cuttings from the fluid so it can be reused."]],
+ret:["circulating",["خط رجوع الطين Mud return line","Mud return line"],["ينقل السائل الصاعد في الفراغ الحلقي إلى الهزّاز.","Carries the fluid coming up the annulus to the shaker."]]};
+var Q=[
+{q:["ما المجموعات الأربع في نظام الحفر الدوّار؟","What are the four groups in the rotary drilling system?"],o:[["القدرة والرفع والدوران وتدوير السائل","Power, hoisting, rotating and circulating"],["القدرة والتبريد والتخزين والنقل","Power, cooling, storage and transport"],["الرفع والتفجير والتنقيب والضخ","Lifting, blasting, exploring and pumping"]],a:0,f:["هذه هي المجموعات الأربع في الشرائح.","These are the four groups in the slides."]},
+{q:["ماذا يفعل المحور الدوّار Swivel؟","What does the swivel do?"],o:[["يحمل ثقل عمود الحفر ويسمح له بالدوران","Carries the drillstring weight and lets it rotate"],["يخزّن الطين","Stores the mud"],["يقطع الصخر مباشرة","Cuts the rock directly"]],a:0,f:["يتدلّى من الخطاف ولا يدور هو، لكنه يسمح لما تحته بالدوران.","It hangs from the hook and does not rotate itself, but lets everything below it rotate."]},
+{q:["ما ترتيب معدات الدوران من الأعلى للأسفل؟","What is the order of rotating equipment from top to bottom?"],o:[["Swivel ثم Kelly ثم Rotary table ثم Drill string ثم Bit","Swivel, kelly, rotary table, drill string, bit"],["Bit ثم Kelly ثم Swivel","Bit, kelly, swivel"],["Rotary table ثم Swivel ثم Bit","Rotary table, swivel, bit"]],a:0,f:["الريشة هي الأسفل دائمًا.","The bit is always at the bottom."]},
+{q:["الريشة الماسية أصلب من ريشة الفولاذ التقليدية بنحو:","A diamond bit is harder than a traditional steel bit by about:"],o:[["40 إلى 50 مرة","40 to 50 times"],["مرتين","Twice"],["10%","10%"]],a:0,f:["لذلك تُستعمل في الصخور الصلبة.","That is why it is used in hard rock."]},
+{q:["أين يذهب الطين بعد الأنبوب الصاعد مباشرة؟","Where does the mud go right after the standpipe?"],o:[["إلى خرطوم الدوران ثم المحور الدوّار","To the rotary hose, then the swivel"],["إلى الهزّاز","To the shaker"],["إلى الريشة مباشرة","Straight to the bit"]],a:0,f:["ثم أنبوب الحفر ثم الريشة ثم الفراغ الحلقي.","Then the drill pipe, the bit, and then the annulus."]},
+{q:["أي مما يلي ليس من وظائف سائل الحفر؟","Which of these is NOT a function of drilling fluid?"],o:[["توليد الكهرباء","Generating electricity"],["تبريد الريشة وتشحيمها","Cooling and lubricating the bit"],["حمل الفتات إلى السطح","Carrying cuttings to the surface"]],a:0,f:["الكهرباء من المولّد وليس من الطين.","Electricity comes from the generator, not the mud."]},
+{q:["لماذا يُرفع عمود الحفر كله إلى السطح؟","Why is the whole drillstring raised to the surface?"],o:[["لتغيير الريشة المتآكلة أو عند تغيّر الصخر","To change a worn bit or when the rock changes"],["لتبريد الطين","To cool the mud"],["لتنظيف الهزّاز","To clean the shaker"]],a:0,f:["هذه مهمة نظام الرفع.","This is the job of the hoisting system."]},
+{q:["ما وظيفة مانع الانفجار BOP؟","What is the function of the BOP?"],o:[["إغلاق البئر عند اندفاع مفاجئ للضغط","Closing the well on a sudden pressure kick"],["رفع الأنابيب","Lifting pipes"],["خلط الطين","Mixing mud"]],a:0,f:["يمنع انفلات البئر.","It prevents a blowout."]}
+];
+var K,V,G,sel=null,sys=null,flow=false,tb,ln=[],drum,R,ps=[],pp=[],pl=[0],tot=0;
+function paint(){if(V)Paint(G,sys?function(k){var p=PI[k];return p&&p[0]===sys}:null,sel)}
+function setBlock(y){tb.position.y=y;ln.forEach(function(l){var b=y+.45,h=9.45-b;l.scale.y=h;l.position.y=b+h/2})}
+function pathAt(u){var s=u*tot,i=1;while(i<pl.length-1&&pl[i]<s)i++;var a=pp[i-1],b=pp[i],f=(s-pl[i-1])/(pl[i]-pl[i-1]||1);return a.clone().lerp(b,Math.max(0,Math.min(1,f)))}
+function info(){var l=LANG==='ar'?0:1,h;
+  if(sel&&PI[sel]){var p=PI[sel];h='<b>'+p[1][l]+'</b>'+p[2][l]+(p[0]!=='none'?'<br><small>▸ '+SY[p[0]][0][l]+'</small>':'')}
+  else if(sys)h='<b>'+SY[sys][0][l]+'</b>'+SY[sys][1][l];else h=TT[LANG].hint;
+  $('info').innerHTML=h}
+function chips(){var l=LANG==='ar'?0:1,h='<button class="chip" data-s="" aria-pressed="'+(!sys)+'">'+TT[LANG].all+'</button>';
+  Object.keys(SY).forEach(function(s){h+='<button class="chip" data-s="'+s+'" aria-pressed="'+(sys===s)+'">'+SY[s][0][l]+'</button>'});
+  h+='<button class="chip" id="fl" aria-pressed="'+flow+'">'+TT[LANG][flow?'f2':'f1']+'</button>';$('chips').innerHTML=h;
+  document.querySelectorAll('.chip[data-s]').forEach(function(b){b.onclick=function(){sys=b.dataset.s||null;sel=null;if(sys==='circulating')flow=true;paint();chips();info()}});
+  $('fl').onclick=function(){flow=!flow;chips()}}
+function initViz(){
+  V=Viewer($('v'),{dist:25,ty:2.2,onPick:function(k){sel=k;paint();info()}});G=V.g;
+  Box(G,13,8,10,0x8a6a3a,0,-4,0,'_g',{a:.2});
+  Box(G,4.6,1,4.6,0x555a60,0,.5,0,'floor',{w:true});Box(G,5,.25,5,0x666b73,0,1.05,0,'floor');
+  Pyr(G,2.9,9,0x8d949c,0,5.5,0,'derrick');Box(G,.9,.5,.9,0xc03030,0,9.7,0,'crown');
+  tb=Box(G,.7,.9,.5,0xd33333,0,6.2,0,'block');[-.22,.22].forEach(function(x){ln.push(Cyl(G,.03,.03,1,0xdddddd,x,8,0,'block'))});setBlock(6.2);
+  Box(G,.5,.6,.5,0xe0a020,0,4.8,0,'swivel');
+  R=new THREE.Group();G.add(R);
+  Cyl(R,.12,.12,3.6,0x777777,0,2.9,0,'kelly');Box(R,.1,.5,.1,0xffee55,.14,3.2,0,'kelly');
+  Cyl(R,.09,.09,8.6,0x99aaaa,0,-3.2,0,'pipe');Cyl(R,.14,.14,2,0x555555,0,-6.5,0,'collar');Cyl(R,.2,0,.35,0xd4a017,0,-7.67,0,'bit');
+  Cyl(G,.9,.9,.3,0x333333,0,1.3,0,'rotary');
+  Cyl(G,.36,.36,4.5,0xaaaaaa,0,-2.25,0,'casing',{a:.35});
+  Box(G,.9,.8,.9,0x4455aa,0,.4,0,'bop');
+  Box(G,1.8,1.1,1,0x2f7d3a,-4.3,.55,1.4,'engine');Box(G,1.2,1,1,0x3aa0b0,-4.3,.5,-.2,'generator');
+  Box(G,1.8,1.1,1.3,0xb02a2a,3.2,.75,.6,'drawworks');drum=Cyl(G,.45,.45,1.4,0x8c1f1f,3.2,1.5,.6,'drawworks');drum.rotation.x=Math.PI/2;
+  Box(G,2.6,1,1.8,0x2b6cb0,-4.2,.5,-3.3,'pit',{a:.8});Box(G,1.2,.9,.9,0x6a3fb0,-1.8,.45,-3.1,'pump');
+  Cyl(G,.1,.1,4.1,0xaaaaaa,1.6,3.15,-1.2,'standpipe');
+  Add(G,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(1.6,5.2,-1.2),new THREE.Vector3(1.2,6,-.6),new THREE.Vector3(.5,5.6,-.2),new THREE.Vector3(.25,5,0)]),20,.05,6,false),0x222222,0,0,0,'hose');
+  Box(G,1.5,.8,1,0xa06a20,-1,.5,2.7,'shaker');Line(G,[.2,.8,0],[-1,1,2.7],.07,0x777777,'ret');
+  [[-1.8,.9,-3.1],[1.6,1.2,-1.2],[1.6,5.2,-1.2],[1,6,-.5],[0,5,0],[0,-7.5,0],[.2,-7.5,0],[.2,.8,0],[-1,1,2.7],[-4.2,1.1,-3.3],[-1.8,.9,-3.1]].forEach(function(a,i){pp.push(new THREE.Vector3(a[0],a[1],a[2]));if(i){tot+=pp[i].distanceTo(pp[i-1]);pl.push(tot)}});
+  for(var i=0;i<36;i++)ps.push(Add(G,new THREE.SphereGeometry(.09,8,8),0x4fb0ff,0,0,0,'_p'));
+  V.tick(function(t){
+    if(sys==='hoisting'){setBlock(6.2+Math.sin(t*1.6)*.6);drum.rotateY(.06)}
+    if(sys==='rotating')R.rotation.y=t*3;
+    for(var i=0;i<ps.length;i++){ps[i].visible=flow;if(flow)ps[i].position.copy(pathAt((t*.06+i/ps.length)%1))}
+  });
+  paint();info();
+}
+K=initLesson({T:T,Q:Q,onTab:function(t){if(t==='b'&&!V)initViz()},render:function(){chips();info()}});
+</script>
+</body>
+</html>

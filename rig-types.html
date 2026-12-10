@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Types of Drilling Rigs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#a3121f,#b4551a);--bg:#f6efe4;--card:#fffaf1;--ink:#241512;--mute:#6b5a4d;--line:#e2d3bd;--accent:#a3121f;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0708;--card:#171011;--ink:#f5ecd8;--mute:#b7a58a;--line:#3a2a22;--accent:#f0b840;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(200,40,40,.16),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}
+.pn a,.pn button{font:inherit;color:var(--accent);text-decoration:none;background:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px;cursor:pointer}
+.pn .sp{flex:1}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+ul,ol{padding-inline-start:22px;margin:0 0 12px}
+li{margin-bottom:8px}
+#v{width:100%;height:360px;border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:inherit;font-size:.85rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.info{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:.92rem;min-height:6em}
+.info b{display:block}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html" data-i="home"></a><a href="volumetrics.html" data-i="prev"></a><a href="rig-systems.html" data-i="next"></a><span class="sp"></span><button id="lg" type="button"></button></div>
+<h1 data-i="h1"></h1>
+<p class="sub" data-i="sub"></p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a" data-i="t1"></button>
+<button role="tab" aria-selected="false" data-t="b" data-i="t2"></button>
+<button role="tab" aria-selected="false" data-t="c" data-i="t3"></button>
+</nav>
+<section id="a"><h2 data-i="y1"></h2><p data-i="y2"></p>
+<ul><li><b data-i="y3"></b><br><span data-i="y4"></span></li>
+<li><b data-i="y5"></b><ul><li data-i="y6"></li><li data-i="y7"></li></ul></li></ul>
+<h2 class="m" data-i="y8"></h2><p data-i="y9"></p>
+<ol><li data-i="y10"></li><li data-i="y11"></li><li data-i="y12"></li><li data-i="y13"></li><li data-i="y14"></li></ol>
+<h2 class="m" data-i="y15"></h2>
+<ul><li data-i="y16"></li><li data-i="y17"></li><li data-i="y18"></li><li data-i="y19"></li></ul>
+<h2 class="m" data-i="y20"></h2>
+<ul><li data-i="y21"></li><li data-i="y22"></li><li data-i="y23"></li><li data-i="y24"></li></ul>
+<p class="sub" data-i="y25"></p>
+<button class="opt go" data-go data-i="y26"></button></section>
+<section id="b" hidden>
+<h2 data-i="e1"></h2>
+<div id="v"></div>
+<div class="chips" id="chips"></div>
+<div class="info" id="info"></div>
+</section>
+<section id="c" hidden><h2 data-i="c1"></h2><div id="quiz"></div><p class="score" id="score"></p></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lesson-kit.js"></script>
+<script>
+var T={
+ar:{h1:"أنواع الحفارات",sub:"الوحدة 4 · الحفر · الدرس 1",
+y1:"كيف تُصنَّف حفارات الحفر؟",y2:"تُقسَّم الحفارات الدوّارة إلى حفارات برية وحفارات بحرية، وتُقسَّم البحرية إلى عائمة ومدعومة بالقاع.",
+y3:"حفارات برية Land rigs",y4:"ثقيلة Heavy، وخفيفة Light، ومحمولة بالمروحية Helicopter-portable.",y5:"حفارات بحرية Marine rigs",
+y6:"<b>عائمة Floating:</b> شبه غاطسة Semi-submersible، وسفينة حفر Drill ship، وبارجة Drilling barge.",
+y7:"<b>مدعومة بالقاع Bottom-supported:</b> رافعة ذاتية Jack-up، ومنصة Platform، وغاطسة Submersible.",
+y8:"تسلسل العمل في حفارة برية",y9:"عند حفر بئر برية تتم الخطوات بهذا الترتيب:",
+y10:"تجهيز الموقع قبل وصول الحفارة.",y11:"حفر الحفرة الأولية (Cellar) وتركيب الأنبوب الموصّل Conductor pipe.",
+y12:"تجهيز قاعدة الدعم للحفارة والمخيم، وبناء الطرق والأسوار وحفر الأحواض.",y13:"أحيانًا يُحفر بئر ماء.",
+y14:"نقل الحفارة إلى الموقع ونصبها (rig up) والاستعداد لبدء الحفر.",
+y15:"الحفارات البحرية",
+y16:"<b>شبه غاطسة:</b> أعمدتها تُغمر بماء البحر لعمق محدد فتجلس منخفضة وثابتة مع نحو ثمانية مراسٍ ضخمة. تحفر بئرًا ثم تنتقل للموقع التالي، وبعضها يحفر في أكثر من 5000 ft من الماء.",
+y17:"<b>سفينة حفر:</b> سفينة مجهزة للحفر لا تحتاج قاطرات للسحب، لكنها أقل ثباتًا من شبه الغاطسة، وتحفر في مياه عميقة جدًا.",
+y18:"<b>رافعة ذاتية Jack-up:</b> بدل الطفو تنزل أرجلًا طويلة إلى القاع وترفع الحفارة فوق الماء. حدّها عمق الماء، وأقصاه نحو 500 ft.",
+y19:"<b>منصة Platform:</b> هيكل ثابت من الخرسانة أو الفولاذ يستقر على قاع البحر، يُبنى بعد اكتشاف النفط أو الغاز لحفر آبار إضافية وللإنتاج.",
+y20:"أنواع المنصات",
+y21:"<b>Steel jacket:</b> الأكثر شيوعًا؛ هيكل شبكي من أنابيب فولاذية تدعمه ركائز مدقوقة في القاع، وفوقه أسطح للحفارة والطاقم.",
+y22:"<b>Concrete gravity:</b> خرسانة مسلّحة بأعمدة ضخمة، وأحيانًا أسطوانات خرسانية في القاع لتخزين النفط الخام.",
+y23:"<b>Steel-caisson:</b> للمناطق الباردة حيث يدمّر الجليد المتحرك الـ jacket؛ أعمدتها من طبقتين من الفولاذ السميك.",
+y24:"<b>Compliant (Guyed tower وTLP):</b> في مياه أعمق من نحو 1000 ft يصبح الهيكل الصلب مكلفًا، فتُستعمل منصات أخف وأقل فولاذًا.",
+y25:"أرقام الأعماق تقريبية ومأخوذة من شرائح المقرر.",y26:"استكشف بالـ 3D",e1:"تجوّل بين أنواع الحفارات"},
+en:{h1:"Types of Drilling Rigs",sub:"Unit 4 · Drilling · Lesson 1",
+y1:"How are drilling rigs classified?",y2:"Rotary drilling rigs are divided into land rigs and marine rigs, and marine rigs are divided into floating and bottom-supported.",
+y3:"Land rigs",y4:"Heavy, light and helicopter-portable.",y5:"Marine rigs",
+y6:"<b>Floating:</b> semi-submersible, drill ship and drilling barge.",y7:"<b>Bottom-supported:</b> jack-up, platform and submersible.",
+y8:"Sequence of work on a land rig",y9:"When a land well is drilled, the steps run in this order:",
+y10:"Prepare the location before the rig arrives.",y11:"Dig the cellar and install the conductor pipe.",
+y12:"Prepare the support pad for the rig and camp, build roads and fencing, and dig pits.",y13:"Sometimes drill a water well.",
+y14:"Move the rig on location, rig up and prepare to start drilling.",
+y15:"Offshore rigs",
+y16:"<b>Semi-submersible:</b> its columns are flooded with seawater to a set depth, so it sits low and stable, held by about eight huge mooring anchors. It drills a hole then moves to the next location, and some drill in over 5000 ft of water.",
+y17:"<b>Drill ship:</b> a ship-shaped drilling vessel that needs no tugboats to tow it. It is less stable than a semi-submersible, yet it drills in very deep water.",
+y18:"<b>Jack-up:</b> instead of floating, it lowers long legs into the seabed and raises the rig out of the water. Its limit is water depth, at most about 500 ft.",
+y19:"<b>Platform:</b> an immobile structure of concrete or steel resting on the seabed, built after a discovery to drill more wells and to produce the hydrocarbon.",
+y20:"Types of platforms",
+y21:"<b>Steel jacket:</b> the most common; a tall tubular steel frame supported by piles driven into the seabed, with decks on top for the rig and crew.",
+y22:"<b>Concrete gravity:</b> reinforced concrete with tall caissons, sometimes with concrete cylinders at the base to store crude oil.",
+y23:"<b>Steel-caisson:</b> for cold areas where moving ice can destroy a jacket; its caissons have two layers of thick steel.",
+y24:"<b>Compliant (guyed tower and TLP):</b> in water deeper than about 1000 ft a rigid structure is too expensive, so lighter platforms with less steel are used.",
+y25:"Depth figures are approximate, taken from the course slides.",y26:"Explore in 3D",e1:"Tour the rig types"}};
+var MN={land:["حفارة برية","Land rig"],jackup:["رافعة ذاتية Jack-up","Jack-up"],semisub:["شبه غاطسة","Semi-submersible"],drillship:["سفينة حفر","Drill ship"],jacket:["منصة Steel jacket","Steel jacket platform"],tlp:["منصة TLP","Tension leg platform"]};
+var MF={land:["حفارة برية: يُجهَّز الموقع أولًا (طرق وسياج وحفرة وأنبوب موصّل)، ثم تُنقل الحفارة وتُنصب. أنواعها: ثقيلة وخفيفة ومحمولة بالمروحية.","Land rig: the location is prepared first (roads, fencing, cellar, conductor pipe), then the rig is moved in and rigged up. Types: heavy, light and helicopter-portable."],
+jackup:["رافعة ذاتية: تنزل أرجلًا طويلة إلى القاع وترفع الهيكل فوق الماء. حدّها العملي نحو 500 ft من عمق الماء.","Jack-up: lowers long legs to the seabed and lifts the hull out of the water. Its practical limit is about 500 ft of water depth."],
+semisub:["شبه غاطسة: أعمدة تُغمر بماء البحر فتثبّت الحفارة مع نحو ثمانية مراسٍ ضخمة، وبعضها يحفر في أكثر من 5000 ft.","Semi-submersible: columns flooded with seawater steady the rig, which is held by about eight huge anchors; some drill in over 5000 ft."],
+drillship:["سفينة حفر: لا تحتاج قاطرات، لكنها أقل ثباتًا من شبه الغاطسة وتحفر في مياه عميقة جدًا.","Drill ship: needs no tugboats, is less stable than a semi-submersible and drills in very deep water."],
+jacket:["منصة Steel jacket: الأكثر شيوعًا؛ هيكل شبكي فولاذي تدعمه ركائز مدقوقة في القاع.","Steel jacket platform: the most common; a tubular steel frame supported by piles driven into the seabed."],
+tlp:["منصة TLP (مطاوعة): لمياه أعمق من نحو 1000 ft حيث تكون المنصات الصلبة مكلفة، وتُثبَّت بأوتار مشدودة إلى القاع.","TLP (compliant): for water deeper than about 1000 ft where rigid platforms are too costly; held by tensioned tendons to the seabed."]};
+var PN={derrick:["البرج Derrick","Derrick"],floor:["أرضية الحفر والقاعدة","Drill floor and substructure"],engines:["المحرّكات","Engines"],pits:["أحواض الطين","Mud pits"],camp:["مساكن الطاقم","Crew camp"],hull:["الهيكل","Hull"],legs:["الأرجل","Legs"],cantilever:["الذراع الممتدة","Cantilever"],crane:["الرافعة","Crane"],pontoon:["العوامات السفلية","Pontoons"],column:["الأعمدة","Columns"],deck:["السطح","Deck"],mooring:["خطوط التثبيت","Mooring lines"],anchor:["المراسي والقواعد","Anchors and templates"],bridge:["مقصورة القيادة","Bridge"],moonpool:["الفتحة المركزية Moonpool","Moonpool"],thruster:["دافعات التموضع","Thrusters"],riser:["الرايزر والبئر","Riser and well"],jacket:["هيكل Jacket الشبكي","Jacket frame"],piles:["الركائز","Piles"],tendon:["الأوتار المشدودة","Tension tendons"]};
+var Q=[
+{q:["أي حفارة تُنزل أرجلًا طويلة إلى قاع البحر وترفع نفسها فوق الماء؟","Which rig lowers long legs to the seabed and raises itself out of the water?"],o:[["رافعة ذاتية Jack-up","Jack-up"],["سفينة حفر","Drill ship"],["شبه غاطسة","Semi-submersible"]],a:0,f:["اسمها من رفع الهيكل على أرجلها.","It is named for jacking the hull up on its legs."]},
+{q:["ما أقصى عمق ماء تقريبي للرافعة الذاتية؟","What is the approximate maximum water depth for a jack-up?"],o:[["500 ft","500 ft"],["5000 ft","5000 ft"],["50 ft","50 ft"]],a:0,f:["حدّها الأبرز هو عمق الماء.","Water depth is its obvious limitation."]},
+{q:["أي حفارة بحرية لا تحتاج قاطرات لسحبها؟","Which offshore rig does not need tugboats to tow it?"],o:[["سفينة الحفر","Drill ship"],["الرافعة الذاتية","Jack-up"],["شبه الغاطسة","Semi-submersible"]],a:0,f:["هي سفينة ذاتية الحركة.","It is a self-propelled ship."]},
+{q:["أي مما يلي حفارة عائمة؟","Which of these is a floating rig?"],o:[["شبه غاطسة","Semi-submersible"],["منصة Steel jacket","Steel jacket platform"],["رافعة ذاتية","Jack-up"]],a:0,f:["العائمة: شبه الغاطسة وسفينة الحفر والبارجة.","Floating: semi-submersible, drill ship and barge."]},
+{q:["ما الخطوة الأولى عند حفر بئر برية؟","What is the first step when drilling a land well?"],o:[["تجهيز الموقع قبل وصول الحفارة","Preparing the location before the rig arrives"],["نصب البرج","Raising the derrick"],["ضخ الطين","Pumping mud"]],a:0,f:["ثم الحفرة الأولية والأنبوب الموصّل ثم نقل الحفارة.","Then the cellar and conductor pipe, then the rig moves in."]},
+{q:["لماذا تُستعمل المنصات المطاوعة في المياه العميقة؟","Why are compliant platforms used in deep water?"],o:[["لأن المنصة الصلبة تصبح مكلفة جدًا","Because a rigid platform becomes very expensive"],["لأنها تطفو دائمًا","Because they always float"],["لأن الجليد لا يؤثر عليها","Because ice cannot affect them"]],a:0,f:["هي أخف وأقل فولاذًا من الـ jacket الصلب.","They are lighter and use less steel than a rigid jacket."]},
+{q:["أي منصة مخصصة للمناطق الباردة المليئة بالجليد؟","Which platform is meant for cold, icy areas?"],o:[["Steel-caisson","Steel-caisson"],["Steel jacket","Steel jacket"],["TLP","TLP"]],a:0,f:["أعمدتها من طبقتين من الفولاذ السميك لمقاومة الجليد.","Its caissons have two layers of thick steel to resist ice."]}
+];
+var K,V,W,cur='land',sel=null,B={};
+function Dp(m){return {land:0,jackup:5,semisub:8,drillship:8,jacket:7,tlp:10}[m]}
+B.land=function(g){Box(g,3,1,3,0x555a60,0,.5,0,'floor',{w:true});Box(g,3.2,.2,3.2,0x666b73,0,1.05,0,'floor');Pyr(g,1.4,6.5,0x8d949c,0,4.4,0,'derrick');Box(g,1.8,1,1,0x2f7d3a,-3.2,.5,1,'engines');Box(g,2.2,.8,1.4,0x2b6cb0,-3.4,.4,-2.2,'pits');Box(g,2.2,1,1.1,0xdddddd,3.6,.5,-2.6,'camp');V.view(20,3)};
+B.jackup=function(g,d){Box(g,6.5,1,3.6,0x5a6270,0,3.5,0,'hull');[[-2.4,1.2],[2.4,1.2],[0,-1.4]].forEach(function(p){Cyl(g,.22,.22,d+4.6,0xe0b020,p[0],(4.6-d)/2,p[1],'legs');Cyl(g,.7,.7,.3,0xb08a10,p[0],-d+.15,p[1],'legs')});Box(g,2.6,.35,1.6,0x666b73,4.3,3.3,0,'cantilever');Pyr(g,.9,3.4,0x8d949c,4.6,5.2,0,'derrick');Cyl(g,.12,.12,2.2,0xe0b020,-2.6,5.1,1.2,'crane');Line(g,[-2.6,6.2,1.2],[-1,5.2,1.2],.06,0xe0b020,'crane');V.view(24,1)};
+B.semisub=function(g,d){[-1.5,1.5].forEach(function(z){Box(g,7.4,.8,1,0x3b4d66,0,-1.6,z,'pontoon')});[-1,1].forEach(function(sx){[-1,1].forEach(function(sz){var x=sx*2.6,z=sz*1.5;Cyl(g,.5,.5,3.8,0x4a5d7a,x,.7,z,'column');var ax=sx*6.3,az=sz*4.5;Line(g,[x,-1.4,z],[ax,-d,az],.03,0xcccccc,'mooring');Box(g,.6,.3,.6,0x333333,ax,-d+.15,az,'anchor')})});Box(g,7.6,.8,4.2,0x6b7280,0,3,0,'deck');Pyr(g,1.1,4.2,0x8d949c,0,5.5,0,'derrick');V.view(28,0)};
+B.drillship=function(g,d){Box(g,8,1.4,2.2,0x374151,0,.3,0,'hull');var b=Cyl(g,.1,1.1,2.4,0x374151,5.2,.3,0,'hull');b.rotation.z=-Math.PI/2;b.scale.set(.65,1,1);Box(g,1.6,1.4,1.8,0xe5e7eb,3.2,1.7,0,'bridge');Pyr(g,1.1,4.2,0x8d949c,-.2,3.2,0,'derrick');Box(g,1.3,.04,1.3,0x111111,-.2,1.01,0,'moonpool');Cyl(g,.3,.3,.5,0x555555,-3.2,-.7,0,'thruster');Cyl(g,.3,.3,.5,0x555555,2.6,-.7,0,'thruster');Line(g,[-.2,.9,0],[-.2,-d,0],.06,0x222222,'riser');Box(g,.5,.8,.5,0x4455aa,-.2,-d+.4,0,'riser');V.view(26,0)};
+B.jacket=function(g,d){Pyr(g,2.8,d+3,0x9aa3ad,0,(3-d)/2,0,'jacket');[-1.7,1.7].forEach(function(x){[-1.7,1.7].forEach(function(z){Cyl(g,.15,.15,1.4,0x666666,x,-d-.3,z,'piles')})});Box(g,3.6,.7,3.6,0x6b7280,0,3.35,0,'deck');Pyr(g,.9,3.4,0x8d949c,0,5.4,0,'derrick');Box(g,1.2,.8,1.2,0xe5e7eb,-1,4.1,1.1,'deck');Line(g,[1.7,3.7,0],[3.4,5.2,0],.06,0x9aa3ad,'deck');V.view(22,1)};
+B.tlp=function(g,d){[-2,2].forEach(function(x){[-2,2].forEach(function(z){Cyl(g,.55,.55,3.6,0x4a5d7a,x,.2,z,'column');Line(g,[x,-1.6,z],[x,-d,z],.04,0xcccccc,'tendon');Box(g,.9,.3,.9,0x555555,x,-d+.15,z,'anchor')});Box(g,.5,.5,4,0x3b4d66,x,-1.4,0,'pontoon')});[-2,2].forEach(function(z){Box(g,4,.5,.5,0x3b4d66,0,-1.4,z,'pontoon')});Box(g,5.6,.7,5.6,0x6b7280,0,2.35,0,'deck');Pyr(g,1.2,4.4,0x8d949c,0,4.9,0,'derrick');V.view(30,0)};
+function build(m){
+  cur=m;sel=null;if(W)V.g.remove(W);W=new THREE.Group();V.g.add(W);var d=Dp(m);
+  if(d){Box(W,14,d,10,0x2a7fb5,0,-d/2,0,'_w',{a:.2});Box(W,14,.04,10,0x9ad4f0,0,0,0,'_s',{a:.5});Box(W,14,.4,10,0x8a7550,0,-d-.2,0,'_b')}
+  else Box(W,14,.5,10,0x6f8a4a,0,-.25,0,'_b');
+  B[m](W,d);Paint(W,null,null);info();chips();
+}
+function info(){var l=LANG==='ar'?0:1,h='<b>'+MN[cur][l]+'</b>'+MF[cur][l];if(sel&&PN[sel])h+='<br><small>▸ '+PN[sel][l]+'</small>';else h+='<br><small>'+TT[LANG].hint+'</small>';$('info').innerHTML=h}
+function chips(){var l=LANG==='ar'?0:1,h='';Object.keys(MN).forEach(function(m){h+='<button class="chip" data-m="'+m+'" aria-pressed="'+(m===cur)+'">'+MN[m][l]+'</button>'});$('chips').innerHTML=h;
+  document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){if(V)build(b.dataset.m)}})}
+function initViz(){V=Viewer($('v'),{dist:20,ty:3,onPick:function(k){sel=k;if(W)Paint(W,null,k);info()}});build(cur)}
+K=initLesson({T:T,Q:Q,onTab:function(t){if(t==='b'&&!V)initViz()},render:function(){if(V)build(cur);else{info();chips()}}});
+</script>
+</body>
+</html>
