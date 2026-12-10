@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Initial Oil and Gas in Place</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#a3121f,#b4551a);--bg:#f6efe4;--card:#fffaf1;--ink:#241512;--mute:#6b5a4d;--line:#e2d3bd;--accent:#a3121f;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0708;--card:#171011;--ink:#f5ecd8;--mute:#b7a58a;--line:#3a2a22;--accent:#f0b840;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(200,40,40,.16),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}
+.pn a,.pn button{font:inherit;color:var(--accent);text-decoration:none;background:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px;cursor:pointer}
+.pn .sp{flex:1}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.05rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:12px}
+input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.1rem;font-weight:600;direction:ltr;text-align:start}
+.out span{color:var(--mute);font-size:.85rem}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html" data-i="home"></a><a href="phase-behavior.html" data-i="prev"></a><span class="sp"></span><button id="lg" type="button"></button></div>
+<h1 data-i="h1"></h1>
+<p class="sub" data-i="sub"></p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a" data-i="t1"></button>
+<button role="tab" aria-selected="false" data-t="b" data-i="t2"></button>
+<button role="tab" aria-selected="false" data-t="c" data-i="t3"></button>
+</nav>
+
+<section id="a">
+<h2 data-i="a1"></h2>
+<p data-i="a2"></p>
+<h2 class="m" data-i="a3"></h2>
+<div class="eq">N = 7758 · A · h · φ · (1 − Sw) ÷ Bo</div>
+<p data-i="a4"></p>
+<ul><li data-i="a5"></li><li data-i="a6"></li><li data-i="a7"></li></ul>
+<p data-i="a8"></p>
+<h2 class="m" data-i="x7"></h2>
+<p data-i="x8"></p>
+<h2 class="m" data-i="a9"></h2>
+<div class="eq">G = 43,560 · A · h · φ · (1 − Sw) ÷ Bg</div>
+<div class="eq">Bg = 0.02827 · z · T ÷ P</div>
+<p data-i="a10"></p>
+<h2 class="m" data-i="a11"></h2>
+<p data-i="a12"></p>
+<div class="eq">Reserves = In place × RF</div>
+<p data-i="a13"></p>
+<p data-i="x9"></p>
+<h2 class="m" data-i="a14"></h2>
+<p data-i="a15"></p>
+<p data-i="x10"></p>
+<h2 class="m" data-i="x1"></h2>
+<p data-i="x2"></p>
+<ul><li>1 acre = 43,560 ft²</li><li>1 bbl = 5.615 ft³</li><li>1 MMSTB = 1,000,000 STB</li><li>1 Bscf = 1,000,000,000 scf</li></ul>
+<p data-i="a16"></p>
+<button class="opt go" id="go" data-i="a17"></button>
+</section>
+
+<section id="b" hidden>
+<h2 data-i="b1"></h2>
+<div class="g2">
+<div><label for="A"><span data-i="b2"></span></label><input id="A" type="text" inputmode="decimal" value="640"></div>
+<div><label for="h"><span data-i="b3"></span></label><input id="h" type="text" inputmode="decimal" value="50"></div>
+<div><label for="phi"><span data-i="b4"></span></label><input id="phi" type="text" inputmode="decimal" value="15"></div>
+<div><label for="sw"><span data-i="b5"></span></label><input id="sw" type="text" inputmode="decimal" value="25"></div>
+<div><label for="ntg"><span data-i="b11"></span></label><input id="ntg" type="text" inputmode="decimal" value="100"></div>
+</div>
+<h2 class="m" data-i="b6"></h2>
+<div class="g2">
+<div><label for="bo"><span>Bo (RB/STB)</span></label><input id="bo" type="text" inputmode="decimal" value="1.2"></div>
+<div><label for="rfo"><span data-i="b7"></span></label><input id="rfo" type="text" inputmode="decimal" value="30"></div>
+</div>
+<div class="out">
+<div><span>OOIP</span><b id="n"></b></div>
+<div><span data-i="b8"></span><b id="nr"></b></div>
+<div><span data-i="b12"></span><b id="dn"></b></div>
+</div>
+<p id="ow" class="fb"></p>
+<h2 class="m" data-i="b9"></h2>
+<div class="g2">
+<div><label for="pp"><span>P (psia)</span></label><input id="pp" type="text" inputmode="decimal" value="3000"></div>
+<div><label for="tt"><span>T (°F)</span></label><input id="tt" type="text" inputmode="decimal" value="200"></div>
+<div><label for="zz"><span>z</span></label><input id="zz" type="text" inputmode="decimal" value="0.9"></div>
+<div><label for="rfg"><span data-i="b7"></span></label><input id="rfg" type="text" inputmode="decimal" value="80"></div>
+</div>
+<div class="out">
+<div><span>Bg (ft³/scf)</span><b id="bg"></b></div>
+<div><span>OGIP</span><b id="g"></b></div>
+<div><span data-i="b8"></span><b id="gr"></b></div>
+</div>
+<p id="gw" class="fb"></p>
+<p class="sub" style="margin-top:12px" data-i="b10"></p>
+</section>
+
+<section id="c" hidden>
+<h2 data-i="c1"></h2>
+<div id="quiz"></div>
+<p class="score" id="score"></p>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var T={
+ar:{home:"الرئيسية",prev:"السابق",h1:"النفط والغاز الأوّلي في المكمن",sub:"الوحدة 3 · الحجوم الأولية · الدرس 1",t1:"المفهوم",t2:"جرّب",t3:"اختبر نفسك",
+a1:"كم هيدروكربون تحت الأرض؟",a2:"قبل حفر الآبار وبعدها، يقدّر المهندس كمية النفط والغاز الموجودة أصلًا في المكمن. الطريقة الحجمية تحسبها من أبعاد المكمن وخواص صخره وموائعه.",
+a3:"النفط الأوّلي OOIP",a4:"حيث N هو النفط الأوّلي بوحدة STB، وباقي الرموز:",
+a5:"<b>A:</b> مساحة المكمن (acre)، و<b>h:</b> سماكته الصافية (ft)",a6:"<b>φ:</b> المسامية، و<b>Sw:</b> تشبّع الماء (كسور عشرية في المعادلة)",a7:"<b>Bo:</b> معامل حجم تكوين النفط (RB/STB)",
+a8:"الرقم 7758 هو عدد bbl في acre-ft الواحد (43,560 ft³ ÷ 5.615 ft³/bbl). مثال: A = 100 acre، h = 20 ft، φ = 0.2، Sw = 0.3، Bo = 1.2 فيكون N = <b>1,810,200 STB</b>.",
+a9:"الغاز الأوّلي OGIP",a10:"G بوحدة scf، وBg معامل حجم تكوين الغاز (ft³/scf)، وT بالرانكين (°F + 460)، وP بوحدة psia. صغر قيمة Bg طبيعي لأن الغاز يتمدد كثيرًا عند وصوله إلى السطح. مثال: A = 640 acre، h = 50 ft، φ = 0.15، Sw = 0.25، P = 3000 psia، T = 200°F، z = 0.9 فيكون Bg = <b>0.0056 ft³/scf</b> وG ≈ <b>28 Bscf</b>.",
+a11:"من الأوّلي إلى الاحتياطي",a12:"لا يمكن إنتاج كل ما في المكمن، فنضرب في عامل الاستخلاص RF:",
+a13:"قيم تقريبية: يتراوح RF للنفط بين نحو 5% و50% حسب آلية الدفع وطريقة الاستخلاص، وللغاز غالبًا بين 70% و90%.",
+a14:"ملاحظات مهمة",a15:"هذه تقديرات تعتمد على جودة البيانات (المساحة والسماكة والمسامية)، فهي ليست أرقامًا نهائية، وتُراجع كلما توفرت بيانات حفر وإنتاج جديدة.",
+a16:"وحدات الإنتاج الشائعة: MMSTB للنفط (مليون)، وBscf للغاز (مليار).",a17:"جرّب بنفسك",
+b1:"بيانات المكمن",b2:"المساحة A (acre)",b3:"السماكة h (ft)",b4:"المسامية φ (%)",b5:"تشبّع الماء Sw (%)",b6:"النفط",b7:"عامل الاستخلاص RF (%)",b8:"القابل للإنتاج",b9:"الغاز",
+b10:"الحسابات تفترض عدم وجود غطاء غازي في حساب النفط، وبيانات متجانسة في المكمن.",
+w1:"أدخل قيمًا صحيحة (Bo لا تقل عن 1، وSw أقل من 100).",w2:"أدخل قيمًا موجبة لـ P وz وT.",
+x1:"تحويل الوحدات",x2:"وحدات تحتاجها كثيرًا في هذه الحسابات:",x7:"السماكة الصافية Net pay",x8:"h في المعادلة هي السماكة الصافية، أي الجزء من المكمن الذي يساهم فعلًا في الإنتاج بعد استبعاد الطبقات الطينية أو الضعيفة باستخدام حدود قطع للمسامية والتشبّع. تُسمّى نسبة السماكة الصافية إلى الكلية N/G.",x9:"مثال: OOIP = 23.27 MMSTB وRF = 30% يعطيان احتياطيًا قابلًا للإنتاج ≈ 7.0 MMSTB.",x10:"ولأن البيانات غير مؤكدة، تُعطى التقديرات غالبًا بثلاث قيم: P90 (متحفظة) وP50 (الأرجح) وP10 (متفائلة).",b11:"نسبة N/G (%)",b12:"تغيّر OOIP إذا زادت Sw بمقدار 10 نقاط",c1:"اختبار سريع",ok:"إجابة صحيحة. ",no:"ليست صحيحة. ",sc:"نتيجتك: ",of:" من ",lg:"English"},
+en:{home:"Home",prev:"Previous",h1:"Initial Oil and Gas in Place",sub:"Unit 3 · Volumetrics · Lesson 1",t1:"Concept",t2:"Try it",t3:"Quiz",
+a1:"How much hydrocarbon is underground?",a2:"Before and after drilling wells, the engineer estimates the amount of oil and gas originally in the reservoir. The volumetric method calculates it from the reservoir dimensions and the properties of its rock and fluids.",
+a3:"Original oil in place OOIP",a4:"where N is the original oil in STB, and the other symbols are:",
+a5:"<b>A:</b> reservoir area (acre), and <b>h:</b> net thickness (ft)",a6:"<b>φ:</b> porosity, and <b>Sw:</b> water saturation (decimal fractions in the equation)",a7:"<b>Bo:</b> oil formation volume factor (RB/STB)",
+a8:"The number 7758 is the number of bbl in one acre-ft (43,560 ft³ ÷ 5.615 ft³/bbl). Example: A = 100 acre, h = 20 ft, φ = 0.2, Sw = 0.3, Bo = 1.2 gives N = <b>1,810,200 STB</b>.",
+a9:"Original gas in place OGIP",a10:"G is in scf, Bg is the gas formation volume factor (ft³/scf), T is in Rankine (°F + 460), and P is in psia. A small Bg is normal because gas expands greatly when it reaches the surface. Example: A = 640 acre, h = 50 ft, φ = 0.15, Sw = 0.25, P = 3000 psia, T = 200°F, z = 0.9 gives Bg = <b>0.0056 ft³/scf</b> and G ≈ <b>28 Bscf</b>.",
+a11:"From in place to reserves",a12:"We cannot produce everything in the reservoir, so we multiply by the recovery factor RF:",
+a13:"Approximate values: RF for oil ranges from about 5% to 50% depending on the drive mechanism and recovery method, and for gas it is often 70% to 90%.",
+a14:"Important notes",a15:"These are estimates that depend on the quality of the data (area, thickness, porosity). They are not final figures and are revised as new drilling and production data become available.",
+a16:"Common volume units: MMSTB for oil (million) and Bscf for gas (billion).",a17:"Try it yourself",
+b1:"Reservoir data",b2:"Area A (acre)",b3:"Thickness h (ft)",b4:"Porosity φ (%)",b5:"Water saturation Sw (%)",b6:"Oil",b7:"Recovery factor RF (%)",b8:"Recoverable",b9:"Gas",
+b10:"The oil calculation assumes no gas cap and uniform reservoir data.",
+w1:"Enter valid values (Bo must be at least 1, and Sw below 100).",w2:"Enter positive values for P, z and T.",
+x1:"Unit conversions",x2:"Units you will need often in these calculations:",x7:"Net pay",x8:"The h in the equation is the net pay: the part of the reservoir that actually contributes to production, after excluding shale or poor layers using porosity and saturation cutoffs. The ratio of net to gross thickness is called N/G.",x9:"Example: OOIP = 23.27 MMSTB and RF = 30% give recoverable reserves ≈ 7.0 MMSTB.",x10:"Because the data are uncertain, estimates are often given as three values: P90 (conservative), P50 (most likely) and P10 (optimistic).",b11:"Net-to-gross N/G (%)",b12:"OOIP change if Sw rises by 10 points",c1:"Quick quiz",ok:"Correct. ",no:"Not correct. ",sc:"Your score: ",of:" of ",lg:"العربية"}};
+var Q=[
+{q:["ما أصل الرقم 7758 في معادلة OOIP؟","Where does the number 7758 in the OOIP equation come from?"],o:[["تحويل acre-ft إلى bbl","Converting acre-ft to bbl"],["كثافة النفط الخام","The density of crude oil"],["ضغط المكمن","Reservoir pressure"]],a:0,f:["43,560 ft³ في الـ acre-ft مقسومة على 5.615 ft³ في الـ bbl.","43,560 ft³ per acre-ft divided by 5.615 ft³ per bbl."]},
+{q:["A = 50 acre، h = 20 ft، φ = 0.1، Sw = 0.4، Bo = 1.5. كم OOIP تقريبًا؟","A = 50 acre, h = 20 ft, φ = 0.1, Sw = 0.4, Bo = 1.5. Approximately what is OOIP?"],o:[["310,000 STB","310,000 STB"],["31,000 STB","31,000 STB"],["775,800 STB","775,800 STB"]],a:0,f:["7758 × 50 × 20 × 0.1 × 0.6 ÷ 1.5 ≈ 310,320 STB.","7758 × 50 × 20 × 0.1 × 0.6 ÷ 1.5 ≈ 310,320 STB."]},
+{q:["ماذا يحدث للهيدروكربون الأوّلي عند ارتفاع Sw مع ثبات الباقي؟","What happens to the hydrocarbon in place when Sw rises, all else constant?"],o:[["يزداد","It increases"],["ينقص","It decreases"],["لا يتغير","No change"]],a:1,f:["حجم المسامات المشغول بالماء يزيد، فيبقى أقل للهيدروكربون.","More pore volume is taken by water, leaving less for hydrocarbons."]},
+{q:["لماذا تكون Bg أقل بكثير من 1 ft³/scf؟","Why is Bg much smaller than 1 ft³/scf?"],o:[["لأن الغاز المضغوط في المكمن يتمدد كثيرًا عند السطح","Because gas compressed in the reservoir expands greatly at the surface"],["لأن الغاز أثقل من النفط","Because gas is heavier than oil"],["لأن المسامية صغيرة","Because porosity is small"]],a:0,f:["الـ scf الواحد يشغل مساحة صغيرة جدًا تحت ضغط المكمن.","One scf occupies a very small space at reservoir pressure."]},
+{q:["OOIP = 10 MMSTB وRF = 30%. كم الاحتياطي القابل للإنتاج؟","OOIP = 10 MMSTB and RF = 30%. What are the recoverable reserves?"],o:[["3 MMSTB","3 MMSTB"],["30 MMSTB","30 MMSTB"],["0.3 MMSTB","0.3 MMSTB"]],a:0,f:["10 × 0.30 = 3 MMSTB.","10 × 0.30 = 3 MMSTB."]},
+{q:["ماذا تعني السماكة الصافية Net pay؟","What does net pay mean?"],o:[["الجزء من المكمن الذي يساهم فعلًا في الإنتاج","The part of the reservoir that actually contributes to production"],["سماكة كل الطبقات من القمة للقاع","The thickness of all layers from top to bottom"],["سماكة طبقة الطفل فقط","The thickness of the shale layer only"]],a:0,f:["نستبعد الطبقات الضعيفة أو الطينية بحدود قطع.","Poor or shaly layers are excluded using cutoffs."]},
+{q:["1 Bscf يساوي:","1 Bscf equals:"],o:[["1,000,000,000 scf","1,000,000,000 scf"],["1,000,000 scf","1,000,000 scf"],["1,000 scf","1,000 scf"]],a:0,f:["B في Bscf تعني مليارًا (Billion).","The B in Bscf stands for billion."]},
+{q:["إذا تضاعفت المسامية مع ثبات الباقي، فإن OOIP:","If porosity doubles with everything else constant, OOIP:"],o:[["يتضاعف","Doubles"],["ينقص للنصف","Halves"],["لا يتغير","Does not change"]],a:0,f:["OOIP يتناسب طرديًا مع φ.","OOIP is directly proportional to φ."]},
+{q:["أيهما يكون عامل استخلاصه عادةً أعلى؟","Which usually has the higher recovery factor?"],o:[["الغاز","Gas"],["النفط","Oil"],["متساويان دائمًا","They are always equal"]],a:0,f:["الغاز يتدفق بسهولة أكبر، فيصل RF غالبًا إلى 70% – 90%.","Gas flows more easily, so its RF often reaches 70% – 90%."]}
+];
+var lang='ar',done=0,right=0;
+try{lang=localStorage.getItem('as27lang')||((navigator.language||'').slice(0,2)==='en'?'en':'ar')}catch(e){}
+document.querySelectorAll('input[type=text]').forEach(function(i){i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/٫/g,'.');if(v!==i.value)i.value=v})});
+function show(t){['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+$('go').onclick=function(){show('b')};
+function n(id){return parseFloat($(id).value)||0}
+function f(x,d){return x.toLocaleString('en-US',{maximumFractionDigits:d})}
+function calc(){
+  var A=n('A'),h=n('h')*n('ntg')/100,phi=n('phi')/100,sw=n('sw')/100,bo=n('bo'),ro=n('rfo')/100,P=n('pp'),Tf=n('tt'),z=n('zz'),rg=n('rfg')/100;
+  var bad=!(bo>=1&&sw<1&&sw>=0),N=7758*A*h*phi*(1-sw)/bo/1e6;
+  $('n').textContent=bad?'\u2014':f(N,2)+' MMSTB';
+  $('nr').textContent=bad?'\u2014':f(N*ro,2)+' MMSTB';
+  $('dn').textContent=(bad||sw+0.1>=1)?'\u2014':f(((1-(sw+0.1))/(1-sw)-1)*100,1)+'%';
+  $('ow').textContent=bad?T[lang].w1:'';
+  var badg=!(P>0&&z>0&&Tf+460>0&&sw<1&&sw>=0);
+  var bg=badg?0:0.02827*z*(Tf+460)/P;
+  $('bg').textContent=badg?'\u2014':bg.toFixed(5);
+  var G=badg?0:43560*A*h*phi*(1-sw)/bg/1e9;
+  $('g').textContent=badg?'\u2014':f(G,2)+' Bscf';
+  $('gr').textContent=badg?'\u2014':f(G*rg,2)+' Bscf';
+  $('gw').textContent=badg?T[lang].w2:'';
+}
+document.querySelectorAll('#b input').forEach(function(i){i.addEventListener('input',calc)});
+function quiz(){
+  var qz=$('quiz');qz.innerHTML='';done=0;right=0;$('score').textContent='';var k=lang==='ar'?0:1;
+  Q.forEach(function(it,i){
+    var d=document.createElement('div');d.className='q';
+    var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q[k];d.appendChild(p);
+    var fb=document.createElement('div');fb.className='fb';var lk=false;
+    it.o.forEach(function(o,j){
+      var b=document.createElement('button');b.className='opt';b.textContent=o[k];
+      b.onclick=function(){if(lk)return;lk=true;var ok=j===it.a;b.classList.add(ok?'ok':'no');if(ok)right++;
+        fb.textContent=T[lang][ok?'ok':'no']+it.f[k];done++;
+        if(done===Q.length)$('score').textContent=T[lang].sc+right+T[lang].of+Q.length};
+      d.appendChild(b)});
+    d.appendChild(fb);qz.appendChild(d)});
+}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=T[lang][e.dataset.i]});
+  $('lg').textContent=T[lang].lg;
+  document.querySelector('a[data-i=prev]').href='phase-behavior.html';
+  calc();quiz();
+}
+$('lg').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('as27lang',lang)}catch(e){}render()};
+render();
+</script>
+</body>
+</html>

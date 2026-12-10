@@ -6,12 +6,12 @@
 <title>Petroleum Engineering · Phase Behavior</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
 <style>
-:root{--grad:linear-gradient(135deg,#1c74d3,#7a3fe0);--bg:#efecfa;--card:#ffffff;--ink:#16122e;--mute:#5d5a80;--line:#d9d4f0;--accent:#5b3fd6;--oil:#9a5f1f;--gas:#efe3a0;--ok:#1d7a4a;--bad:#b3392f;
+:root{--grad:linear-gradient(135deg,#a3121f,#b4551a);--bg:#f6efe4;--card:#fffaf1;--ink:#241512;--mute:#6b5a4d;--line:#e2d3bd;--accent:#a3121f;--oil:#9a5f1f;--gas:#efe3a0;--ok:#1d7a4a;--bad:#b3392f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0916;--card:#141230;--ink:#ecebff;--mute:#9b98c4;--line:#2a2656;--accent:#4cc3ff;--gas:#7a7040;--ok:#58c58a;--bad:#ef7a6f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0708;--card:#171011;--ink:#f5ecd8;--mute:#b7a58a;--line:#3a2a22;--accent:#f0b840;--gas:#7a7040;--ok:#58c58a;--bad:#ef7a6f}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(122,63,224,.18),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(200,40,40,.16),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
 h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
@@ -50,7 +50,7 @@ li{margin-bottom:6px}
 </head>
 <body>
 <main>
-<div class="pn"><a href="index.html" data-i="home"></a><a href="fluid-properties.html" data-i="prev"></a><span class="sp"></span><button id="lg" type="button"></button></div>
+<div class="pn"><a href="index.html" data-i="home"></a><a href="fluid-properties.html" data-i="prev"></a><a href="volumetrics.html" data-i="next"></a><span class="sp"></span><button id="lg" type="button"></button></div>
 <h1 data-i="h1"></h1>
 <p class="sub" data-i="sub"></p>
 <nav role="tablist">
@@ -103,7 +103,7 @@ li{margin-bottom:6px}
 <script>
 var $=function(i){return document.getElementById(i)};
 var T={
-ar:{home:"الرئيسية",prev:"السابق",h1:"سلوك الطور",sub:"الوحدة 2 · خواص موائع المكمن · الدرس 2",t1:"المفهوم",t2:"جرّب",t3:"اختبر نفسك",
+ar:{home:"الرئيسية",prev:"السابق",next:"التالي",h1:"سلوك الطور",sub:"الوحدة 2 · خواص موائع المكمن · الدرس 2",t1:"المفهوم",t2:"جرّب",t3:"اختبر نفسك",
 a1:"ماذا يحدث للنفط عند هبوط الضغط؟",a2:"النفط في المكمن يحمل غازًا مذابًا تحت ضغط عالٍ. كلما أنتجنا هبط الضغط، وعند حدٍّ معيّن يبدأ الغاز بالتحرر على شكل فقاعات.",
 a3:"نقطة الفقاعة Pb",a4:"هي الضغط الذي تظهر عنده أول فقاعة غاز عند ثبات درجة الحرارة.",
 a5:"فوق Pb: نفط <b>غير مشبَّع</b>، طور سائل واحد، ويأتي الإنتاج غالبًا من تمدّد السائل.",
@@ -114,7 +114,7 @@ a10:"حرارة المكمن أقل من الحرجة Tc: <b>نفط</b>",a11:"ب
 b1:"اخفض الضغط وراقب الغاز",b2:"الضغط P",b3:"ضغط نقطة الفقاعة Pb (psi)",b4:"حالة النفط",b5:"الغاز الحر (توضيحي)",
 b6:"الرسم توضيحي، وكمية الغاز الفعلية تحتاج تحليل PVT مخبريًا.",c1:"اختبار سريع",
 s1:"غير مشبَّع (طور واحد)",s2:"مشبَّع (طوران)",ok:"إجابة صحيحة. ",no:"ليست صحيحة. ",sc:"نتيجتك: ",of:" من ",lg:"English"},
-en:{home:"Home",prev:"Previous",h1:"Phase Behavior",sub:"Unit 2 · Reservoir Fluid Properties · Lesson 2",t1:"Concept",t2:"Try it",t3:"Quiz",
+en:{home:"Home",prev:"Previous",next:"Next",h1:"Phase Behavior",sub:"Unit 2 · Reservoir Fluid Properties · Lesson 2",t1:"Concept",t2:"Try it",t3:"Quiz",
 a1:"What happens to oil as pressure drops?",a2:"Reservoir oil carries dissolved gas under high pressure. As we produce, pressure falls, and at a certain point the gas starts coming out as bubbles.",
 a3:"Bubble point Pb",a4:"The pressure at which the first gas bubble appears at constant temperature.",
 a5:"Above Pb: <b>undersaturated</b> oil, a single liquid phase; production comes mainly from liquid expansion.",
