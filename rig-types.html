@@ -29,7 +29,6 @@ section{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 section[hidden]{display:none}
 ul,ol{padding-inline-start:22px;margin:0 0 12px}
 li{margin-bottom:8px}
-#v{width:100%;height:360px;border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden;position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{font:inherit;font-size:.85rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
@@ -43,6 +42,19 @@ li{margin-bottom:8px}
 .go{text-align:center;background:var(--grad);color:#fff;border:0}
 .fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
 .score{font-weight:600;color:var(--accent)}
+#v{width:100%;height:380px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(#9cc8f0,#e8f2fb);overflow:hidden;position:relative}
+@media (prefers-color-scheme:dark){#v{background:linear-gradient(#0f2236,#27425a)}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.eq{direction:ltr;text-align:center;font-size:1.05rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:12px}
+input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.1rem;font-weight:600;direction:ltr;text-align:start}
+.out span{color:var(--mute);font-size:.85rem}
+.br{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.br span{flex:0 0 9.5em}.br div{flex:1;background:var(--line);border-radius:5px;height:10px}.br i{display:block;height:10px;border-radius:5px;background:var(--grad)}.br.on{font-weight:600}
 </style>
 </head>
 <body>
@@ -58,24 +70,116 @@ li{margin-bottom:8px}
 <section id="a"><h2 data-i="y1"></h2><p data-i="y2"></p>
 <ul><li><b data-i="y3"></b><br><span data-i="y4"></span></li>
 <li><b data-i="y5"></b><ul><li data-i="y6"></li><li data-i="y7"></li></ul></li></ul>
+<p data-i="y27"></p>
+<h2 class="m" data-i="y28"></h2>
+<ul><li data-i="y29"></li><li data-i="y30"></li><li data-i="y31"></li></ul>
 <h2 class="m" data-i="y8"></h2><p data-i="y9"></p>
 <ol><li data-i="y10"></li><li data-i="y11"></li><li data-i="y12"></li><li data-i="y13"></li><li data-i="y14"></li></ol>
 <h2 class="m" data-i="y15"></h2>
-<ul><li data-i="y16"></li><li data-i="y17"></li><li data-i="y18"></li><li data-i="y19"></li></ul>
+<ul><li data-i="y16"></li><li data-i="y17"></li><li data-i="y18"></li><li data-i="y32"></li><li data-i="y19"></li></ul>
 <h2 class="m" data-i="y20"></h2>
 <ul><li data-i="y21"></li><li data-i="y22"></li><li data-i="y23"></li><li data-i="y24"></li></ul>
+<h2 class="m" data-i="y33"></h2>
+<table><tr><td data-i="y34"></td><td data-i="y35"></td><td data-i="y36"></td></tr>
+<tr><td>Jack-up</td><td data-i="y37"></td><td>≈ 500 ft</td></tr>
+<tr><td>Steel jacket</td><td data-i="y38"></td><td>≈ 1000 ft</td></tr>
+<tr><td>TLP / Guyed tower</td><td data-i="y39"></td><td>&gt; 1000 ft</td></tr>
+<tr><td>Semi-submersible</td><td data-i="y37"></td><td>&gt; 5000 ft</td></tr>
+<tr><td>Drill ship</td><td data-i="y37"></td><td data-i="y40"></td></tr></table>
 <p class="sub" data-i="y25"></p>
-<button class="opt go" data-go data-i="y26"></button></section>
+<button class="opt go" data-go data-i="y26"></button>
+</section>
 <section id="b" hidden>
 <h2 data-i="e1"></h2>
 <div id="v"></div>
 <div class="chips" id="chips"></div>
 <div class="info" id="info"></div>
+<h2 class="m" data-i="d1"></h2><p class="sub" data-i="d2"></p><div id="dp"></div>
 </section>
 <section id="c" hidden><h2 data-i="c1"></h2><div id="quiz"></div><p class="score" id="score"></p></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="lesson-kit.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var COMMON={ar:{home:"الرئيسية",prev:"السابق",next:"التالي",t1:"المفهوم",t2:"استكشف 3D",t3:"اختبر نفسك",c1:"اختبار سريع",ok:"إجابة صحيحة. ",no:"ليست صحيحة. ",sc:"نتيجتك: ",of:" من ",lg:"English",all:"الكل",hint:"اسحب للتدوير، واقرص للتكبير، واضغط على أي جزء لتعرف اسمه ووظيفته."},
+en:{home:"Home",prev:"Previous",next:"Next",t1:"Concept",t2:"Explore 3D",t3:"Quiz",c1:"Quick quiz",ok:"Correct. ",no:"Not correct. ",sc:"Your score: ",of:" of ",lg:"العربية",all:"All",hint:"Drag to rotate, pinch to zoom, and tap any part to see its name and function."}};
+function initLesson(o){
+  var lang='ar',done=0,right=0,T={ar:Object.assign({},COMMON.ar,o.T.ar),en:Object.assign({},COMMON.en,o.T.en)};
+  try{lang=localStorage.getItem('as27lang')||((navigator.language||'').slice(0,2)==='en'?'en':'ar')}catch(e){}
+  window.TT=T;
+  function show(t){['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});window.scrollTo(0,0);if(o.onTab)o.onTab(t)}
+  document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show('b')}});
+  document.querySelectorAll('input[type=text]').forEach(function(i){i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/٫/g,'.');if(v!==i.value)i.value=v});if(o.onInput)i.addEventListener('input',o.onInput)});
+  function quiz(){
+    var qz=$('quiz'),k=lang==='ar'?0:1;qz.innerHTML='';done=0;right=0;$('score').textContent='';
+    o.Q.forEach(function(it,i){
+      var d=document.createElement('div');d.className='q';
+      var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q[k];d.appendChild(p);
+      var fb=document.createElement('div');fb.className='fb';var lk=false;
+      it.o.forEach(function(x,j){
+        var b=document.createElement('button');b.className='opt';b.textContent=x[k];
+        b.onclick=function(){if(lk)return;lk=true;var ok=j===it.a;b.classList.add(ok?'ok':'no');if(ok)right++;
+          fb.textContent=T[lang][ok?'ok':'no']+it.f[k];done++;
+          if(done===o.Q.length)$('score').textContent=T[lang].sc+right+T[lang].of+o.Q.length};
+        d.appendChild(b)});
+      d.appendChild(fb);qz.appendChild(d)});
+  }
+  function render(){
+    window.LANG=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    document.querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=T[lang][e.dataset.i]});
+    $('lg').textContent=T[lang].lg;quiz();if(o.render)o.render(lang)}
+  $('lg').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('as27lang',lang)}catch(e){}render()};
+  render();return {show:show};
+}
+function Mt(c,o){o=o||{};var a=o.a===undefined?1:o.a;return new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.3,transparent:a<1,opacity:a,wireframe:!!o.w})}
+function Add(par,geo,c,x,y,z,key,o){var m=new THREE.Mesh(geo,Mt(c,o));m.position.set(x,y,z);m.userData.key=key||null;m.userData.a=(o&&o.a!==undefined)?o.a:1;m.castShadow=!(o&&(o.a<1||o.w||o.ns));m.receiveShadow=!(o&&o.ns);par.add(m);return m}
+function Hit(par,geo,x,y,z,key){var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide}));m.position.set(x,y,z);m.userData.key=key;m.userData.hit=true;par.add(m);return m}
+function At(p,x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);if(ry)g.rotation.y=ry;p.add(g);return g}
+function Box(p,w,h,d,c,x,y,z,k,o){return Add(p,new THREE.BoxGeometry(w,h,d),c,x,y,z,k,o)}
+function Cyl(p,rt,rb,h,c,x,y,z,k,o){return Add(p,new THREE.CylinderGeometry(rt,rb,h,16),c,x,y,z,k,o)}
+function Line(p,a,b,r,c,k,o){var A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]),d=B.clone().sub(A),L=d.length();
+  var m=Add(p,new THREE.CylinderGeometry(r,r,1,6),c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,k,o||{ns:1});m.scale.y=L;m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m}
+function Lat(p,y0,y1,b0,b1,n,c,k,r){r=r||.04;var S=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  function P(i,t){var b=b0+(b1-b0)*t;return [S[i][0]*b,y0+(y1-y0)*t,S[i][1]*b]}
+  for(var i=0;i<4;i++)Line(p,P(i,0),P(i,1),r*1.8,c,k);
+  for(var s=0;s<n;s++){var t0=s/n,t1=(s+1)/n;for(var i=0;i<4;i++){var j=(i+1)%4;Line(p,P(i,t1),P(j,t1),r,c,k);Line(p,P(i,s%2?t1:t0),P(j,s%2?t0:t1),r,c,k)}}
+  var g=new THREE.CylinderGeometry(b1*1.414,b0*1.414,y1-y0,4,1);g.rotateY(Math.PI/4);Hit(p,g,0,(y0+y1)/2,0,k)}
+function Paint(g,fn,sel){g.traverse(function(m){if(!m.isMesh||m.userData.hit)return;var k=m.userData.key,a=m.userData.a;if(k&&k[0]==='_')return;
+  var on=fn?!!(k&&fn(k)):true;m.material.transparent=(fn&&!on)||a<1;m.material.opacity=(fn&&!on)?0.1:a;
+  if(m.material.emissive)m.material.emissive.setHex(k&&k===sel?0xcc6600:((fn&&on)?0x221100:0))})}
+function Viewer(el,o){
+  o=o||{};var w=el.clientWidth||320,h=el.clientHeight||380,dist=o.dist||22,ty=o.ty||2,tick=null,moved=0,pts={};
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,w/h,0.1,300),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  rd.setPixelRatio(Math.min(window.devicePixelRatio||1,2));rd.setSize(w,h);rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(rd.domElement);
+  var d=rd.domElement;d.style.touchAction='none';d.style.display='block';
+  scene.add(new THREE.HemisphereLight(0xdfeeff,0x665544,0.85));
+  var dl=new THREE.DirectionalLight(0xfff2dd,0.9);dl.position.set(9,24,12);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);
+  var sc=dl.shadow.camera;sc.left=-24;sc.right=24;sc.top=24;sc.bottom=-24;sc.near=1;sc.far=80;scene.add(dl);
+  var g=new THREE.Group();g.rotation.y=0.7;scene.add(g);
+  function place(){cam.position.set(0,ty+dist*0.3,dist);cam.lookAt(0,ty,0)}place();
+  var ray=new THREE.Raycaster(),v=new THREE.Vector2();
+  function pick(e){var r=d.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v,cam);
+    var hs=ray.intersectObjects(g.children,true).filter(function(x){var k=x.object.userData.key;return k&&k[0]!=='_'});
+    for(var i=0;i<hs.length;i++){var ob=hs[i].object;if(!ob.userData.hit)return ob.userData.key;
+      var far=hs[i].distance;for(var j=i+1;j<hs.length;j++)if(hs[j].object===ob){far=hs[j].distance;break}
+      for(var j=i+1;j<hs.length&&hs[j].distance<far;j++)if(!hs[j].object.userData.hit)return hs[j].object.userData.key;
+      return ob.userData.key}
+    return null}
+  d.addEventListener('pointerdown',function(e){try{d.setPointerCapture(e.pointerId)}catch(x){}pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0});
+  d.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var ids=Object.keys(pts);
+    if(ids.length===2){var q=pts[ids[0]==e.pointerId?ids[1]:ids[0]],b=Math.hypot(p.x-q.x,p.y-q.y),a=Math.hypot(e.clientX-q.x,e.clientY-q.y);if(a>0){dist=Math.max(7,Math.min(45,dist*b/a));place()}}
+    else{g.rotation.y+=(e.clientX-p.x)*0.01;g.rotation.x=Math.max(-0.3,Math.min(0.5,g.rotation.x+(e.clientY-p.y)*0.005))}
+    moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY});
+  d.addEventListener('pointerup',function(e){if(pts[e.pointerId]&&moved<8&&Object.keys(pts).length===1&&o.onPick)o.onPick(pick(e));delete pts[e.pointerId]});
+  d.addEventListener('pointercancel',function(e){delete pts[e.pointerId]});
+  d.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(7,Math.min(45,dist*(1+e.deltaY*0.001)));place()},{passive:false});
+  function loop(t){requestAnimationFrame(loop);if(tick)tick(t/1000);rd.render(scene,cam)}requestAnimationFrame(loop);
+  window.addEventListener('resize',function(){var W=el.clientWidth,H=el.clientHeight;if(!W)return;rd.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()});
+  return {g:g,tick:function(f){tick=f},view:function(a,b){dist=a;ty=b;place()}};
+}
+
+</script>
 <script>
 var T={
 ar:{h1:"أنواع الحفارات",sub:"الوحدة 4 · الحفر · الدرس 1",
@@ -83,6 +187,8 @@ y1:"كيف تُصنَّف حفارات الحفر؟",y2:"تُقسَّم الحف
 y3:"حفارات برية Land rigs",y4:"ثقيلة Heavy، وخفيفة Light، ومحمولة بالمروحية Helicopter-portable.",y5:"حفارات بحرية Marine rigs",
 y6:"<b>عائمة Floating:</b> شبه غاطسة Semi-submersible، وسفينة حفر Drill ship، وبارجة Drilling barge.",
 y7:"<b>مدعومة بالقاع Bottom-supported:</b> رافعة ذاتية Jack-up، ومنصة Platform، وغاطسة Submersible.",
+y27:"أهم عاملين في تصميم الحفارات البحرية هما قابلية التنقل وأقصى عمق للماء.",
+y28:"أنواع الحفارات البرية",y29:"<b>ثقيلة:</b> للآبار العميقة، لكن نقلها ونصبها يستغرقان وقتًا أطول.",y30:"<b>خفيفة:</b> للآبار الضحلة، ويسهل نقلها بين المواقع.",y31:"<b>محمولة بالمروحية:</b> تُفكَّك إلى أحمال صغيرة لتُنقل إلى مناطق نائية بلا طرق.",
 y8:"تسلسل العمل في حفارة برية",y9:"عند حفر بئر برية تتم الخطوات بهذا الترتيب:",
 y10:"تجهيز الموقع قبل وصول الحفارة.",y11:"حفر الحفرة الأولية (Cellar) وتركيب الأنبوب الموصّل Conductor pipe.",
 y12:"تجهيز قاعدة الدعم للحفارة والمخيم، وبناء الطرق والأسوار وحفر الأحواض.",y13:"أحيانًا يُحفر بئر ماء.",
@@ -91,17 +197,22 @@ y15:"الحفارات البحرية",
 y16:"<b>شبه غاطسة:</b> أعمدتها تُغمر بماء البحر لعمق محدد فتجلس منخفضة وثابتة مع نحو ثمانية مراسٍ ضخمة. تحفر بئرًا ثم تنتقل للموقع التالي، وبعضها يحفر في أكثر من 5000 ft من الماء.",
 y17:"<b>سفينة حفر:</b> سفينة مجهزة للحفر لا تحتاج قاطرات للسحب، لكنها أقل ثباتًا من شبه الغاطسة، وتحفر في مياه عميقة جدًا.",
 y18:"<b>رافعة ذاتية Jack-up:</b> بدل الطفو تنزل أرجلًا طويلة إلى القاع وترفع الحفارة فوق الماء. حدّها عمق الماء، وأقصاه نحو 500 ft.",
+y32:"<b>غاطسة Submersible:</b> تجلس على القاع في المياه الضحلة، ومنها أنواع مثل الصنادل المرفوعة (posted barges) والغاطسات القطبية.",
 y19:"<b>منصة Platform:</b> هيكل ثابت من الخرسانة أو الفولاذ يستقر على قاع البحر، يُبنى بعد اكتشاف النفط أو الغاز لحفر آبار إضافية وللإنتاج.",
 y20:"أنواع المنصات",
 y21:"<b>Steel jacket:</b> الأكثر شيوعًا؛ هيكل شبكي من أنابيب فولاذية تدعمه ركائز مدقوقة في القاع، وفوقه أسطح للحفارة والطاقم.",
 y22:"<b>Concrete gravity:</b> خرسانة مسلّحة بأعمدة ضخمة، وأحيانًا أسطوانات خرسانية في القاع لتخزين النفط الخام.",
 y23:"<b>Steel-caisson:</b> للمناطق الباردة حيث يدمّر الجليد المتحرك الـ jacket؛ أعمدتها من طبقتين من الفولاذ السميك.",
 y24:"<b>Compliant (Guyed tower وTLP):</b> في مياه أعمق من نحو 1000 ft يصبح الهيكل الصلب مكلفًا، فتُستعمل منصات أخف وأقل فولاذًا.",
-y25:"أرقام الأعماق تقريبية ومأخوذة من شرائح المقرر.",y26:"استكشف بالـ 3D",e1:"تجوّل بين أنواع الحفارات"},
+y33:"مقارنة سريعة",y34:"النوع",y35:"التنقل",y36:"العمق التقريبي",y37:"متنقلة",y38:"ثابتة",y39:"ثابتة (مطاوعة)",y40:"عميقة جدًا",
+y25:"أرقام الأعماق تقريبية ومأخوذة من شرائح المقرر.",y26:"استكشف بالـ 3D",e1:"تجوّل بين أنواع الحفارات",
+d1:"عمق الماء الذي تعمل فيه كل حفارة",d2:"رسم تخطيطي مبني على أرقام الشرائح، والعمود الملوّن هو النوع المعروض.",nx:"الجزء التالي ▸"},
 en:{h1:"Types of Drilling Rigs",sub:"Unit 4 · Drilling · Lesson 1",
 y1:"How are drilling rigs classified?",y2:"Rotary drilling rigs are divided into land rigs and marine rigs, and marine rigs are divided into floating and bottom-supported.",
 y3:"Land rigs",y4:"Heavy, light and helicopter-portable.",y5:"Marine rigs",
 y6:"<b>Floating:</b> semi-submersible, drill ship and drilling barge.",y7:"<b>Bottom-supported:</b> jack-up, platform and submersible.",
+y27:"The two main design features of marine rigs are portability and maximum water depth.",
+y28:"Types of land rigs",y29:"<b>Heavy:</b> for deep wells, but moving and rigging up take longer.",y30:"<b>Light:</b> for shallow wells and easy to move between locations.",y31:"<b>Helicopter-portable:</b> broken into small loads and flown to remote areas with no roads.",
 y8:"Sequence of work on a land rig",y9:"When a land well is drilled, the steps run in this order:",
 y10:"Prepare the location before the rig arrives.",y11:"Dig the cellar and install the conductor pipe.",
 y12:"Prepare the support pad for the rig and camp, build roads and fencing, and dig pits.",y13:"Sometimes drill a water well.",
@@ -110,13 +221,16 @@ y15:"Offshore rigs",
 y16:"<b>Semi-submersible:</b> its columns are flooded with seawater to a set depth, so it sits low and stable, held by about eight huge mooring anchors. It drills a hole then moves to the next location, and some drill in over 5000 ft of water.",
 y17:"<b>Drill ship:</b> a ship-shaped drilling vessel that needs no tugboats to tow it. It is less stable than a semi-submersible, yet it drills in very deep water.",
 y18:"<b>Jack-up:</b> instead of floating, it lowers long legs into the seabed and raises the rig out of the water. Its limit is water depth, at most about 500 ft.",
+y32:"<b>Submersible:</b> sits on the bottom in shallow water; types include posted barges and arctic submersibles.",
 y19:"<b>Platform:</b> an immobile structure of concrete or steel resting on the seabed, built after a discovery to drill more wells and to produce the hydrocarbon.",
 y20:"Types of platforms",
 y21:"<b>Steel jacket:</b> the most common; a tall tubular steel frame supported by piles driven into the seabed, with decks on top for the rig and crew.",
 y22:"<b>Concrete gravity:</b> reinforced concrete with tall caissons, sometimes with concrete cylinders at the base to store crude oil.",
 y23:"<b>Steel-caisson:</b> for cold areas where moving ice can destroy a jacket; its caissons have two layers of thick steel.",
 y24:"<b>Compliant (guyed tower and TLP):</b> in water deeper than about 1000 ft a rigid structure is too expensive, so lighter platforms with less steel are used.",
-y25:"Depth figures are approximate, taken from the course slides.",y26:"Explore in 3D",e1:"Tour the rig types"}};
+y33:"Quick comparison",y34:"Type",y35:"Mobility",y36:"Approx. depth",y37:"Mobile",y38:"Fixed",y39:"Fixed (compliant)",y40:"Very deep",
+y25:"Depth figures are approximate, taken from the course slides.",y26:"Explore in 3D",e1:"Tour the rig types",
+d1:"Water depth each rig works in",d2:"A schematic based on the slide figures; the colored bar is the type on display.",nx:"Next part ▸"}};
 var MN={land:["حفارة برية","Land rig"],jackup:["رافعة ذاتية Jack-up","Jack-up"],semisub:["شبه غاطسة","Semi-submersible"],drillship:["سفينة حفر","Drill ship"],jacket:["منصة Steel jacket","Steel jacket platform"],tlp:["منصة TLP","Tension leg platform"]};
 var MF={land:["حفارة برية: يُجهَّز الموقع أولًا (طرق وسياج وحفرة وأنبوب موصّل)، ثم تُنقل الحفارة وتُنصب. أنواعها: ثقيلة وخفيفة ومحمولة بالمروحية.","Land rig: the location is prepared first (roads, fencing, cellar, conductor pipe), then the rig is moved in and rigged up. Types: heavy, light and helicopter-portable."],
 jackup:["رافعة ذاتية: تنزل أرجلًا طويلة إلى القاع وترفع الهيكل فوق الماء. حدّها العملي نحو 500 ft من عمق الماء.","Jack-up: lowers long legs to the seabed and lifts the hull out of the water. Its practical limit is about 500 ft of water depth."],
@@ -124,7 +238,36 @@ semisub:["شبه غاطسة: أعمدة تُغمر بماء البحر فتثب�
 drillship:["سفينة حفر: لا تحتاج قاطرات، لكنها أقل ثباتًا من شبه الغاطسة وتحفر في مياه عميقة جدًا.","Drill ship: needs no tugboats, is less stable than a semi-submersible and drills in very deep water."],
 jacket:["منصة Steel jacket: الأكثر شيوعًا؛ هيكل شبكي فولاذي تدعمه ركائز مدقوقة في القاع.","Steel jacket platform: the most common; a tubular steel frame supported by piles driven into the seabed."],
 tlp:["منصة TLP (مطاوعة): لمياه أعمق من نحو 1000 ft حيث تكون المنصات الصلبة مكلفة، وتُثبَّت بأوتار مشدودة إلى القاع.","TLP (compliant): for water deeper than about 1000 ft where rigid platforms are too costly; held by tensioned tendons to the seabed."]};
-var PN={derrick:["البرج Derrick","Derrick"],floor:["أرضية الحفر والقاعدة","Drill floor and substructure"],engines:["المحرّكات","Engines"],pits:["أحواض الطين","Mud pits"],camp:["مساكن الطاقم","Crew camp"],hull:["الهيكل","Hull"],legs:["الأرجل","Legs"],cantilever:["الذراع الممتدة","Cantilever"],crane:["الرافعة","Crane"],pontoon:["العوامات السفلية","Pontoons"],column:["الأعمدة","Columns"],deck:["السطح","Deck"],mooring:["خطوط التثبيت","Mooring lines"],anchor:["المراسي والقواعد","Anchors and templates"],bridge:["مقصورة القيادة","Bridge"],moonpool:["الفتحة المركزية Moonpool","Moonpool"],thruster:["دافعات التموضع","Thrusters"],riser:["الرايزر والبئر","Riser and well"],jacket:["هيكل Jacket الشبكي","Jacket frame"],piles:["الركائز","Piles"],tendon:["الأوتار المشدودة","Tension tendons"]};
+var PN={
+derrick:["البرج Derrick","Derrick","هيكل شبكي عالٍ يحمل ثقل عمود الحفر ويدعم الكتلة العلوية والمتحركة لرفع الأنابيب وإنزالها.","A tall lattice structure that carries the drillstring weight and supports the crown and traveling blocks used to raise and lower pipe."],
+floor:["أرضية الحفر","Drill floor","المنصة التي يعمل عليها الطاقم وتحمل الطاولة الدوّارة ومعدات الحفر الرئيسية.","The platform where the crew works, carrying the rotary table and main drilling equipment."],
+doghouse:["غرفة السائق Doghouse","Doghouse","غرفة صغيرة على أرضية الحفر يراقب منها السائق (driller) الحفر ويتحكم فيه.","A small room on the drill floor from which the driller monitors and controls drilling."],
+engines:["المحرّكات والمولّدات","Engines and generators","تزوّد الحفارة بالقدرة اللازمة لكل أنظمتها.","Supply the power needed by every rig system."],
+pits:["أحواض الطين","Mud pits","تخزّن سائل الحفر وتُخلط فيها مكوّناته وتعود إليها السوائل بعد تنظيفها.","Store drilling fluid, where its ingredients are mixed and where cleaned fluid returns."],
+camp:["مساكن الطاقم","Crew camp","مقطورات سكن وإدارة للطاقم قرب موقع الحفر.","Living and office trailers for the crew near the drilling site."],
+hull:["الهيكل","Hull","جسم الحفارة الذي يحمل السطح والمعدات ويوفّر الطفو أو يحمل الأرجل.","The body of the rig that carries the deck and equipment and gives buoyancy or carries the legs."],
+legs:["الأرجل","Legs","أرجل شبكية طويلة تنزل إلى قاع البحر وترفع الهيكل فوق الماء.","Long lattice legs that lower to the seabed and lift the hull out of the water."],
+spud:["قواعد الأرجل Spud cans","Spud cans","قواعد عريضة تحت الأرجل تثبّتها في قاع البحر وتوزّع الحمل.","Wide footings under the legs that hold them in the seabed and spread the load."],
+cantilever:["الذراع الممتدة Cantilever","Cantilever","هيكل يمتد خارج الهيكل ويحمل الحفارة فوق موقع البئر أو المنصة.","A structure extending beyond the hull that carries the drilling rig over the well or platform."],
+crane:["الرافعة","Crane","ترفع المعدات والإمدادات بين سفن الإمداد والحفارة.","Lifts equipment and supplies between supply boats and the rig."],
+helideck:["مهبط المروحيات","Helideck","لهبوط المروحيات التي تنقل الطاقم.","Where helicopters land to carry the crew."],
+hab:["مبنى السكن","Accommodation block","يضم الغرف والمطبخ ومقصورات التحكم للطاقم.","Houses cabins, galley and control rooms for the crew."],
+lifeboat:["قوارب النجاة","Lifeboats","للإخلاء في حالات الطوارئ.","For evacuation in emergencies."],
+pontoon:["العوامات السفلية","Pontoons","هياكل مغمورة تعطي الطفو وتخفض مركز الثقل فتزيد الثبات.","Submerged hulls that give buoyancy and lower the center of gravity for stability."],
+column:["الأعمدة","Columns","تربط العوامات بالسطح وتُغمر بماء البحر لضبط العمق والثبات.","Connect the pontoons to the deck and are ballasted with seawater to set draft and stability."],
+deck:["السطح","Deck","منصة تحمل الحفارة والمعدات والمساكن فوق الماء.","The platform that carries the rig, equipment and quarters above the water."],
+mooring:["خطوط التثبيت","Mooring lines","سلاسل وكابلات تربط الحفارة بالمراسي لتثبيت موقعها.","Chains and cables that connect the rig to anchors to hold its position."],
+anchor:["المراسي والقواعد","Anchors and templates","تثبّت خطوط التثبيت أو الأوتار في قاع البحر.","Fix the mooring lines or tendons in the seabed."],
+bridge:["مقصورة القيادة","Bridge","للتحكم بالسفينة وملاحتها.","Controls and navigates the ship."],
+moonpool:["الفتحة المركزية Moonpool","Moonpool","فتحة في الهيكل تمر منها الأنابيب والرايزر إلى البحر تحت الحفارة.","An opening in the hull through which pipe and the riser pass to the sea below the rig."],
+thruster:["دافعات التموضع","Thrusters","مراوح تحافظ على موقع السفينة فوق البئر دون مراسٍ (تحديد موقع ديناميكي).","Propellers that keep the ship on location above the well without anchors (dynamic positioning)."],
+riser:["الرايزر والبئر","Riser and well","أنبوب يصل الحفارة بقمة البئر على قاع البحر وتنزل منه الأنابيب وسائل الحفر، وفي أسفله BOP.","A pipe linking the rig to the wellhead on the seabed, carrying drill pipe and fluid, with a BOP at its base."],
+jacket:["الهيكل الشبكي Jacket","Jacket","برج من أنابيب فولاذية يقف على القاع ويحمل السطح فوق الماء.","A tower of steel tubes standing on the seabed and carrying the deck above the water."],
+piles:["الركائز","Piles","أنابيب فولاذية تُدقّ في قاع البحر لتثبيت الهيكل.","Steel tubes driven into the seabed to anchor the structure."],
+conductor:["أنابيب التوصيل Conductors","Conductor pipes","تُرشد البئر من السطح إلى قاع البحر وتحمي الأنابيب داخلها.","Guide the well from the deck to the seabed and protect the pipes inside."],
+tendon:["الأوتار المشدودة","Tension tendons","أنابيب أو كابلات مشدودة بقوة تمنع الحركة الرأسية للمنصة وتثبّتها في موقعها.","Tightly tensioned pipes or cables that stop the platform vertical motion and hold it in place."],
+flare:["ذراع الشعلة","Flare boom","يحرق الغاز الزائد بأمان بعيدًا عن المنصة.","Burns excess gas safely away from the platform."],
+rack:["حامل الأنابيب","Pipe rack","يخزّن أنابيب الحفر قبل إضافتها إلى عمود الحفر.","Stores drill pipe before it is added to the drillstring."]};
 var Q=[
 {q:["أي حفارة تُنزل أرجلًا طويلة إلى قاع البحر وترفع نفسها فوق الماء؟","Which rig lowers long legs to the seabed and raises itself out of the water?"],o:[["رافعة ذاتية Jack-up","Jack-up"],["سفينة حفر","Drill ship"],["شبه غاطسة","Semi-submersible"]],a:0,f:["اسمها من رفع الهيكل على أرجلها.","It is named for jacking the hull up on its legs."]},
 {q:["ما أقصى عمق ماء تقريبي للرافعة الذاتية؟","What is the approximate maximum water depth for a jack-up?"],o:[["500 ft","500 ft"],["5000 ft","5000 ft"],["50 ft","50 ft"]],a:0,f:["حدّها الأبرز هو عمق الماء.","Water depth is its obvious limitation."]},
@@ -132,27 +275,54 @@ var Q=[
 {q:["أي مما يلي حفارة عائمة؟","Which of these is a floating rig?"],o:[["شبه غاطسة","Semi-submersible"],["منصة Steel jacket","Steel jacket platform"],["رافعة ذاتية","Jack-up"]],a:0,f:["العائمة: شبه الغاطسة وسفينة الحفر والبارجة.","Floating: semi-submersible, drill ship and barge."]},
 {q:["ما الخطوة الأولى عند حفر بئر برية؟","What is the first step when drilling a land well?"],o:[["تجهيز الموقع قبل وصول الحفارة","Preparing the location before the rig arrives"],["نصب البرج","Raising the derrick"],["ضخ الطين","Pumping mud"]],a:0,f:["ثم الحفرة الأولية والأنبوب الموصّل ثم نقل الحفارة.","Then the cellar and conductor pipe, then the rig moves in."]},
 {q:["لماذا تُستعمل المنصات المطاوعة في المياه العميقة؟","Why are compliant platforms used in deep water?"],o:[["لأن المنصة الصلبة تصبح مكلفة جدًا","Because a rigid platform becomes very expensive"],["لأنها تطفو دائمًا","Because they always float"],["لأن الجليد لا يؤثر عليها","Because ice cannot affect them"]],a:0,f:["هي أخف وأقل فولاذًا من الـ jacket الصلب.","They are lighter and use less steel than a rigid jacket."]},
-{q:["أي منصة مخصصة للمناطق الباردة المليئة بالجليد؟","Which platform is meant for cold, icy areas?"],o:[["Steel-caisson","Steel-caisson"],["Steel jacket","Steel jacket"],["TLP","TLP"]],a:0,f:["أعمدتها من طبقتين من الفولاذ السميك لمقاومة الجليد.","Its caissons have two layers of thick steel to resist ice."]}
+{q:["أي منصة مخصصة للمناطق الباردة المليئة بالجليد؟","Which platform is meant for cold, icy areas?"],o:[["Steel-caisson","Steel-caisson"],["Steel jacket","Steel jacket"],["TLP","TLP"]],a:0,f:["أعمدتها من طبقتين من الفولاذ السميك لمقاومة الجليد.","Its caissons have two layers of thick steel to resist ice."]},
+{q:["ما العاملان الأساسيان في تصميم الحفارات البحرية؟","What are the two main design features of marine rigs?"],o:[["قابلية التنقل وأقصى عمق للماء","Portability and maximum water depth"],["اللون والحجم","Color and size"],["السعر والاسم","Price and name"]],a:0,f:["هذان العاملان يحددان أي نوع يناسب الموقع.","They decide which type suits a location."]},
+{q:["لماذا تُوضع أسطوانات خرسانية أسفل بعض منصات Concrete gravity؟","Why are cylinders placed at the base of some concrete gravity platforms?"],o:[["لتخزين النفط الخام","To store crude oil"],["لتوليد الكهرباء","To generate electricity"],["لتبريد الطين","To cool the mud"]],a:0,f:["وهي ميزة مرتبطة بالأعمدة الخرسانية الضخمة.","A feature tied to the huge concrete caissons."]},
+{q:["Guyed tower وTLP من أي نوع؟","Guyed tower and TLP belong to which type?"],o:[["منصات مطاوعة Compliant","Compliant platforms"],["حفارات برية","Land rigs"],["سفن حفر","Drill ships"]],a:0,f:["تُستعمل بعد نحو 1000 ft من الماء.","Used beyond about 1000 ft of water."]},
+{q:["أي حفارة برية تناسب مناطق نائية بلا طرق؟","Which land rig suits remote areas with no roads?"],o:[["المحمولة بالمروحية","Helicopter-portable"],["الثقيلة","Heavy"],["Jack-up","Jack-up"]],a:0,f:["تُفكَّك إلى أحمال صغيرة.","It is broken into small loads."]},
+{q:["أي حفارة تحفر بئرًا ثم تنتقل للموقع التالي وتثبّتها نحو ثمانية مراسٍ ضخمة؟","Which rig drills a hole then moves on, held by about eight huge anchors?"],o:[["شبه الغاطسة","Semi-submersible"],["المنصة الثابتة","Fixed platform"],["الحفارة المحمولة بالمروحية","Helicopter-portable rig"]],a:0,f:["أعمدتها تُغمر بماء البحر فتثبت.","Its columns are flooded with seawater to steady it."]}
 ];
-var K,V,W,cur='land',sel=null,B={};
+var V,W,cur='land',sel=null,B={},tourI=0,PARTS=[];
 function Dp(m){return {land:0,jackup:5,semisub:8,drillship:8,jacket:7,tlp:10}[m]}
-B.land=function(g){Box(g,3,1,3,0x555a60,0,.5,0,'floor',{w:true});Box(g,3.2,.2,3.2,0x666b73,0,1.05,0,'floor');Pyr(g,1.4,6.5,0x8d949c,0,4.4,0,'derrick');Box(g,1.8,1,1,0x2f7d3a,-3.2,.5,1,'engines');Box(g,2.2,.8,1.4,0x2b6cb0,-3.4,.4,-2.2,'pits');Box(g,2.2,1,1.1,0xdddddd,3.6,.5,-2.6,'camp');V.view(20,3)};
-B.jackup=function(g,d){Box(g,6.5,1,3.6,0x5a6270,0,3.5,0,'hull');[[-2.4,1.2],[2.4,1.2],[0,-1.4]].forEach(function(p){Cyl(g,.22,.22,d+4.6,0xe0b020,p[0],(4.6-d)/2,p[1],'legs');Cyl(g,.7,.7,.3,0xb08a10,p[0],-d+.15,p[1],'legs')});Box(g,2.6,.35,1.6,0x666b73,4.3,3.3,0,'cantilever');Pyr(g,.9,3.4,0x8d949c,4.6,5.2,0,'derrick');Cyl(g,.12,.12,2.2,0xe0b020,-2.6,5.1,1.2,'crane');Line(g,[-2.6,6.2,1.2],[-1,5.2,1.2],.06,0xe0b020,'crane');V.view(24,1)};
-B.semisub=function(g,d){[-1.5,1.5].forEach(function(z){Box(g,7.4,.8,1,0x3b4d66,0,-1.6,z,'pontoon')});[-1,1].forEach(function(sx){[-1,1].forEach(function(sz){var x=sx*2.6,z=sz*1.5;Cyl(g,.5,.5,3.8,0x4a5d7a,x,.7,z,'column');var ax=sx*6.3,az=sz*4.5;Line(g,[x,-1.4,z],[ax,-d,az],.03,0xcccccc,'mooring');Box(g,.6,.3,.6,0x333333,ax,-d+.15,az,'anchor')})});Box(g,7.6,.8,4.2,0x6b7280,0,3,0,'deck');Pyr(g,1.1,4.2,0x8d949c,0,5.5,0,'derrick');V.view(28,0)};
-B.drillship=function(g,d){Box(g,8,1.4,2.2,0x374151,0,.3,0,'hull');var b=Cyl(g,.1,1.1,2.4,0x374151,5.2,.3,0,'hull');b.rotation.z=-Math.PI/2;b.scale.set(.65,1,1);Box(g,1.6,1.4,1.8,0xe5e7eb,3.2,1.7,0,'bridge');Pyr(g,1.1,4.2,0x8d949c,-.2,3.2,0,'derrick');Box(g,1.3,.04,1.3,0x111111,-.2,1.01,0,'moonpool');Cyl(g,.3,.3,.5,0x555555,-3.2,-.7,0,'thruster');Cyl(g,.3,.3,.5,0x555555,2.6,-.7,0,'thruster');Line(g,[-.2,.9,0],[-.2,-d,0],.06,0x222222,'riser');Box(g,.5,.8,.5,0x4455aa,-.2,-d+.4,0,'riser');V.view(26,0)};
-B.jacket=function(g,d){Pyr(g,2.8,d+3,0x9aa3ad,0,(3-d)/2,0,'jacket');[-1.7,1.7].forEach(function(x){[-1.7,1.7].forEach(function(z){Cyl(g,.15,.15,1.4,0x666666,x,-d-.3,z,'piles')})});Box(g,3.6,.7,3.6,0x6b7280,0,3.35,0,'deck');Pyr(g,.9,3.4,0x8d949c,0,5.4,0,'derrick');Box(g,1.2,.8,1.2,0xe5e7eb,-1,4.1,1.1,'deck');Line(g,[1.7,3.7,0],[3.4,5.2,0],.06,0x9aa3ad,'deck');V.view(22,1)};
-B.tlp=function(g,d){[-2,2].forEach(function(x){[-2,2].forEach(function(z){Cyl(g,.55,.55,3.6,0x4a5d7a,x,.2,z,'column');Line(g,[x,-1.6,z],[x,-d,z],.04,0xcccccc,'tendon');Box(g,.9,.3,.9,0x555555,x,-d+.15,z,'anchor')});Box(g,.5,.5,4,0x3b4d66,x,-1.4,0,'pontoon')});[-2,2].forEach(function(z){Box(g,4,.5,.5,0x3b4d66,0,-1.4,z,'pontoon')});Box(g,5.6,.7,5.6,0x6b7280,0,2.35,0,'deck');Pyr(g,1.2,4.4,0x8d949c,0,4.9,0,'derrick');V.view(30,0)};
+function Mast(p,x,y,z,s){var g=At(p,x,y,z);Box(g,3.4*s,.25*s,3.4*s,0x666b73,0,0,0,'floor');Lat(g,.12*s,8*s,1.3*s,.5*s,7,0x8d949c,'derrick',.04*s);Box(g,1.3*s,.4*s,1.3*s,0xc03030,0,8.2*s,0,'derrick');Box(g,1.1*s,.9*s,1*s,0x3a4a5a,-1.4*s,.6*s,1.1*s,'doghouse');[-.5,0,.5].forEach(function(dx){Cyl(g,.06*s,.06*s,3.2*s,0x99aaaa,dx*s,1.8*s,-.9*s,'derrick')});return g}
+function Hab(p,x,y,z,w,h,d){var g=At(p,x,y,z);Box(g,w,h,d,0xe5e7eb,0,0,0,'hab');for(var r=0;r<2;r++)for(var c=0;c<4;c++)Box(g,w*.14,h*.18,.04,0x334455,(c-1.5)*w*.22,(r-.5)*h*.4,d/2+.02,'hab');return g}
+function Heli(p,x,y,z,r){var g=At(p,x,y,z);Cyl(g,r,r,.1,0x2f6f4a,0,0,0,'helideck');Box(g,.12,.02,r*.9,0xffffff,-r*.2,.06,0,'helideck');Box(g,.12,.02,r*.9,0xffffff,r*.2,.06,0,'helideck');Box(g,r*.5,.02,.12,0xffffff,0,.06,0,'helideck');return g}
+function Crane(p,x,y,z,len,ry){var g=At(p,x,y,z,ry);Cyl(g,.25,.3,.9,0xe0b020,0,.45,0,'crane');Box(g,.6,.5,.6,0xe0b020,0,1.1,0,'crane');Line(g,[0,1.2,0],[len,1.2+len*.55,0],.07,0xe0b020,'crane');Line(g,[0,1.2,0],[-.5,1.7,0],.07,0xe0b020,'crane');Line(g,[len,1.2+len*.55,0],[len,.6+len*.3,0],.02,0xdddddd,'crane');return g}
+function Life(p,x,y,z){Box(p,.9,.3,.35,0xff6a00,x,y,z,'lifeboat');Box(p,.9,.3,.35,0xff6a00,x,y,z+.5,'lifeboat')}
+function Flare(p,x,y,z){Line(p,[x,y,z],[x+1.8,y+1.5,z],.06,0x9aa3ad,'flare');var f=Cyl(p,0,.14,.5,0xff9a1a,x+1.9,y+1.8,z,'flare');f.material.emissive.setHex(0xff5500)}
+B.land=function(g){V.view(21,3);Box(g,3.4,1.3,3.4,0x555a60,0,.65,0,'floor',{w:true});Mast(g,0,1.4,0,1);Box(g,2.4,1.3,1.2,0x2f7d3a,-3.4,.65,1.2,'engines');Cyl(g,.1,.1,1,0x333333,-3.9,1.7,1.2,'engines');Box(g,3,.9,1.6,0x2b6cb0,-3.6,.45,-2.4,'pits',{a:.85});Box(g,2.2,1,1.1,0xdddddd,4,.5,-2.6,'camp');Box(g,2.2,1,1.1,0xdddddd,4,.5,-1.0,'camp');[0,1].forEach(function(r){[0,1,2].forEach(function(c){var p=Cyl(g,.1,.1,3.2,0x8899aa,3.4,.2+r*.2,1.6+c*.28,'rack');p.rotation.z=Math.PI/2})});Box(g,12,.02,1.1,0x777777,0,.01,4.2,'_r')};
+B.jackup=function(g,d){V.view(27,2);Box(g,7,1,3.8,0x5a6270,0,3.5,0,'hull');[[-2.4,1.3],[-2.4,-1.3],[2.4,0]].forEach(function(p){var l=At(g,p[0],0,p[1]);Lat(l,-d,6.2,.5,.4,8,0xe0b020,'legs',.035);Cyl(g,.9,.9,.5,0xb08a10,p[0],-d+.25,p[1],'spud')});Box(g,2.8,.3,1.8,0x666b73,4.7,3.3,0,'cantilever');Mast(g,4.9,3.5,0,.75);Hab(g,-2.4,4.7,0,1.6,1.4,2.4);Heli(g,-3.6,6.1,0,1.1);Crane(g,-.8,4,1.4,3,0);Life(g,2,3.2,-2.1)};
+B.semisub=function(g,d){V.view(30,1);[-1.6,1.6].forEach(function(z){var p=Cyl(g,.6,.6,7.8,0x3b4d66,0,-1.7,z,'pontoon');p.rotation.z=Math.PI/2});[-1,1].forEach(function(sx){[-1,1].forEach(function(sz){var x=sx*2.7,z=sz*1.6,ax=sx*6.5,az=sz*4.6;Cyl(g,.55,.55,3.8,0x4a5d7a,x,.6,z,'column');Line(g,[x,-1.3,z],[sx*4.4,-d*.6,sz*3.2],.03,0xcccccc,'mooring');Line(g,[sx*4.4,-d*.6,sz*3.2],[ax,-d+.2,az],.03,0xcccccc,'mooring');Box(g,.7,.25,.5,0x333333,ax,-d+.12,az,'anchor')})});Box(g,8.2,.9,4.6,0x6b7280,0,2.9,0,'deck');Hab(g,-2.7,4.2,1,2.2,1.6,1.8);Heli(g,-3.9,5.6,-1.2,1.3);Mast(g,.8,3.35,0,.9);Crane(g,3.4,3.35,1.8,3.4,0);Crane(g,-3.6,3.35,-1.9,3,Math.PI);Life(g,3.6,3.5,-1.8)};
+B.drillship=function(g,d){V.view(30,1);var sh=new THREE.Shape();sh.moveTo(-4.4,-1.2);sh.lineTo(3.6,-1.2);sh.quadraticCurveTo(5.4,-.9,6.2,0);sh.quadraticCurveTo(5.4,.9,3.6,1.2);sh.lineTo(-4.4,1.2);sh.lineTo(-4.4,-1.2);
+  var hg=new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:false});hg.rotateX(-Math.PI/2);Add(g,hg,0x374151,0,-.45,0,'hull');
+  Box(g,1.8,1.6,2,0xe5e7eb,3.4,1.85,0,'bridge');Mast(g,-.2,1.05,0,.9);Box(g,1.4,.04,1.4,0x111111,-.2,1.07,0,'moonpool');
+  Heli(g,-3.5,2,0,1.1);[[-4.1,-.8],[-4.1,.8],[-2.9,-.8],[-2.9,.8]].forEach(function(p){Cyl(g,.05,.05,.9,0x888888,p[0],1.5,p[1],'helideck')});
+  Crane(g,1.8,1.05,1,3,0);Life(g,.8,1.2,-1);Cyl(g,.35,.35,.5,0x555555,-3.4,-.9,0,'thruster');Cyl(g,.35,.35,.5,0x555555,2.6,-.9,0,'thruster');
+  Line(g,[-.2,.9,0],[-.2,-d,0],.06,0x222222,'riser');Box(g,.6,.9,.6,0x4455aa,-.2,-d+.45,0,'riser')};
+B.jacket=function(g,d){V.view(27,1);Lat(g,-d,3.1,3.1,1.9,7,0x9aa3ad,'jacket',.06);[-3.1,3.1].forEach(function(x){[-3.1,3.1].forEach(function(z){Line(g,[x,-d,z],[x,-d-1.6,z],.12,0x666666,'piles')})});[-.5,.5].forEach(function(x){Cyl(g,.1,.1,d+4.6,0x555555,x,(4.6-d)/2,0,'conductor')});
+  Box(g,4.6,.6,4.6,0x6b7280,0,3.4,0,'deck');Box(g,1.6,1,1.4,0xd1d5db,-1.4,4.2,1.3,'deck');Hab(g,-1.4,4.4,-1.2,1.8,1.4,1.4);Heli(g,-1.4,5.55,-1.2,1.1);Mast(g,.9,3.7,.1,.85);Crane(g,2,3.7,-1.6,3,.5);Flare(g,2.3,3.7,1.7)};
+B.tlp=function(g,d){V.view(33,0);[-2.1,2.1].forEach(function(x){[-2.1,2.1].forEach(function(z){Cyl(g,.6,.6,3.8,0x4a5d7a,x,.5,z,'column');[-.22,.22].forEach(function(o){Line(g,[x+o,-1.4,z],[x+o,-d,z],.04,0xcccccc,'tendon')});Box(g,1,.35,1,0x555555,x,-d+.17,z,'anchor')});Box(g,.55,.55,4.2,0x3b4d66,x,-1.2,0,'pontoon')});[-2.1,2.1].forEach(function(z){Box(g,4.2,.55,.55,0x3b4d66,0,-1.2,z,'pontoon')});
+  Box(g,6.2,.8,6.2,0x6b7280,0,2.8,0,'deck');Mast(g,0,3.2,0,1);Hab(g,2.2,4,2.0,1.8,1.4,1.4);Crane(g,-2.4,3.2,-2.2,3,Math.PI*.8)};
 function build(m){
   cur=m;sel=null;if(W)V.g.remove(W);W=new THREE.Group();V.g.add(W);var d=Dp(m);
-  if(d){Box(W,14,d,10,0x2a7fb5,0,-d/2,0,'_w',{a:.2});Box(W,14,.04,10,0x9ad4f0,0,0,0,'_s',{a:.5});Box(W,14,.4,10,0x8a7550,0,-d-.2,0,'_b')}
-  else Box(W,14,.5,10,0x6f8a4a,0,-.25,0,'_b');
-  B[m](W,d);Paint(W,null,null);info();chips();
+  if(d){Box(W,15,d,11,0x2a7fb5,0,-d/2,0,'_w',{a:.25});Box(W,15,.04,11,0xaee0f5,0,0,0,'_s',{a:.5});Box(W,15,.4,11,0x8a7550,0,-d-.2,0,'_b')}
+  else Box(W,15,.5,11,0x6f8a4a,0,-.25,0,'_b');
+  B[m](W,d);Paint(W,null,null);PARTS=[];tourI=0;W.traverse(function(o){var k=o.userData&&o.userData.key;if(k&&k[0]!=='_'&&!o.userData.hit&&PARTS.indexOf(k)<0)PARTS.push(k)});
+  info();chips();bars();
 }
-function info(){var l=LANG==='ar'?0:1,h='<b>'+MN[cur][l]+'</b>'+MF[cur][l];if(sel&&PN[sel])h+='<br><small>▸ '+PN[sel][l]+'</small>';else h+='<br><small>'+TT[LANG].hint+'</small>';$('info').innerHTML=h}
-function chips(){var l=LANG==='ar'?0:1,h='';Object.keys(MN).forEach(function(m){h+='<button class="chip" data-m="'+m+'" aria-pressed="'+(m===cur)+'">'+MN[m][l]+'</button>'});$('chips').innerHTML=h;
-  document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){if(V)build(b.dataset.m)}})}
-function initViz(){V=Viewer($('v'),{dist:20,ty:3,onPick:function(k){sel=k;if(W)Paint(W,null,k);info()}});build(cur)}
-K=initLesson({T:T,Q:Q,onTab:function(t){if(t==='b'&&!V)initViz()},render:function(){if(V)build(cur);else{info();chips()}}});
+function info(){var l=LANG==='ar'?0:1,h;
+  if(sel&&PN[sel])h='<b>'+PN[sel][l]+'</b>'+PN[sel][2+l]+'<br><small>▸ '+MN[cur][l]+'</small>';
+  else h='<b>'+MN[cur][l]+'</b>'+MF[cur][l]+'<br><small>'+TT[LANG].hint+'</small>';
+  $('info').innerHTML=h}
+function chips(){var l=LANG==='ar'?0:1,h='';Object.keys(MN).forEach(function(m){h+='<button class="chip" data-m="'+m+'" aria-pressed="'+(m===cur)+'">'+MN[m][l]+'</button>'});
+  h+='<button class="chip" id="nx" aria-pressed="false">'+TT[LANG].nx+'</button>';$('chips').innerHTML=h;
+  document.querySelectorAll('.chip[data-m]').forEach(function(b){b.onclick=function(){if(V)build(b.dataset.m)}});
+  $('nx').onclick=function(){if(!PARTS.length)return;sel=PARTS[tourI++%PARTS.length];Paint(W,null,sel);info()}}
+function bars(){var l=LANG==='ar'?0:1,rows=[['jackup',8,['رافعة ذاتية ≈ 500 ft','Jack-up ≈ 500 ft']],['jacket',17,['منصة صلبة ≈ 1000 ft','Rigid platform ≈ 1000 ft']],['tlp',17,['منصة مطاوعة > 1000 ft','Compliant > 1000 ft']],['semisub',83,['شبه غاطسة > 5000 ft','Semi-sub > 5000 ft']],['drillship',100,['سفينة حفر: عميقة جدًا','Drill ship: very deep']]],h='';
+  rows.forEach(function(r){h+='<div class="br'+(r[0]===cur?' on':'')+'"><span>'+r[2][l]+'</span><div><i style="width:'+r[1]+'%;opacity:'+(r[0]===cur?1:.35)+'"></i></div></div>'});$('dp').innerHTML=h}
+function initViz(){V=Viewer($('v'),{dist:21,ty:3,onPick:function(k){sel=k;if(W)Paint(W,null,k);info()}});build(cur)}
+initLesson({T:T,Q:Q,onTab:function(t){if(t==='b'&&!V)initViz()},render:function(){if(V){info();chips();bars()}else{info();chips();bars()}}});
+
 </script>
 </body>
 </html>
