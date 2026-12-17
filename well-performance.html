@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petroleum Engineering · Well Performance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--grad:linear-gradient(135deg,#a3121f,#b4551a);--bg:#f6efe4;--card:#fffaf1;--ink:#241512;--mute:#6b5a4d;--line:#e2d3bd;--accent:#a3121f;--ok:#1d7a4a;--bad:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0708;--card:#171011;--ink:#f5ecd8;--mute:#b7a58a;--line:#3a2a22;--accent:#f0b840;--ok:#58c58a;--bad:#ef7a6f}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse 80% 40% at 50% 0,rgba(200,40,40,.16),transparent) no-repeat;color:var(--ink);font-family:'Readex Pro',Tahoma,'Segoe UI',sans-serif;line-height:1.8;font-weight:300}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;font-weight:600;margin:8px 0 2px;line-height:1.4}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}
+h2.m{margin-top:22px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);margin-bottom:16px}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.9rem}
+.pn a,.pn button{font:inherit;color:var(--accent);text-decoration:none;background:none;border:1px solid var(--line);padding:2px 14px;border-radius:99px;cursor:pointer}
+.pn .sp{flex:1}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;font:inherit;font-weight:400;padding:10px 4px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+section[hidden]{display:none}
+.eq{direction:ltr;text-align:center;font-size:1.05rem;font-weight:600;padding:14px;margin:12px 0;border-inline-start:4px solid var(--accent);background:var(--bg);border-radius:8px}
+label{display:flex;justify-content:space-between;font-weight:400;margin-top:12px}
+input[type=text]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.out div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.out b{display:block;font-size:1.1rem;font-weight:600;direction:ltr;text-align:start}
+.out span{color:var(--mute);font-size:.85rem}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px}
+.q{margin-bottom:18px}
+.q p{font-weight:400}
+.opt{display:block;width:100%;text-align:start;font:inherit;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.no{border-color:var(--bad);color:var(--bad)}
+.go{text-align:center;background:var(--grad);color:#fff;border:0}
+.fb{font-size:.9rem;color:var(--mute);min-height:1.5em}
+.score{font-weight:600;color:var(--accent)}
+ol{padding-inline-start:22px;margin:0 0 12px}
+.chart{width:100%;display:block;direction:ltr;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.warn{color:var(--bad);font-size:.9rem;min-height:1.4em}
+.eq{font-size:.95rem;overflow-x:auto}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<main>
+<div class="pn"><a href="index.html" data-i="home"></a><a href="rig-systems.html" data-i="prev"></a><span class="sp"></span><button id="lg" type="button"></button></div>
+<h1 data-i="h1"></h1>
+<p class="sub" data-i="sub"></p>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="a" data-i="t1"></button>
+<button role="tab" aria-selected="false" data-t="b" data-i="t2"></button>
+<button role="tab" aria-selected="false" data-t="c" data-i="t3"></button>
+</nav>
+<section id="a"><h2 data-i="a1"></h2><p data-i="a2"></p>
+<ul><li data-i="a3"></li><li data-i="a4"></li><li data-i="a5"></li></ul>
+<h2 class="m" data-i="h1x"></h2><p data-i="a6"></p>
+<div class="eq">P = ρ · g · h</div><div class="eq">P = 0.052 × Mw × TVD</div>
+<p data-i="a7"></p><p data-i="a8"></p><p data-i="a9"></p>
+<h2 class="m" data-i="b1x"></h2><p data-i="c1x"></p>
+<div class="eq">J = Qo ÷ (p̄r − pwf) = Qo ÷ Δp &nbsp; (7-1)</div>
+<ul><li data-i="c2"></li><li data-i="c3"></li><li data-i="c4"></li><li data-i="c5"></li><li data-i="c6"></li></ul>
+<h2 class="m" data-i="d1x"></h2>
+<ol><li data-i="d2"></li><li data-i="d3"></li><li data-i="d4"></li><li data-i="d5"></li></ol><p data-i="d6"></p>
+<h2 class="m" data-i="e1x"></h2>
+<div class="eq">Qo = 0.00708 ko h (p̄r − pwf) ÷ (μo Bo [ln(re/rw) − 0.75 + s]) &nbsp; (7-2)</div>
+<div class="eq">J = 0.00708 ko h ÷ (μo Bo [ln(re/rw) − 0.75 + s]) &nbsp; (7-3)</div>
+<ul><li data-i="e2"></li><li data-i="e3"></li><li data-i="e4"></li><li data-i="e5"></li><li data-i="e6"></li><li data-i="e7"></li></ul>
+<p data-i="e8"></p><div class="eq">J = 0.00708 h k ÷ [ln(re/rw) − 0.75 + s] × (kro ÷ μo Bo) &nbsp; (7-4)</div>
+<h2 class="m" data-i="f1x"></h2><ul><li data-i="f2"></li><li data-i="f3"></li><li data-i="f4"></li></ul>
+<h2 class="m" data-i="g1x"></h2><p data-i="g2"></p>
+<div class="eq">Js = J ÷ h = Qo ÷ [h (p̄r − pwf)] &nbsp; (7-5)</div>
+<h2 class="m" data-i="i1x"></h2><p data-i="i2"></p>
+<div class="eq">Qo = J (p̄r − pwf) = J Δp &nbsp; (7-6)</div><div class="eq">pwf = p̄r − (1/J) Qo &nbsp; (7-7)</div>
+<p data-i="i3"></p><ul><li data-i="i4"></li><li data-i="i5"></li><li data-i="i6"></li><li data-i="i7"></li></ul><p data-i="i8"></p>
+<h2 class="m" data-i="j1x"></h2><p data-i="j2"></p>
+<h2 class="m" data-i="k1x"></h2><p data-i="k2"></p>
+<ol><li data-i="k3"></li><li data-i="k4"></li><li data-i="k5"></li><li data-i="k6"></li></ol><p class="sub" data-i="k7"></p>
+<button class="opt go" data-go data-i="go"></button>
+</section>
+<section id="b" hidden><h2 data-i="m1"></h2>
+<svg id="ch" class="chart" viewBox="0 0 320 220" role="img" aria-label="IPR"></svg>
+<div class="g2">
+<div><label for="pr"><span data-i="l1"></span></label><input id="pr" type="text" inputmode="decimal" value="1300"></div>
+<div><label for="qt"><span data-i="l2"></span></label><input id="qt" type="text" inputmode="decimal" value="110"></div>
+<div><label for="pt"><span data-i="l3"></span></label><input id="pt" type="text" inputmode="decimal" value="900"></div>
+<div><label for="pb"><span data-i="l6"></span></label><input id="pb" type="text" inputmode="decimal" value="0"></div>
+<div><label for="px"><span data-i="l4"></span></label><input id="px" type="text" inputmode="decimal" value="600"></div>
+<div><label for="qx"><span data-i="l5"></span></label><input id="qx" type="text" inputmode="decimal" value="250"></div>
+</div>
+<div class="out">
+<div><span>J (STB/day/psi)</span><b id="oj"></b></div>
+<div><span>AOF (STB/day)</span><b id="oa"></b></div>
+<div><span data-i="o3"></span><b id="oq"></b></div>
+<div><span data-i="o4"></span><b id="op"></b></div>
+</div>
+<p class="warn" id="w1"></p>
+<h2 class="m" data-i="m2"></h2>
+<div class="g2">
+<div><label for="ko"><span>ko (md)</span></label><input id="ko" type="text" inputmode="decimal" value="50"></div>
+<div><label for="hh"><span>h (ft)</span></label><input id="hh" type="text" inputmode="decimal" value="30"></div>
+<div><label for="mu"><span>μo (cP)</span></label><input id="mu" type="text" inputmode="decimal" value="1.2"></div>
+<div><label for="bo"><span>Bo (RB/STB)</span></label><input id="bo" type="text" inputmode="decimal" value="1.2"></div>
+<div><label for="re"><span>re (ft)</span></label><input id="re" type="text" inputmode="decimal" value="745"></div>
+<div><label for="rw"><span>rw (ft)</span></label><input id="rw" type="text" inputmode="decimal" value="0.328"></div>
+<div><label for="sk"><span>s</span></label><input id="sk" type="text" inputmode="decimal" value="0"></div>
+</div>
+<div class="out">
+<div><span>J (STB/day/psi)</span><b id="j1"></b></div>
+<div><span>Js = J/h</span><b id="j2"></b></div>
+<div><span data-i="o5"></span><b id="j3"></b></div>
+<div><span data-i="o6"></span><b id="j4"></b></div>
+</div>
+<p class="warn" id="w2"></p>
+<h2 class="m" data-i="m3"></h2>
+<div class="g2">
+<div><label for="mw"><span>Mw (ppg)</span></label><input id="mw" type="text" inputmode="decimal" value="10"></div>
+<div><label for="tv"><span>TVD (ft)</span></label><input id="tv" type="text" inputmode="decimal" value="10000"></div>
+<div><label for="sg"><span>SG</span></label><input id="sg" type="text" inputmode="decimal" value="1.1"></div>
+<div><label for="dd"><span>h (ft)</span></label><input id="dd" type="text" inputmode="decimal" value="10000"></div>
+</div>
+<div class="out">
+<div><span>P = 0.052·Mw·TVD (psi)</span><b id="h1"></b></div>
+<div><span data-i="o7"></span><b id="h2"></b></div>
+<div><span data-i="o8"></span><b id="h3"></b></div>
+</div>
+</section>
+<section id="c" hidden><h2 data-i="c1"></h2><div id="quiz"></div><p class="score" id="score"></p></section>
+</main>
+<script>
+
+var $=function(i){return document.getElementById(i)};
+var COMMON={ar:{home:"الرئيسية",prev:"السابق",next:"التالي",t1:"المفهوم",t2:"استكشف 3D",t3:"اختبر نفسك",c1:"اختبار سريع",ok:"إجابة صحيحة. ",no:"ليست صحيحة. ",sc:"نتيجتك: ",of:" من ",lg:"English",all:"الكل",hint:"اسحب للتدوير، واقرص للتكبير، واضغط على أي جزء لتعرف اسمه ووظيفته."},
+en:{home:"Home",prev:"Previous",next:"Next",t1:"Concept",t2:"Explore 3D",t3:"Quiz",c1:"Quick quiz",ok:"Correct. ",no:"Not correct. ",sc:"Your score: ",of:" of ",lg:"العربية",all:"All",hint:"Drag to rotate, pinch to zoom, and tap any part to see its name and function."}};
+function initLesson(o){
+  var lang='ar',done=0,right=0,T={ar:Object.assign({},COMMON.ar,o.T.ar),en:Object.assign({},COMMON.en,o.T.en)};
+  try{lang=localStorage.getItem('as27lang')||((navigator.language||'').slice(0,2)==='en'?'en':'ar')}catch(e){}
+  window.TT=T;
+  function show(t){['a','b','c'].forEach(function(k){$(k).hidden=(k!==t)});document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});window.scrollTo(0,0);if(o.onTab)o.onTab(t)}
+  document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show('b')}});
+  document.querySelectorAll('input[type=text]').forEach(function(i){i.addEventListener('input',function(){var v=i.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/٫/g,'.');if(v!==i.value)i.value=v});if(o.onInput)i.addEventListener('input',o.onInput)});
+  function quiz(){
+    var qz=$('quiz'),k=lang==='ar'?0:1;qz.innerHTML='';done=0;right=0;$('score').textContent='';
+    o.Q.forEach(function(it,i){
+      var d=document.createElement('div');d.className='q';
+      var p=document.createElement('p');p.textContent=(i+1)+'. '+it.q[k];d.appendChild(p);
+      var fb=document.createElement('div');fb.className='fb';var lk=false;
+      it.o.forEach(function(x,j){
+        var b=document.createElement('button');b.className='opt';b.textContent=x[k];
+        b.onclick=function(){if(lk)return;lk=true;var ok=j===it.a;b.classList.add(ok?'ok':'no');if(ok)right++;
+          fb.textContent=T[lang][ok?'ok':'no']+it.f[k];done++;
+          if(done===o.Q.length)$('score').textContent=T[lang].sc+right+T[lang].of+o.Q.length};
+        d.appendChild(b)});
+      d.appendChild(fb);qz.appendChild(d)});
+  }
+  function render(){
+    window.LANG=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    document.querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=T[lang][e.dataset.i]});
+    $('lg').textContent=T[lang].lg;quiz();if(o.render)o.render(lang)}
+  $('lg').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('as27lang',lang)}catch(e){}render()};
+  render();return {show:show};
+}
+
+</script>
+<script>
+var T={
+ar:{h1:"أداء البئر: مؤشر الإنتاجية وIPR",sub:"الوحدة 5 · أداء الآبار · الدرس 1",t2:"جرّب",go:"جرّب بنفسك",
+a1:"ما هو أداء البئر؟",a2:"يعرض هذا الفصل معادلات هندسة المكامن العملية للتنبؤ بأداء الآبار النفطية الرأسية والأفقية، ويصف العوامل التي تتحكم بجريان الموائع من التكوين إلى فتحة البئر وكيف تؤثر في إنتاجها. ويعتمد تحليل أداء الإنتاج أساسًا على:",
+a3:"خواص PVT للموائع",a4:"بيانات النفاذية النسبية",a5:"علاقة الأداء الداخلي IPR (Inflow Performance Relationship)",
+h1x:"الضغط الهيدروستاتيكي",a6:"قبل أداء البئر نحتاج إلى الضغط الناتج عن عمود المائع:",
+a7:"الصيغة الثانية بوحدات الحقل: P بوحدة psi، وMw وزن المائع (الطين) بوحدة ppg، وTVD العمق الرأسي الحقيقي بوحدة ft. وعند الانتقال إلى عمق أكبر في عمود سائل: P₂ = P₁ + ρgh.",
+a8:"تدرّج الضغط = P ÷ h = 0.433 × SG بوحدة psi/ft، حيث 0.433 psi/ft هو تدرّج الماء العذب، وكلما زادت الكثافة النوعية زاد التدرّج.",
+a9:"مثال (Colorado School of Mines): تدرّج الضغط في عمود ماء مالح ارتفاعه 10,000 ft وكثافته النوعية 1.10 يساوي (1.1 × 0.433 psi/ft × 10,000 ft) ÷ 10,000 ft = <b>0.476 psi/ft</b>.",
+b1x:"مؤشر الإنتاجية Productivity Index (J)",c1x:"مقياس شائع لقدرة البئر على الإنتاج، وهو نسبة معدل الإنتاج الكلي للسائل إلى هبوط الضغط (drawdown). وللنفط الخالي من الماء:",
+c2:"<b>Qo:</b> معدل إنتاج النفط (STB/day)",c3:"<b>J:</b> مؤشر الإنتاجية (STB/day/psi)",c4:"<b>p̄r:</b> متوسط ضغط منطقة الصرف الحجمي، وهو الضغط الساكن (psi)",c5:"<b>pwf:</b> ضغط القاع الجاري (bottom-hole flowing pressure)",c6:"<b>Δp:</b> هبوط الضغط drawdown (psi)",
+d1x:"كيف يُقاس J؟",d2:"يُغلق البئر حتى يصل إلى الضغط الساكن للمكمن.",d3:"يُترك ينتج بمعدل ثابت Q حتى يستقر ضغط القاع pwf.",d4:"يُسجَّل ضغط القاع باستمرار منذ بدء الجريان، لأن استقرار ضغط السطح لا يعني بالضرورة استقرار pwf.",d5:"يُحسب J من المعادلة 7-1.",
+d6:"لا يكون J مقياسًا صحيحًا لإمكانية البئر إلا إذا كان الجريان في حالة شبه مستقرة (pseudosteady-state)، ولذلك يجب أن يجري البئر بمعدل ثابت لقياسه بدقة.",
+e1x:"J من خواص المكمن",e2:"<b>ko:</b> النفاذية الفعّالة للنفط (md)",e3:"<b>s:</b> معامل الضرر skin factor",e4:"<b>h:</b> السماكة (ft)",e5:"<b>μo:</b> لزوجة النفط (cP)، و<b>Bo:</b> معامل حجم التكوين (RB/STB)",e6:"<b>re:</b> نصف قطر منطقة الصرف (ft)",e7:"<b>rw:</b> نصف قطر البئر (ft)",
+e8:"وبإدخال النفاذية النسبية للنفط kro (حيث ko = k · kro):",
+f1x:"فائدة مؤشر الإنتاجية",f2:"معظم عمر البئر يمر في حالة شبه مستقرة، فـ J وسيلة قيّمة للتنبؤ بأداء البئر مستقبلًا.",f3:"بمراقبة J أثناء عمر البئر يمكن معرفة إن تضرّر البئر بسبب الإكمال أو الصيانة workover أو الإنتاج أو الحقن أو مشاكل ميكانيكية. فإذا هبط J فجأة وجب فحص أحد هذه الأسباب.",f4:"مقارنة J بين آبار المكمن نفسه تكشف آبارًا واجهت صعوبات غير عادية أو ضررًا أثناء الإكمال.",
+g1x:"مؤشر الإنتاجية النوعي Js",g2:"تختلف قيم J بين الآبار بسبب اختلاف سماكة المكمن، فنوحّدها بالقسمة على السماكة، ويسمى الناتج مؤشر الإنتاجية النوعي:",
+i1x:"علاقة الأداء الداخلي IPR",i2:"إذا افترضنا أن J ثابت، تُكتب المعادلة 7-1 هكذا، وهي خط مستقيم يمر بنقطة الأصل وميله J (Figure 7-2):",
+i3:"رسم pwf مقابل Qo خط مستقيم ميله (−1/J)، ويسمى هذا التمثيل البياني علاقة الأداء الداخلي IPR (Figure 7-3). ومن ميزاته:",
+i4:"عندما يساوي pwf متوسط ضغط المكمن يكون التدفق صفرًا لعدم وجود هبوط ضغط.",i5:"أقصى معدل تدفق عند pwf = 0 ويسمى <b>AOF</b> (Absolute Open Flow).",i6:"AOF = J · p̄r",i7:"ميل الخط المستقيم يساوي مقلوب مؤشر الإنتاجية.",
+i8:"قد لا يكون AOF حالة تشغيل فعلية، لكنه تعريف مفيد لمقارنة إمكانات الآبار في الحقل.",
+j1x:"تحت ضغط نقطة الفقاعة",j2:"الخط المستقيم يصح حين يكون pwf أعلى من Pb (Case 1 في Figure 7-8). أما عند pwf < Pb (Case 2) فيتحرر الغاز وينحني الـ IPR (Figure 7-4)، فيصبح AOF الفعلي أقل من J · p̄r، ويبالغ الخط المتقطع ‘Constant J’ في التقدير.",
+k1x:"مثال محلول 7-1",k2:"أُجري اختبار إنتاجية على بئر، فأنتج بمعدل مستقر 110 STB/day وضغط قاع جارٍ 900 psi. وبعد إغلاقه 24 ساعة وصل ضغط القاع إلى قيمة ساكنة 1,300 psi. احسب:",
+k3:"J = 110 ÷ (1300 − 900) = <b>0.275 STB/day/psi</b>",k4:"AOF = J · p̄r = 0.275 × 1300 = <b>357.5 STB/day</b>",k5:"Qo عند pwf = 600 psi: 0.275 × (1300 − 600) = <b>192.5 STB/day</b>",k6:"pwf لإنتاج 250 STB/day: pwf = 1300 − (1 ÷ 0.275) × 250 = <b>390.9 psi</b>",
+k7:"تنبيه: في الشريحة كُتبت قيمة AOF هكذا 375.5، والصحيح 0.275 × 1300 = 357.5 كما صحّحته بخط اليد.",
+m1:"IPR تفاعلي (اختبار الإنتاجية)",l1:"الضغط الساكن p̄r (psi)",l2:"معدل الاختبار Q (STB/day)",l3:"ضغط القاع في الاختبار pwf (psi)",l4:"ضغط القاع المطلوب pwf (psi)",l5:"المعدل المطلوب Q (STB/day)",l6:"ضغط الفقاعة Pb (psi، 0 = تجاهل)",
+o3:"Q عند pwf المطلوب (STB/day)",o4:"pwf عند Q المطلوب (psi)",m2:"J من خواص المكمن",o5:"J عند s = 0",o6:"تغيّر J بسبب s",m3:"الضغط الهيدروستاتيكي",o7:"التدرّج 0.433 × SG (psi/ft)",o8:"ضغط عمود المائع (psi)",
+w1:"أدخل قيمًا صحيحة: p̄r أكبر من pwf الاختبار وQ موجب.",w2:"الخط المستقيم لا يصح هنا لأن pwf أقل من Pb، فالنتيجة مبالغ فيها.",w3:"المعدل المطلوب أكبر من AOF، فلا يمكن تحقيقه.",w4:"أدخل قيمًا صحيحة (Bo ≥ 1 وre > rw).",w5:"ضغط p̄r يجب أن يكون أكبر من pwf المطلوب."},
+en:{h1:"Well Performance: Productivity Index and IPR",sub:"Unit 5 · Well Performance · Lesson 1",t2:"Try it",go:"Try it yourself",
+a1:"What is well performance?",a2:"This chapter presents the practical reservoir engineering equations used to predict the performance of vertical and horizontal oil wells, and describes the factors that govern the flow of fluids from the formation to the wellbore and how they may affect well production. Production performance analysis is based mainly on:",
+a3:"Fluid PVT properties",a4:"Relative permeability data",a5:"Inflow performance relationship (IPR)",
+h1x:"Hydrostatic pressure",a6:"Before well performance we need the pressure produced by a fluid column:",
+a7:"The second form is in field units: P in psi, Mw the fluid (mud) weight in ppg, and TVD the true vertical depth in ft. Moving to a greater depth in a liquid column: P₂ = P₁ + ρgh.",
+a8:"Pressure gradient = P ÷ h = 0.433 × SG in psi/ft, where 0.433 psi/ft is the fresh-water gradient; the higher the specific gravity, the higher the gradient.",
+a9:"Example (Colorado School of Mines): the pressure gradient in a 10,000 ft column of salt water with specific gravity 1.10 is (1.1 × 0.433 psi/ft × 10,000 ft) ÷ 10,000 ft = <b>0.476 psi/ft</b>.",
+b1x:"Productivity Index (J)",c1x:"A commonly used measure of a well’s ability to produce. It is the ratio of the total liquid flow rate to the pressure drawdown. For water-free oil production:",
+c2:"<b>Qo:</b> oil flow rate (STB/day)",c3:"<b>J:</b> productivity index (STB/day/psi)",c4:"<b>p̄r:</b> volumetric average drainage-area pressure, the static pressure (psi)",c5:"<b>pwf:</b> bottom-hole flowing pressure",c6:"<b>Δp:</b> drawdown (psi)",
+d1x:"How is J measured?",d2:"The well is shut in until the static reservoir pressure is reached.",d3:"It is then allowed to produce at a constant rate Q until the bottom-hole flowing pressure pwf stabilizes.",d4:"The bottom-hole pressure is recorded continuously from the time the well starts to flow, because a stabilized surface pressure does not necessarily mean a stabilized pwf.",d5:"J is then calculated from Equation 7-1.",
+d6:"J is a valid measure of a well’s productivity potential only if the well is flowing at pseudosteady-state conditions, so the well must flow at a constant rate for an accurate measurement.",
+e1x:"J from reservoir properties",e2:"<b>ko:</b> effective permeability of the oil (md)",e3:"<b>s:</b> skin factor",e4:"<b>h:</b> thickness (ft)",e5:"<b>μo:</b> oil viscosity (cP), and <b>Bo:</b> formation volume factor (RB/STB)",e6:"<b>re:</b> drainage radius (ft)",e7:"<b>rw:</b> wellbore radius (ft)",
+e8:"Introducing the oil relative permeability kro (where ko = k · kro):",
+f1x:"Why is J useful?",f2:"Most of a well’s life is spent in pseudosteady-state, so J is a valuable tool for predicting the future performance of wells.",f3:"By monitoring J during the life of a well we can tell whether it has been damaged by completion, workover, production, injection or mechanical problems. If a measured J shows an unexpected decline, one of these causes should be investigated.",f4:"Comparing J of different wells in the same reservoir reveals wells that have had unusual difficulties or damage during completion.",
+g1x:"Specific productivity index Js",g2:"J varies from well to well because of differences in reservoir thickness, so we normalize it by dividing by the thickness. The result is the specific productivity index:",
+i1x:"Inflow performance relationship (IPR)",i2:"Assuming J is constant, Equation 7-1 can be rewritten as follows. It is a straight line through the origin with slope J (Figure 7-2):",
+i3:"A plot of pwf against Qo is a straight line with slope (−1/J). This graph is called the inflow performance relationship, IPR (Figure 7-3). Its features:",
+i4:"When pwf equals the average reservoir pressure, the flow rate is zero because there is no drawdown.",i5:"The maximum flow rate occurs when pwf = 0 and is called <b>AOF</b> (absolute open flow).",i6:"AOF = J · p̄r",i7:"The slope of the straight line equals the reciprocal of the productivity index.",
+i8:"AOF may not be a condition the well can actually produce at, but it is a useful definition for comparing the flow potential of different wells in the field.",
+j1x:"Below the bubble point",j2:"The straight line holds while pwf is above Pb (Case 1 in Figure 7-8). When pwf < Pb (Case 2) gas comes out of solution and the IPR curves (Figure 7-4), so the real AOF is lower than J · p̄r and the dashed ‘Constant J’ line overestimates it.",
+k1x:"Worked example 7-1",k2:"A productivity test was run on a well. It produced at a stabilized rate of 110 STB/day with a bottom-hole flowing pressure of 900 psi. After shutting the well in for 24 hours, the bottom-hole pressure reached a static value of 1,300 psi. Calculate:",
+k3:"J = 110 ÷ (1300 − 900) = <b>0.275 STB/day/psi</b>",k4:"AOF = J · p̄r = 0.275 × 1300 = <b>357.5 STB/day</b>",k5:"Qo at pwf = 600 psi: 0.275 × (1300 − 600) = <b>192.5 STB/day</b>",k6:"pwf to produce 250 STB/day: pwf = 1300 − (1 ÷ 0.275) × 250 = <b>390.9 psi</b>",
+k7:"Note: the slide prints the AOF as 375.5, but the correct value is 0.275 × 1300 = 357.5, as corrected by hand.",
+m1:"Interactive IPR (productivity test)",l1:"Static pressure p̄r (psi)",l2:"Test rate Q (STB/day)",l3:"Test flowing pressure pwf (psi)",l4:"Target pwf (psi)",l5:"Target rate Q (STB/day)",l6:"Bubble point Pb (psi, 0 = ignore)",
+o3:"Q at the target pwf (STB/day)",o4:"pwf at the target Q (psi)",m2:"J from reservoir properties",o5:"J at s = 0",o6:"Change in J due to s",m3:"Hydrostatic pressure",o7:"Gradient 0.433 × SG (psi/ft)",o8:"Fluid column pressure (psi)",
+w1:"Enter valid values: p̄r must exceed the test pwf and Q must be positive.",w2:"The straight line does not hold here because pwf is below Pb, so the result is overestimated.",w3:"The target rate exceeds the AOF, so it cannot be achieved.",w4:"Enter valid values (Bo ≥ 1 and re > rw).",w5:"p̄r must be greater than the target pwf."}};
+var Q=[
+{q:["ما مؤشر الإنتاجية J؟","What is the productivity index J?"],o:[["نسبة معدل الإنتاج إلى هبوط الضغط","The ratio of flow rate to pressure drawdown"],["الضغط عند قاع البئر","The bottom-hole pressure"],["أقصى معدل تدفق","The maximum flow rate"]],a:0,f:["J = Qo ÷ (p̄r − pwf).","J = Qo ÷ (p̄r − pwf)."]},
+{q:["ما وحدة J؟","What is the unit of J?"],o:[["STB/day/psi","STB/day/psi"],["psi/STB","psi/STB"],["STB/day","STB/day"]],a:0,f:["معدل الإنتاج مقسومًا على هبوط الضغط.","Flow rate divided by pressure drop."]},
+{q:["بئر ينتج 200 STB/day عند pwf = 2500 psi وضغطه الساكن 3000 psi. كم J؟","A well produces 200 STB/day at pwf = 2500 psi with a static pressure of 3000 psi. What is J?"],o:[["0.4 STB/day/psi","0.4 STB/day/psi"],["0.08 STB/day/psi","0.08 STB/day/psi"],["2.5 STB/day/psi","2.5 STB/day/psi"]],a:0,f:["200 ÷ (3000 − 2500) = 0.4.","200 ÷ (3000 − 2500) = 0.4."]},
+{q:["كم تساوي AOF في الـ IPR الخطي؟","In a straight-line IPR, what does AOF equal?"],o:[["J · p̄r","J · p̄r"],["J · pwf","J · pwf"],["p̄r ÷ J","p̄r ÷ J"]],a:0,f:["هو التدفق عندما pwf = 0.","It is the flow rate when pwf = 0."]},
+{q:["ما ميل خط IPR في رسم pwf مقابل Qo؟","What is the slope of the IPR line in a plot of pwf against Qo?"],o:[["−1/J","−1/J"],["J","J"],["−J","−J"]],a:0,f:["pwf = p̄r − (1/J) Qo.","pwf = p̄r − (1/J) Qo."]},
+{q:["ماذا يحدث للتدفق عندما pwf = p̄r؟","What happens to the flow when pwf = p̄r?"],o:[["يصبح صفرًا","It becomes zero"],["يبلغ أقصاه","It reaches its maximum"],["يساوي AOF","It equals AOF"]],a:0,f:["لا يوجد هبوط ضغط.","There is no drawdown."]},
+{q:["J = 0.5 STB/day/psi وp̄r = 2000 psi وpwf = 1500 psi. كم Qo؟","J = 0.5 STB/day/psi, p̄r = 2000 psi and pwf = 1500 psi. What is Qo?"],o:[["250 STB/day","250 STB/day"],["1000 STB/day","1000 STB/day"],["750 STB/day","750 STB/day"]],a:0,f:["0.5 × (2000 − 1500) = 250.","0.5 × (2000 − 1500) = 250."]},
+{q:["هبط J فجأة وبشكل غير متوقع. ماذا نفعل؟","J declines suddenly and unexpectedly. What should we do?"],o:[["نفحص احتمال ضرر في البئر","Investigate possible well damage"],["نعتبره علامة جيدة","Treat it as a good sign"],["نتجاهله","Ignore it"]],a:0,f:["قد يكون السبب الإكمال أو الصيانة أو الإنتاج أو الحقن أو مشكلة ميكانيكية.","The cause may be completion, workover, production, injection or a mechanical problem."]},
+{q:["متى يكون J مقياسًا صحيحًا لإمكانية البئر؟","When is J a valid measure of a well’s potential?"],o:[["عند جريان شبه مستقر بمعدل ثابت","At pseudosteady-state flow at a constant rate"],["في أول لحظة بعد الفتح","In the first moment after opening"],["أثناء إغلاق البئر","While the well is shut in"]],a:0,f:["لذلك يجب أن يستقر pwf أثناء الاختبار.","That is why pwf must stabilize during the test."]},
+{q:["Mw = 12 ppg وTVD = 8000 ft. كم الضغط الهيدروستاتيكي؟","Mw = 12 ppg and TVD = 8000 ft. What is the hydrostatic pressure?"],o:[["4,992 psi","4,992 psi"],["9,984 psi","9,984 psi"],["499 psi","499 psi"]],a:0,f:["0.052 × 12 × 8000 = 4,992 psi.","0.052 × 12 × 8000 = 4,992 psi."]},
+{q:["ماذا يحدث للـ IPR عندما يهبط pwf تحت Pb؟","What happens to the IPR when pwf falls below Pb?"],o:[["ينحني ويقل AOF الفعلي","It curves and the real AOF is lower"],["يبقى مستقيمًا","It stays straight"],["يرتفع AOF","AOF increases"]],a:0,f:["يتحرر الغاز، فيبالغ الخط المستقيم في التقدير.","Gas comes out of solution, so the straight line overestimates."]}
+];
+function num(id){return parseFloat($(id).value)||0}
+function f(x,d){return x.toLocaleString('en-US',{maximumFractionDigits:d})}
+function dot(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'" stroke="var(--bg)" stroke-width="2"/>'}
+function plot(d){
+  var W=320,H=220,L=48,R=14,T0=14,B=36,s='<line x1="'+L+'" y1="'+T0+'" x2="'+L+'" y2="'+(H-B)+'" stroke="var(--mute)"/><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="var(--mute)"/>';
+  s+='<text x="'+(W-R)+'" y="'+(H-8)+'" font-size="11" fill="var(--mute)" text-anchor="end">Qo (STB/day)</text><text x="4" y="'+(T0+4)+'" font-size="11" fill="var(--mute)">pwf (psi)</text>';
+  if(d){
+    var xm=d.aof*1.08,ym=d.pr*1.08,X=function(q){return L+q/xm*(W-L-R)},Y=function(p){return H-B-p/ym*(H-B-T0)};
+    s+='<line x1="'+X(0)+'" y1="'+Y(d.pr)+'" x2="'+X(d.aof)+'" y2="'+Y(0)+'" stroke="var(--accent)" stroke-width="3"/>';
+    if(d.pb>0&&d.pb<d.pr)s+='<line x1="'+L+'" y1="'+Y(d.pb)+'" x2="'+(W-R)+'" y2="'+Y(d.pb)+'" stroke="var(--bad)" stroke-dasharray="4 3"/><text x="'+(W-R)+'" y="'+(Y(d.pb)-3)+'" font-size="10" fill="var(--bad)" text-anchor="end">Pb</text>';
+    s+=dot(X(d.qt),Y(d.pt),'var(--ink)');
+    if(d.q!==null)s+=dot(X(d.q),Y(d.px),'var(--bad)');
+    if(d.p!==null)s+=dot(X(d.qx),Y(d.p),'#2b8a3e');
+    s+='<text x="'+X(d.aof)+'" y="'+(H-B+13)+'" font-size="10" fill="var(--mute)" text-anchor="middle">AOF</text><text x="'+(L-4)+'" y="'+(Y(d.pr)+4)+'" font-size="10" fill="var(--mute)" text-anchor="end">p̄r</text>';
+  }
+  $('ch').innerHTML=s;
+}
+function ipr(){
+  var pr=num('pr'),qt=num('qt'),pt=num('pt'),px=num('px'),qx=num('qx'),pb=num('pb'),t=TT[LANG],w='';
+  if(!(pr>0&&qt>0&&pt>=0&&pt<pr)){['oj','oa','oq','op'].forEach(function(i){$(i).textContent='\u2014'});$('w1').textContent=t.w1;plot(null);return}
+  var J=qt/(pr-pt),aof=J*pr,q=(px>=0&&px<=pr)?J*(pr-px):null,p=(qx>=0&&qx<=aof)?pr-qx/J:null;
+  $('oj').textContent=f(J,3);$('oa').textContent=f(aof,1);
+  $('oq').textContent=q===null?'\u2014':f(q,1);$('op').textContent=p===null?'\u2014':f(p,1);
+  if(qx>aof)w=t.w3;else if(px>pr)w=t.w5;
+  if(pb>0&&(pt<pb||(px>=0&&px<pb)||(p!==null&&p<pb)))w=t.w2;
+  $('w1').textContent=w;plot({pr:pr,aof:aof,qt:qt,pt:pt,q:q,px:px,p:p,qx:qx,pb:pb});
+}
+function jc(){
+  var ko=num('ko'),h=num('hh'),mu=num('mu'),bo=num('bo'),re=num('re'),rw=num('rw'),s=num('sk'),t=TT[LANG];
+  var d0=Math.log(re/rw)-0.75,d=d0+s;
+  if(!(ko>0&&h>0&&mu>0&&bo>=1&&rw>0&&re>rw&&d>0)){['j1','j2','j3','j4'].forEach(function(i){$(i).textContent='\u2014'});$('w2').textContent=t.w4;return}
+  var k=0.00708*ko*h/(mu*bo),J=k/d,J0=k/d0;
+  $('j1').textContent=f(J,3);$('j2').textContent=f(J/h,4);$('j3').textContent=f(J0,3);$('j4').textContent=f((J/J0-1)*100,1)+'%';$('w2').textContent='';
+}
+function hy(){
+  var mw=num('mw'),tv=num('tv'),sg=num('sg'),dd=num('dd'),g=0.433*sg;
+  $('h1').textContent=f(0.052*mw*tv,0);$('h2').textContent=g.toFixed(3);$('h3').textContent=f(g*dd,0);
+}
+function calc(){ipr();jc();hy()}
+document.querySelectorAll('input[type=text]').forEach(function(i){i.addEventListener('input',function(){
+  var v=i.value.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-1632}).replace(/\u066b/g,'.');if(v!==i.value)i.value=v;calc()})});
+var K=initLesson({T:T,Q:Q,render:calc});
+
+</script>
+</body>
+</html>
